@@ -85,6 +85,7 @@ const groupRoute = require("./Router/GroupRouter");
 const ledgerRoute = require("./Router/LedgerRouter");
 const voucherRoute = require("./Router/VoucherRouter");
 const voucherEntryRoute = require("./Router/VoucherEntryRouter");
+const bankRouter = require("./Router/BankRouter");
 const authRouter = require("./Auth/AuthRouter");
 const { validateToken: authValidateToken } = require("./Auth/AuthMiddleware");
 const { RedisService } = require("./Auth/SessionService");
@@ -98,7 +99,7 @@ const query = require("./utils/dbQuery");
 
 // ── 🔐 SECURITY MIDDLEWARE ────────────────────────────────────────────────
 const helmet = require("helmet");
-const { tenantGuard } = require("./Middleware/TenantGuard");
+const { tenantGuard, guardRouterParams } = require("./Middleware/TenantGuard");
 const { enforceRoutePolicy } = require("./Middleware/RequireRole");
 const { apiLimiter } = require("./Middleware/RateLimiters");
 // ── ⚡ Per-route cache TTLs (weak-point #25) ──
@@ -283,6 +284,9 @@ server.use(
       "session-id",
       "X-Tenant-ID",
       "X-Branch-ID",
+      // The SPA sends this on every POST/PUT/PATCH/DELETE (Csrf.js checks it).
+      // Without it here the browser's CORS preflight blocks every write.
+      "X-CSRF-Token",
     ],
   }),
 );
@@ -465,7 +469,7 @@ server.use(
   tenantGuard,
   routePolicy,
   clearCacheMiddleware,
-  tenantRouter,
+  guardRouterParams(tenantRouter),
 );
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -554,7 +558,9 @@ const withAuthAndCache = (router) => [
   // /statusType, which is master data hit on every form load and changed
   // maybe twice a year. See Middleware/CachePolicy.js for the tiers.
   policyCache(cacheMiddleware),
-  router,
+  // Checks tenant_id / branch_id in the URL PATH once the route has matched
+  // (tenantGuard above only sees query/body — req.params is empty there).
+  guardRouterParams(router),
 ];
 
 server.use("/v1/user", withAuthAndCache(userRouter));
@@ -578,6 +584,15 @@ server.use("/v1/voucher", withAuthAndCache(voucherRoute));
 server.use("/v1/voucherentry", withAuthAndCache(voucherEntryRoute));
 
 // ── ⚠️ FINANCIAL ROUTES — NO CACHING (Financial Integrity) ──
+// Bank pledge / pocket / gold tracking: custody + money, so never cached.
+server.use(
+  "/v1/bank",
+  authValidateToken,
+  csrfProtection,
+  tenantGuard,
+  routePolicy,
+  guardRouterParams(bankRouter),
+);
 // Auth + scope + role still apply; only the cache layer is omitted.
 server.use(
   "/v1/payment",
@@ -585,7 +600,7 @@ server.use(
   csrfProtection,
   tenantGuard,
   routePolicy,
-  paymentRouter, // Explicitly NO cacheMiddleware
+  guardRouterParams(paymentRouter), // Explicitly NO cacheMiddleware
 );
 // ── 🧭 WEAK-POINT #16: clean REST surface, mounted alongside the legacy one ──
 // /v1/loans (plural) replaces the endpoints whose names encode their entire
@@ -597,7 +612,7 @@ server.use(
   csrfProtection,
   tenantGuard,
   routePolicy,
-  loanRoutesV2, // NO cacheMiddleware — financial route
+  guardRouterParams(loanRoutesV2), // NO cacheMiddleware — financial route
 );
 
 server.use(
@@ -607,7 +622,7 @@ server.use(
   tenantGuard,
   routePolicy,
   deprecationNotice,
-  loanRouter, // Explicitly NO cacheMiddleware
+  guardRouterParams(loanRouter), // Explicitly NO cacheMiddleware
 );
 server.use(
   "/v1/audit",
@@ -615,7 +630,7 @@ server.use(
   csrfProtection,
   tenantGuard,
   routePolicy,
-  auditLogRouter, // Explicitly NO cacheMiddleware
+  guardRouterParams(auditLogRouter), // Explicitly NO cacheMiddleware
 );
 
 // ── Debug/Testing Routes (Before 404 Handler) ──

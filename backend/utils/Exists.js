@@ -25,19 +25,12 @@ const normalizeValue = (value) => {
   return value;
 };
 
-const SECRET_KEY = process.env.SECRET_KEY;
-
+// Used only by KeycloakOperation/SSOAuth.js (legacy Keycloak login).
+// The old version console.logged SECRET_KEY and the decrypted payload;
+// those logs are removed so the key and credentials never reach log files.
 const decryptData = (encryptedData) => {
-  console.log("================================");
-  console.log("SECRET_KEY:", SECRET_KEY);
-  console.log("Encrypted Payload:", encryptedData);
-
-  const bytes = CryptoJS.AES.decrypt(encryptedData, SECRET_KEY);
+  const bytes = CryptoJS.AES.decrypt(encryptedData, process.env.SECRET_KEY);
   const decrypted = bytes.toString(CryptoJS.enc.Utf8);
-
-  console.log("Decrypted Text:", JSON.stringify(decrypted));
-  console.log("================================");
-
   return JSON.parse(decrypted);
 };
 

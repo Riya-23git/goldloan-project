@@ -1,3 +1,4 @@
+
 .loader {
   width: 40px;
   height: 40px;
@@ -22,6 +23,95 @@
   overflow: hidden;
 }
 
+
+/* Draft Notification */
+.draft-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 16px 12px;
+  padding: 14px 18px;
+
+  background: #f3ce79;
+  border: 1px solid maroon;
+  border-left: 5px solid #800020;
+  border-radius: 8px;
+
+  color: #4a1020;
+  box-sizing: border-box;
+}
+
+.draft-notice-text {
+  flex: 1;
+  min-width: 200px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* Restore Button */
+.draft-restore-btn {
+  padding: 7px 16px;
+
+  background: #84273e;
+  color: #ffffff;
+
+  border: 1px solid #800020;
+  border-radius: 5px;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.draft-restore-btn:hover {
+  background: #673441;
+  border-color: #5c0017;
+}
+
+/* Start Fresh Button */
+.draft-fresh-btn {
+  padding: 7px 16px;
+
+  background: #ffffff;
+  color: #800020;
+
+  border: 1px solid #800020;
+  border-radius: 5px;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.draft-fresh-btn:hover {
+  background: #f5e5e8;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .draft-notice {
+    margin: 0 10px 12px;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .draft-notice-text {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+}
+
+/* .text-sm{
+  background-color: maroon;
+  color: white;
+  border: 2px solid goldenrod;
+} */
+
 .card-container {
   margin: 20px 10px;
 }
@@ -33,7 +123,7 @@
 .card {
   width: 100%;
   padding: 10px;
-  margin: 20px 0;
+  margin: 20px 0 ;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   background-color: #f5f5f5;
@@ -66,8 +156,8 @@
 }
  
 .form-panel {
-  width: 60%;
-  padding: 20px;
+  width: 100% !important;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
@@ -80,7 +170,7 @@
 .form-navigation {
   display: flex;
   justify-content: end;
-  width: 90%;
+  width: 100%;
 }
   
 .gold-loan-right-container{
@@ -364,6 +454,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+    gap: 8px;
   min-width: 132px;
   height: 44px;
   padding: 0 26px;
@@ -407,9 +498,9 @@
   border: 1px solid #D8CDB4 !important;
 }
 .form-navigation .BackButton:hover {
-  background: #F5EFE1 !important;
+  background: rgb(77, 4, 4) !important;
   border-color: #A9741A !important;
-  color: #6F5110 !important;
+  color:white !important;
   transform: none;
 }
 

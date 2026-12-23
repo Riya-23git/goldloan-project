@@ -6,6 +6,8 @@ const tenantValidation = require("../Validation/TenantValidation");
 const branchValidation = require("../Validation/BranchValidation");
 const userValidation = require("../Validation/UserValidation");
 const customerValidation = require("../Validation/CustomerValidation");
+const { AppError } = require("../Logics/AppError");
+const { assertOwnership } = require("../Middleware/TenantGuard");
 const { addMonthsToDate } = require("../Logics/Dateutils");
 const { cleanupUploadedFiles } = require("../Logics/FileCleanup");
 const { calculateEMI } = require("../Logics/Calculation");
@@ -846,7 +848,10 @@ const getAllLoanByUserId = async (req, res, next) => {
 const getAllLoanByCustomerId = async (req, res, next) => {
   const { customer_id } = req.params;
   try {
-    await loanValidation.isIdPresentOrNot(customer_id);
+    if (!customer_id) throw new AppError("CustomerId is required", 400);
+    // The URL has no tenant_id, so TenantGuard can't check it. Make sure this
+    // customer belongs to the caller's tenant/branch (404 otherwise).
+    await assertOwnership(req, "customer", "customer_id", customer_id);
     const results = await loanService.getAllLoanByCustomerId(customer_id);
     logger.info("getAllLoanByCustomerId Fetch Successfully");
     res.status(200).send({ success: true, data: results });

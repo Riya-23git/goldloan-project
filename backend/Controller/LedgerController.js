@@ -62,15 +62,17 @@ exports.remove = async (req, res) => {
   }
 };
 exports.getLedgerByTenantAndLedgerName = async (req, res) => {
-  console.log("🚀 CONTROLLER HIT!");
-  const { tenant_id } = req.query;
-  console.log("Hellocontroller", tenant_id, req.session?.tenant_id);
+  // tenant_id and ledger_name come from the URL path. TenantGuard has already
+  // checked that tenant_id matches the logged-in user's tenant.
+  const { tenant_id, ledger_name } = req.params;
 
   try {
-    const result = await service.getAllDetailedLedgerByTenant(tenant_id);
+    const result = await service.getLedgerByTenantAndLedgerName(
+      tenant_id,
+      ledger_name
+    );
     res.json(result);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: err.message });
+    res.status(err.statusCode || 500).json({ message: err.message });
   }
 };

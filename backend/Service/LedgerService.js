@@ -117,8 +117,8 @@ const getLedgerByTenantAndLedgerName = async (tenant_id, ledger_name) => {
       "select * FROM ledger_details WHERE ledger_name = ? AND tenant_id=?",
       [ledger_name, tenant_id]
     );
-    if (result.affectedRows === 0)
-      throw new AppError("Ledger ID not found", 404);
+    if (!result || result.length === 0)
+      throw new AppError("Ledger not found", 404);
     return result[0];
   } finally {
     conn.release();

@@ -1,166 +1,502 @@
-/* ===============================
-   MAIN SIDEBAR
-================================ */
-.MenuBarContainer {
-    width: 17%;
-    height: 100vh;
-    min-height: 100vh;
-    background: var(--background-color);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.4);
+/* =========================================
+   GOLD LOAN SIDEBAR - MAROON & GOLD
+========================================= */
+
+.gl-menu {
+  --gl-gold: #e7bd59;
+  --gl-gold-light: #f7df9b;
+  --gl-maroon: #4b111c;
+  --gl-text: #e3d8da;
+
+  width: 260px;
+  min-width: 260px;
+  flex: 0 0 260px;
+
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  flex-shrink: 0;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  overflow: hidden;
+  color: white;
+
+  background: linear-gradient(
+    180deg,
+    #23080e 0%,
+    #4b111c 55%,
+    #351019 100%
+  );
+
+  border-right: 1px solid rgba(231, 189, 89, 0.2);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
+
+  transition:
+    width 0.25s ease,
+    min-width 0.25s ease,
+    flex-basis 0.25s ease;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.gl-menu *,
+.gl-menu *::before,
+.gl-menu *::after {
+  box-sizing: border-box;
+}
+
+.gl-menu.is-hidden {
+  display: none;
+}
+
+/* =========================================
+   COLLAPSED SIDEBAR
+========================================= */
+
+.gl-menu.is-collapsed {
+  width: 78px;
+  min-width: 78px;
+  flex: 0 0 78px;
+}
+
+.gl-menu.is-collapsed .gl-head {
+  padding: 12px 8px;
+  min-height: auto;
+}
+
+.gl-menu.is-collapsed .gl-topbar {
+  justify-content: center;
+}
+
+.gl-menu.is-collapsed .gl-title,
+.gl-menu.is-collapsed .gl-section,
+.gl-menu.is-collapsed .gl-label,
+.gl-menu.is-collapsed .gl-caret,
+.gl-menu.is-collapsed .gl-sub {
+  display: none;
+}
+
+.gl-menu.is-collapsed .gl-nav {
+  padding: 14px 8px;
+}
+
+.gl-menu.is-collapsed .gl-group {
+  margin-bottom: 16px;
+}
+
+.gl-menu.is-collapsed .gl-link {
+  justify-content: center;
+  gap: 0;
+  padding: 6px 0;
+  min-height: 48px;
+}
+
+.gl-menu.is-collapsed .gl-ico {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  font-size: 16px;
+}
+
+/* =========================================
+   SIDEBAR HEADER
+========================================= */
+
+.gl-head {
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 12px 0px;
+
+  border-bottom: 1px solid rgba(231, 189, 89, 0.2);
+
+  transition: padding 0.25s ease;
+}
+
+.gl-topbar {
+
+  display: flex;
+  justify-content: flex-end;
+
+}
+
+.gl-toggle.btn {
+  width: 38px;
+  height: 36px;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--gl-gold);
+  background: rgba(231, 189, 89, 0.09);
+
+  border: 1px solid rgba(231, 189, 89, 0.25);
+  border-radius: 9px;
+
+  font-size: 17px;
+  box-shadow: none;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.gl-toggle.btn:hover,
+.gl-toggle.btn:focus-visible {
+  color: #2b0b10;
+  background: var(--gl-gold);
+  border-color: var(--gl-gold);
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.gl-logo-wrap {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+
+  padding: 4px;
+
+  border: 2px solid var(--gl-gold);
+  border-radius: 17px;
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gl-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 11px;
+}
+
+.gl-live {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+
+  width: 14px;
+  height: 14px;
+
+  border: 3px solid var(--gl-maroon);
+  border-radius: 50%;
+  background: #35c875;
+}
+
+.gl-title {
+  /* margin: 12px 0 0; */
+  max-width: 220px;
+
+  color: var(--gl-gold-light);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+
+  overflow-wrap: anywhere;
+  color: var(--gl-gold) !important;
+}
+
+/* =========================================
+   NAVIGATION SCROLL AREA
+========================================= */
+
+.gl-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  padding: 18px 12px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(231, 189, 89, 0.35) transparent;
+}
+
+.gl-group {
+  margin-bottom: 20px;
+}
+
+.gl-section {
+  display: block;
+  padding: 0 12px;
+  margin-bottom: 9px;
+
+  color: #cbb3b7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.gl-item {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   MENU LINKS
+========================================= */
+
+.gl-link {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 5px;
+  padding: 7px 10px;
+
+  color: var(--gl-text);
+  background: transparent;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Button reset */
+
+button.gl-link {
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+}
+
+.gl-link:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+}
+
+.gl-link:focus-visible {
+  outline: 2px solid var(--gl-gold);
+  outline-offset: 2px;
+}
+
+/* Active menu */
+
+.gl-link.active {
+  color: white;
+  background: linear-gradient(100deg, #8c4d19, #654018);
+  border-color: rgba(231, 189, 89, 0.5);
+}
+
+.gl-link.active::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+
+  width: 3px;
+
+  background: var(--gl-gold);
+  border-radius: 0 4px 4px 0;
+}
+
+/* =========================================
+   MENU ICON TILES
+========================================= */
+
+.gl-ico {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--gl-gold);
+  background: rgba(231, 189, 89, 0.09);
+
+  border: 1px solid rgba(231, 189, 89, 0.15);
+  border-radius: 9px;
+
+  font-size: 15px;
+
+  transition: all 0.2s ease;
+}
+
+.gl-link:hover .gl-ico,
+.gl-link.active .gl-ico {
+  color: #32100d;
+  background: var(--gl-gold);
+  border-color: var(--gl-gold);
+}
+
+.gl-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   REPORTS SUBMENU
+========================================= */
+
+.gl-caret {
+  margin-left: auto;
+  color: #d2b7b9;
+  font-size: 10px;
+
+  transition: transform 0.2s ease;
+}
+
+.gl-caret.is-open {
+  transform: rotate(90deg);
+  color: var(--gl-gold);
+}
+
+.gl-sub {
+  max-height: 0;
+  margin-left: 16px;
+  padding-left: 12px;
+
+  overflow: hidden;
+
+  border-left: 1px solid rgba(231, 189, 89, 0.22);
+
+  transition:
+    max-height 0.3s ease,
+    margin 0.3s ease;
+}
+
+.gl-sub.is-open {
+  max-height: 320px;
+  margin-bottom: 8px;
+}
+
+.gl-sub-link {
+  min-height: 36px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 7px 8px;
+  margin-bottom: 3px;
+
+  color: #cbbdc0;
+  background: transparent;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  font-size: 12px;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.gl-sub-link:hover,
+.gl-sub-link.active {
+  color: var(--gl-gold);
+  background: rgba(231, 189, 89, 0.09);
+  border-color: rgba(231, 189, 89, 0.15);
+}
+
+.gl-sub-dot {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+
+  border-radius: 50%;
+  background: #b48a50;
+}
+
+.gl-sub-link.active .gl-sub-dot {
+  background: var(--gl-gold);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.gl-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.gl-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gl-nav::-webkit-scrollbar-thumb {
+  background: rgba(231, 189, 89, 0.35);
+  border-radius: 10px;
+}
+
+.gl-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(231, 189, 89, 0.55);
+}
+
+/* =========================================
+   RESPONSIVE SIDEBAR
+   Sidebar stays in flex layout so Dashboard
+   automatically adjusts when it collapses.
+========================================= */
+
+@media (max-width: 768px) {
+  .gl-menu {
+    width: 245px;
+    min-width: 245px;
+    flex-basis: 245px;
   }
-  
-  /* ===============================
-     COMPANY SECTION
-  ================================ */
-  .Company {
-    padding: 24px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  .gl-menu.is-collapsed {
+    width: 70px;
+    min-width: 70px;
+    flex-basis: 70px;
   }
-  
-  .goldLogo {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    animation: fadeScale 0.6s ease-out;
-    border: 2px solid rgba(255, 215, 0, 0.6);
+
+  .gl-head {
+    min-height: 160px;
   }
-  
-  .Company-Name {
-    margin-top: 12px;
-    font-size: var(--xxlfont);
-    font-weight: 600;
-    color: var(--white);
-    text-align: center;
-    letter-spacing: 0.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-menu,
+  .gl-head,
+  .gl-toggle,
+  .gl-link,
+  .gl-ico,
+  .gl-sub,
+  .gl-caret {
+    transition: none;
   }
-  
-  /* ===============================
-     MENU LIST
-  ================================ */
-  .Menu {
-    margin: 14px 0;
-  }
-  
-  .Menu-items {
-    text-decoration: none !important;
-    display: flex;
-    align-items: center;
-    width: calc(100% - 20px);
-    padding: 10px 18px;
-    margin: 4px 10px;
-    border-radius: 8px;
-    transition: all 0.25s ease;
-  }
-  
-  .Menu-items:hover {
-    background: rgba(255, 255, 255, 0.08);
-    transform: translateX(6px);
-  }
-  
-  .linked-logo {
-    color: var(--lwhite);
-    width: 20px;
-    height: 20px;
-  }
-  
-  .Menu-Links {
-    font-size: var(--mfont);
-    font-weight: 500;
-    color: var(--lwhite);
-    padding-left: 16px;
-    white-space: nowrap;
-  }
-  
-  /* ===============================
-     USER PROFILE / LOGOUT
-  ================================ */
-  .MenuBarSubContainer-2 {
-    margin: 10px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  }
-  
-  .MenuBarSubContainer-2-0 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .linked-logo-1 {
-    color: #ffd700;
-    width: 26px;
-    height: 26px;
-  }
-  
-  .UserProfileBox {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 10px;
-  }
-  
-  .user-name {
-    font-size: var(--mfont);
-    font-weight: 600;
-    color: var(--white);
-    margin: 0;
-  }
-  
-  .view-profile {
-    font-size: var(--smfont);
-    color: var(--lwhite);
-    opacity: 0.8;
-  }
-  
-  /* ===============================
-     ICON SIZES
-  ================================ */
-  .profile-logo {
-    width: 40px;
-    height: 40px;
-  }
-  
-  .link-logo1 {
-    width: 30px;
-    height: 30px;
-  }
-  
-  /* ===============================
-     ANIMATION
-  ================================ */
-  @keyframes fadeScale {
-    0% {
-      opacity: 0;
-      transform: scale(0.7);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-  
-  /* ===============================
-     RESPONSIVE
-  ================================ */
-  @media only screen and (max-width: 1300px) {
-    .MenuBarContainer {
-      width: 300px;
-      position: fixed;
-      left: 0;
-      top: 0;
-      z-index: 99;
-    }
-  }
-  
+}

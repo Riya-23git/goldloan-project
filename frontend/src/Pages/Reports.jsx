@@ -2,6 +2,8 @@ import { useEffect, useState, useContext } from "react";
 import { Routes, Route } from "react-router-dom";
 import MenuBar from "../Components/MenuBar";
 import "../Styles/UserDetails.css";
+import "../Styles/loan-register.css";
+import "../Styles/reports.css";
 import UserContext from "../Context/UserContext";
 import Header from "../Components/Header";
 import {
@@ -31,58 +33,26 @@ import {
 
 
 function Reports() {
-  const [menuVisible, setMenuVisible] = useState(window.innerWidth >= 1300);
+  const [menuVisible, setMenuVisible] = useState(true);
+  // Menu stays visible on every screen width, like the Dashboard and Loans pages.
+  // Only the Header menu button hides it (it used to auto-hide below 1300px).
+  const toggleMenu = () => setMenuVisible((prev) => !prev);
+  const handleClickOutside = () => {};
 
-  const handleResize = () => {
-    if (window.innerWidth >= 1300) {
-      setMenuVisible(true);
-    } else {
-      setMenuVisible(false);
-    }
-  };
-
-  useEffect(() => {
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const toggleMenu = () => {
-    if (window.innerWidth < 1300) {
-      setMenuVisible((prev) => !prev);
-    }
-  };
-
-  const handleClickOutside = (e) => {
-    if (
-      menuVisible &&
-      window.innerWidth < 1300 &&
-      !e.target.closest(".MenuBar")
-    ) {
-      setMenuVisible(false);
-    }
-  };
-
+  // Same shell as the Loans page (GoldLoanDetails): LoanDetailsPage +
+  // Loan-Content reg-shell, so the background, font and spacing match.
   return (
     <div
       onClick={handleClickOutside}
-      className="CustomerDetailsPage"
-      style={{
-        position: "relative",
-        display: "flex",
-        backgroundColor: "var(--ds-subtle-2)",
-        minHeight: "100vh",
-      }}
+      className="LoanDetailsPage"
+      style={{ position: "relative", display: "flex", minHeight: "100vh" }}
     >
       <MenuBar isVisible={menuVisible} />
 
-      <div
-        className="Customer-Content"
-        style={{ flex: 1, display: "flex", flexDirection: "column" }}
-      >
-        <Header onMenuToggle={toggleMenu} pageName="Reports Management" />
-        <hr className="divider" style={{ margin: 0, opacity: 0.1 }} />
+      <div className="Loan-Content reg-shell">
+        <Header onMenuToggle={toggleMenu} pageName="Reports" />
 
-        <div style={{ padding: "24px", flex: 1 }}>
+        <div className="reg">
           <Routes>
             <Route index element={<UpcomingEMI />} />
             <Route path="upcoming-emi" element={<UpcomingEMI />} />
@@ -369,147 +339,113 @@ function ReportPage({ title, apiType }) {
     fetchData();
   }, [startDate, endDate]);
 
+  // Table header cells: muted label style from the Loans page.
   const headerStyle = {
-    color: "#475569",
+    color: "#887a76",
     fontWeight: 600,
-    borderBottom: "1px solid #e2e8f0",
   };
 
+  // The search box filters by customer name (it was not wired up before).
+  const q = searchQuery.trim().toLowerCase();
+  const shown = q
+    ? data.filter((item) =>
+        String(item.customer_name || "").toLowerCase().includes(q),
+      )
+    : data;
+
+  // Money column summed for the summary band, per report type.
+  const totalField = {
+    upcoming: "monthly_due",
+    overdue: "monthly_due",
+    closure: "loan_amount",
+    income: "total_income",
+    expense: "total_loan_amount",
+  }[apiType];
+  const total = totalField
+    ? shown.reduce((sum, item) => sum + (Number(item[totalField]) || 0), 0)
+    : null;
+
   return (
-    <div
-      className="report-card"
-      style={{
-        backgroundColor: "var(--ds-surface)",
-        borderRadius: "12px",
-        boxShadow: "0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06)",
-        overflow: "hidden",
-      }}
-    >
-      <div className="report-header" style={{ padding: "24px" }}>
-        {/* Top Section: Title and Search */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "20px",
-          }}
-        >
-          <h4 style={{ margin: 0, fontWeight: 600, color: "var(--ds-ink-2)" }}>
-            {title}
-          </h4>
+    <div className="rpt">
+      {/* ── Summary band (same cards as the Loans page) ─────────────── */}
+      <section className="reg-summary">
+        <div>
+          <span>Report</span>
+          <strong className="rpt-title" title={title}>{title}</strong>
+        </div>
+        <div>
+          <span>Records shown</span>
+          <strong>{shown.length}</strong>
+        </div>
+        <div>
+          <span>From – To</span>
+          <strong className="rpt-dates">
+            {formatDisplayDate(startDate)} – {formatDisplayDate(endDate)}
+          </strong>
+        </div>
+        <div>
+          <span>Total amount</span>
+          <strong>
+            {total === null ? "—" : `₹${total.toLocaleString("en-IN")}`}
+          </strong>
+        </div>
+      </section>
 
-          <div style={{ width: "320px" }}>
-            <InputGroup inside>
-              <InputGroup.Addon>
-                <Search size={16} color="var(--ds-muted-3)" />
-              </InputGroup.Addon>
-              <Input
-                value={searchQuery}
-                onChange={(val) => setSearchQuery(val)}
-                placeholder="Search by customer name..."
-              />
-            </InputGroup>
-          </div>
+      {/* ── Toolbar ──────────────────────────────────────────────────── */}
+      <div className="rpt-bar">
+        <div className="reg-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" /><line x1="13.5" y1="13.5" x2="18" y2="18" />
+          </svg>
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by customer name"
+            aria-label="Search report"
+          />
         </div>
 
-        {/* Action Bar: Dates and Exports */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "16px",
-            backgroundColor: "#f1f5f9",
-            borderRadius: "8px",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <Calendar size={18} color="#475569" />
-              <DatePicker
-                value={startDate}
-                onChange={setStartDate}
-                format="dd-MMM-yyyy"
-                placeholder="Start Date"
-                cleanable={false}
-                style={{ width: 150 }}
-              />
-            </div>
-            <span style={{ color: "var(--ds-faint-2)" }}>—</span>
-            <DatePicker
-              value={endDate}
-              onChange={setEndDate}
-              format="dd-MMM-yyyy"
-              placeholder="End Date"
-              cleanable={false}
-              style={{ width: 150 }}
-            />
-            <Button
-              appearance="primary"
-              color="blue"
-              onClick={fetchData}
-              style={{
-                marginLeft: "8px",
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-              }}
-            >
-              <RefreshCw size={14} /> Filter
-            </Button>
-          </div>
-
-          <div style={{ display: "flex", gap: "10px" }}>
-            {/* <Button
-              onClick={downloadExcel}
-              appearance="ghost"
-              color="green"
-              style={{ display: "flex", alignItems: "center", gap: "8px" }}
-            >
-              <FileSpreadsheet size={16} /> Export Excel
-            </Button> */}
-            <Button
-              onClick={downloadPDF}
-              appearance="ghost"
-              color="red"
-              style={{ display: "flex", alignItems: "center", gap: "8px" }}
-            >
-              <FileDown size={16} /> Export PDF
-            </Button>
-          </div>
+        <div className="rpt-dates-pick">
+          <Calendar size={16} color="#887a76" />
+          <DatePicker
+            value={startDate}
+            onChange={setStartDate}
+            format="dd-MMM-yyyy"
+            placeholder="Start Date"
+            cleanable={false}
+            style={{ width: 170 }}
+          />
+          <span>–</span>
+          <DatePicker
+            value={endDate}
+            onChange={setEndDate}
+            format="dd-MMM-yyyy"
+            placeholder="End Date"
+            cleanable={false}
+            style={{ width: 170 }}
+          />
         </div>
+
+        <button className="reg-btn is-primary" onClick={fetchData}>
+          <RefreshCw size={14} /> Filter
+        </button>
+        <button className="reg-btn" onClick={downloadPDF}>
+          <FileDown size={14} /> Export PDF
+        </button>
       </div>
 
-      {/* Table Section */}
-      <div style={{ padding: "0 24px 24px 24px" }}>
+      {/* ── Table ────────────────────────────────────────────────────── */}
+      <div className="rpt-card">
         {loading ? (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              padding: "60px",
-            }}
-          >
+          <div className="rpt-loading">
             <Loader content="Generating report..." vertical />
           </div>
         ) : (
-          <div
-            style={{
-              border: "1px solid #e2e8f0",
-              borderRadius: "8px",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                maxHeight: "450px", // 👈 SET HEIGHT HERE
-                overflowY: "auto", // 👈 ENABLE VERTICAL SCROLL
-                overflowX: "auto",
-              }}
-            >
-              <table className="table table-hover" style={{ margin: 0 }}>
-                <thead style={{ backgroundColor: "var(--ds-subtle-2)" }}>
+          <div className="rpt-tablewrap">
+            <div className="rpt-scroll">
+              <table className="table table-hover rpt-table" style={{ margin: 0 }}>
+                <thead>
                   <tr>
                     {apiType === "status" ? (
                       <>
@@ -564,12 +500,12 @@ function ReportPage({ title, apiType }) {
                 </thead>
 
                 <tbody>
-                  {data.map((item, i) => (
-                    <tr key={i} style={{ borderBottom: "1px solid #f1f5f9" }}>
+                  {shown.map((item, i) => (
+                    <tr key={i} style={{ borderBottom: "1px solid #f0e7df" }}>
                       {/* ================= STATUS REPORT ================= */}
                       {apiType === "status" && (
                         <>
-                          <td style={{ color: "#2563eb", fontWeight: 600 }}>
+                          <td style={{ color: "#641b2b", fontWeight: 600 }}>
                             {item.business_loan_id}
                           </td>
 
@@ -590,7 +526,7 @@ function ReportPage({ title, apiType }) {
                                     : item.loan_status?.toUpperCase() === "P"
                                       ? "#fef9c3"
                                       : item.loan_status?.toUpperCase() === "C"
-                                        ? "#e0e7ff"
+                                        ? "#f8edf0"
                                         : "#fee2e2",
                                 color:
                                   item.loan_status?.toUpperCase() === "A"
@@ -598,7 +534,7 @@ function ReportPage({ title, apiType }) {
                                     : item.loan_status?.toUpperCase() === "P"
                                       ? "#854d0e"
                                       : item.loan_status?.toUpperCase() === "C"
-                                        ? "#3730a3"
+                                        ? "#641b2b"
                                         : "#991b1b",
                               }}
                             >
@@ -614,7 +550,7 @@ function ReportPage({ title, apiType }) {
                       {/* ================= CLOSURE REPORT ================= */}
                       {apiType === "closure" && (
                         <>
-                          <td style={{ color: "#2563eb", fontWeight: 600 }}>
+                          <td style={{ color: "#641b2b", fontWeight: 600 }}>
                             {item.business_loan_id}
                           </td>
 
@@ -698,7 +634,7 @@ function ReportPage({ title, apiType }) {
                         apiType !== "income" &&
                         apiType !== "expense" && (
                           <>
-                            <td style={{ color: "#2563eb", fontWeight: 600 }}>
+                            <td style={{ color: "#641b2b", fontWeight: 600 }}>
                               {item.business_loan_id}
                             </td>
 
@@ -724,7 +660,7 @@ function ReportPage({ title, apiType }) {
                     </tr>
                   ))}
 
-                  {!loading && data.length === 0 && (
+                  {!loading && shown.length === 0 && (
                     <tr>
                       <td
                         colSpan="6"

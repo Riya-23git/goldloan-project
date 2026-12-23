@@ -66,6 +66,14 @@
 @import "./collections.css";
 @import "./collect.css";
 @import "./master-setup.css";
-@import "./login.css";
+/* @import "./login.css"; */
+@import "./loginPage.css";
 @import "./users.css";
 @import "./renewal.css";
+
+@import "./reports.css";
+@import "./entity-form.css";
+@import "./loan-form-theme.css";
+
+/* Dashboard colours for older pages — keep LAST. Remove this line to undo. */
+@import "./app-theme.css";

@@ -1,20 +1,54 @@
 import React, { useEffect, useState, useRef, useContext } from "react";
 import { DatePicker } from "rsuite";
 import UploadIcon from "../svg/upload.svg";
-import GoldGrowth from "../Images/goldbag.png";
 import Gold from "../Images/handshake.png";
-import { Link, useNavigate } from "react-router-dom";
-import { useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCamera, faTimes, faUpload } from "@fortawesome/free-solid-svg-icons";
+import { faCamera, faTimes } from "@fortawesome/free-solid-svg-icons";
 import Api from "../api/api";
 import showModal from "../Components/PopupModels";
 import { Tooltip, Whisper } from "rsuite";
 import "../Styles/CustomerForm.css";
 import UserContext from "../Context/UserContext";
+import { faHandshake } from "@fortawesome/free-solid-svg-icons";
 
 import { toast } from "../utils/toast";
 import { log } from "../utils/logger";
+
+/* ------------------------------------------------------------------
+   Small reusable wrapper: label + (required star) + error + control
+------------------------------------------------------------------- */
+function Field({ label, required, error, hint, className = "", children }) {
+  return (
+    <div className={`cf-field ${className}`}>
+      <div className="cf-field-top">
+        <label className="cf-label">
+          {label}
+          {required && <span className="cf-star">*</span>}
+        </label>
+        {error ? (
+          <p className="cf-error">{error}</p>
+        ) : hint ? (
+          <p className="cf-hint">{hint}</p>
+        ) : null}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Section({ title, children }) {
+  return (
+    <div className="cf-section">
+      <div className="cf-section-head">
+        <span className="cf-section-mark" />
+        <h3 className="cf-section-title">{title}</h3>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 function CustomerForm() {
   const [errors, setErrors] = useState({});
   const location = useLocation();
@@ -35,8 +69,11 @@ function CustomerForm() {
   const branchId = user?.branch_id;
   const tenantId = user?.tenant_id;
   const userId = user?.user_id;
-  const tenant_name = user?.tenant_name;
   const username = user?.username;
+
+  const isEdit = !!(
+    passedState?.selectedCustomer?.customer_id || passedState?.customer_id
+  );
 
   // Initialize form data
   const [formData, setFormData] = useState({
@@ -68,7 +105,6 @@ function CustomerForm() {
   });
 
   log.sensitive("formData", formData);
-  // Fetch location on pincode change
 
   useEffect(() => {
     if (passedState?.selectedCustomer?.kyc) {
@@ -80,13 +116,11 @@ function CustomerForm() {
     }
   }, [passedState?.selectedCustomer]);
 
-  // EDIT MODE: when the list navigates here with only { customer_id } (no full
-  // selectedCustomer object), fetch the customer and prefill the form. This is
-  // what makes "Edit customer" actually work.
+  // EDIT MODE: when the list navigates here with only { customer_id },
+  // fetch the customer and prefill the form.
   useEffect(() => {
     const editId =
-      passedState?.customer_id ||
-      passedState?.selectedCustomer?.customer_id;
+      passedState?.customer_id || passedState?.selectedCustomer?.customer_id;
     if (!editId || passedState?.selectedCustomer) return; // already have data
     let cancelled = false;
     (async () => {
@@ -115,7 +149,12 @@ function CustomerForm() {
           state: c.state || "",
           country: c.country || "",
         }));
-        if (c.customer_photo) setImagePreview(c.customer_photo);
+        if (c.customer_photo) {
+          // photo is stored as a relative path — prefix it like getPhotoSrc does
+          setImagePreview(
+            `${import.meta.env.VITE_PHOTO_URL}/${c.customer_photo}`,
+          );
+        }
         setkyc((k) => ({
           ...k,
           doc_type: c.kyc?.doc_type || k.doc_type,
@@ -140,7 +179,7 @@ function CustomerForm() {
     };
   }, []);
 
-  // Validation logic
+  // ---------------- Validation ----------------
   const validateField = (name, value) => {
     let error = "";
     switch (name) {
@@ -220,22 +259,29 @@ function CustomerForm() {
     setErrors((prev) => ({ ...prev, [name]: error }));
   };
 
-  // Handlers
   const handleDateChange = (value) => {
     setFormData((prev) => ({ ...prev, date_of_birth: value }));
     validateField("date_of_birth", value);
   };
 
-  const validateKYC = () => {
+  // KYC type "Aadhaar" with an empty KYC Number: the Aadhaar number entered
+  // above is the KYC number. Without this, submit stopped with "KYC Number is
+  // required" even though the user had already typed their Aadhaar.
+  const resolveKyc = () =>
+    kyc.doc_type === "AADHAR" && !kyc.doc_number?.trim() && formData.aadhar_card_number
+      ? { ...kyc, doc_number: formData.aadhar_card_number }
+      : kyc;
+
+  const validateKYC = (kycData = kyc) => {
     let error = "";
-    let value = kyc.doc_number?.trim();
+    let value = kycData.doc_number?.trim();
 
     if (!value) {
       toast.warning("KYC Number is required");
       return false;
     }
 
-    switch (kyc.doc_type) {
+    switch (kycData.doc_type) {
       case "AADHAR":
         if (!/^\d{12}$/.test(value)) {
           error = "Aadhaar must be exactly 12 digits";
@@ -243,7 +289,7 @@ function CustomerForm() {
         break;
 
       case "PAN":
-        value = value.toUpperCase(); // 🔥 auto uppercase
+        value = value.toUpperCase();
         if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(value)) {
           error = "Invalid PAN format (ABCDE1234F)";
         }
@@ -278,14 +324,12 @@ function CustomerForm() {
 
     const allowedImageTypes = ["image/jpeg", "image/jpg", "image/png"];
     const allowedDocTypes = ["application/pdf", ...allowedImageTypes];
-
-    const maxFileSize = 10 * 1024 * 1024; // ⭐ 10MB LIMIT
+    const maxFileSize = 10 * 1024 * 1024; // 10MB
 
     if (name === "customer_photo" || name === "id_card_photo") {
       const file = files[0];
       if (!file) return;
 
-      // ⭐ Validate file type
       const isValidType =
         name === "customer_photo"
           ? allowedImageTypes.includes(file.type)
@@ -300,25 +344,20 @@ function CustomerForm() {
         return;
       }
 
-      // ⭐ Validate file size (10MB)
       if (file.size > maxFileSize) {
         toast.warning("File size must be less than 10MB");
         return;
       }
 
-      // Set file
       setFormData((prev) => ({ ...prev, [name]: file }));
       validateField(name, file);
-      setCapturedImage(null);
+      if (name === "customer_photo") setCapturedImage(null);
 
-      // Preview image
       if (name === "customer_photo") {
         const url = URL.createObjectURL(file);
         setImagePreview(url);
-        return () => URL.revokeObjectURL(url);
       }
     } else {
-      // Normal text fields
       let processedValue = value;
 
       if (
@@ -340,20 +379,18 @@ function CustomerForm() {
 
   const triggerFileInput = (id) => document.getElementById(id).click();
 
+  // ---------------- Camera ----------------
   const openCamera = async () => {
-    // Prevent double click if already opening or open
     if (showCamera) return;
 
-    setShowCamera(true); // Show UI immediately
+    setShowCamera(true);
 
     try {
-      // Stop existing streams
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((t) => t.stop());
         streamRef.current = null;
       }
 
-      // Request camera stream
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: "user",
@@ -367,7 +404,6 @@ function CustomerForm() {
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
 
-        // Wait for video to be loaded before showing it
         await new Promise((resolve) => {
           videoRef.current.onloadedmetadata = () => resolve();
           videoRef.current
@@ -377,12 +413,9 @@ function CustomerForm() {
       }
     } catch (err) {
       console.error("Camera error:", err);
-
       toast.warning(
         "Camera access denied or not available. Error: " + err.message,
       );
-
-      // Close camera UI if failed
       setShowCamera(false);
     }
   };
@@ -404,7 +437,6 @@ function CustomerForm() {
       return;
     }
 
-    // Check if video is ready to be captured
     if (video.readyState !== 4) {
       console.error("Video is not ready for capture");
       toast.warning("Camera not ready, please wait a moment");
@@ -427,23 +459,20 @@ function CustomerForm() {
         type: "image/jpeg",
       });
 
-      // Update form data and captured image
       setFormData((prev) => ({ ...prev, customer_photo: file }));
       setCapturedImage(URL.createObjectURL(blob));
-      setImagePreview(null); // Clear file preview if any
+      setImagePreview(null);
 
-      // Close camera after capture
       closeCamera();
-
-      // Validate the captured photo
       validateField("customer_photo", file);
     }, "image/jpeg");
   };
 
+  // ---------------- Submit (Add) ----------------
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (isSubmitting) return; // 🚫 prevent double click
+    if (isSubmitting) return;
 
     const requiredFields = [
       "first_name",
@@ -462,22 +491,32 @@ function CustomerForm() {
     Object.keys(formData).forEach((key) => validateField(key, formData[key]));
 
     const hasErrors = Object.values(errors).some((err) => err);
-    const hasEmptyRequired = requiredFields.some((field) => {
+    const emptyRequired = requiredFields.filter((field) => {
       if (field === "customer_photo") return !formData[field] && !capturedImage;
       return !formData[field];
     });
 
-    if (hasErrors || hasEmptyRequired) {
-      toast.warning("Please fill all required fields correctly!");
+    if (hasErrors || emptyRequired.length) {
+      // Name the fields, so the user knows what is stopping the submit.
+      const labels = {
+        first_name: "First Name", last_name: "Last Name", phone_number: "Phone Number",
+        gender: "Gender", aadhar_card_number: "Aadhaar Number", pincode: "Pincode",
+        city: "City", id_card_photo: "ID Proof", customer_photo: "Customer Photo",
+        date_of_birth: "Date of Birth", address: "Address",
+      };
+      const badFields = Object.entries(errors).filter(([, err]) => err).map(([k]) => k);
+      const names = [...new Set([...emptyRequired, ...badFields])].map((k) => labels[k] || k);
+      toast.warning(`Please check: ${names.join(", ")}`);
       return;
     }
 
-    if (!validateKYC()) return;
+    const kycToSend = resolveKyc();
+    if (!validateKYC(kycToSend)) return;
 
     const confirm = await showModal("Add Customer");
     if (!confirm) return;
 
-    setIsSubmitting(true); // 🔥 START LOADING
+    setIsSubmitting(true);
 
     try {
       const formattedDate = formData.date_of_birth
@@ -506,9 +545,9 @@ function CustomerForm() {
       formDataToSend.append(
         "kyc",
         JSON.stringify({
-          doc_type: kyc.doc_type,
-          doc_number: kyc.doc_number,
-          verified: kyc.verified,
+          doc_type: kycToSend.doc_type,
+          doc_number: kycToSend.doc_number,
+          verified: kycToSend.verified,
         }),
       );
 
@@ -524,10 +563,11 @@ function CustomerForm() {
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to add customer");
     } finally {
-      setIsSubmitting(false); // 🔥 STOP LOADING
+      setIsSubmitting(false);
     }
   };
 
+  // ---------------- Submit (Update) ----------------
   const handleUpdate = async (e, id) => {
     e.preventDefault();
     Object.keys(formData).forEach((key) => validateField(key, formData[key]));
@@ -579,10 +619,8 @@ function CustomerForm() {
     if (result) {
       const formDataToSend = new FormData();
       Object.entries(payload).forEach(([key, value]) => {
-        // On edit, customer_photo / id_card_photo come back as path STRINGS
-        // (not File objects). Sending a string to the file-upload middleware
-        // breaks the update, so skip photo fields unless the user picked a NEW
-        // file. The backend keeps the existing image when the field is absent.
+        // On edit, photo fields come back as path STRINGS. Skip them unless
+        // the user picked a NEW file; backend keeps the old image otherwise.
         if (
           (key === "customer_photo" || key === "id_card_photo") &&
           !(value instanceof File) &&
@@ -639,7 +677,7 @@ function CustomerForm() {
     }
   };
 
-  // Photo source logic — prioritize capturedImage
+  // Photo source — prioritize capturedImage
   const getPhotoSrc = () => {
     if (capturedImage) return capturedImage;
     if (imagePreview) return imagePreview;
@@ -651,70 +689,70 @@ function CustomerForm() {
     return null;
   };
 
+  const inputCls = (name) =>
+    errors[name] ? "cf-input cf-input-error" : "cf-input";
+
+  const idProofName =
+    formData.id_card_photo instanceof File
+      ? formData.id_card_photo.name
+      : formData.id_card_photo
+        ? formData.id_card_photo.split("/").pop() || "Uploaded Document"
+        : "Click to upload ID Proof";
+
   return (
-    <div className="CustomerFormMain">
-      <div className="CustomerFormLeft">
-        {/* ===== HEADER ===== */}
-        <div className="CustomerFormHead">
-          <div className="CustomerFormHead-1">
-            <h1 className="FormHeading">
-              {passedState?.customer_id ||
-              passedState?.selectedCustomer?.customer_id
-                ? "Edit Customer Details"
-                : "Customer Registration Form"}
+    <div className="cf-page">
+      <div className="cf-card">
+        {/* ============ LEFT : BRAND + PHOTO ============ */}
+        <aside className="cf-side">
+          <div className="cf-side-top">
+            <img className="cf-side-icon" src={Gold} alt="Gold Loan" />
+            <h1 className="cf-side-title">
+              {isEdit ? "Edit Customer Details" : "Customer Registration"}
             </h1>
-            <img className="FormHeadIcon" src={Gold} alt="Gold Loan" />
+            <p className="cf-side-sub">
+              {isEdit
+                ? "Update the customer's details and save your changes."
+                : "Add a new customer to start their gold loan."}
+            </p>
           </div>
 
-          {/* ===== PHOTO UPLOAD ===== */}
-          <div className="CustomerFormHead-2">
-            <input
-              id="customerPhotoInput"
-              type="file"
-              accept="image/jpeg,image/png"
-              onChange={handleChange}
-              name="customer_photo"
-              style={{ display: "none" }}
-              required
-            />
-
-            <div
-              className="relative"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-              }}
-            >
-              {/* Required Star */}
-              <span className="absolute top-[-10px] right-[-10px] text-danger text-xl font-bold z-20">
-                *
-              </span>
+          {/* stacked squares + photo */}
+          <div className="cf-stack">
+            <span className="cf-stack-layer cf-stack-gold" />
+            <span className="cf-stack-layer cf-stack-cream" />
+            <div className="cf-stack-layer cf-stack-front">
+              <input
+                id="customerPhotoInput"
+                type="file"
+                accept="image/jpeg,image/png"
+                onChange={handleChange}
+                name="customer_photo"
+                style={{ display: "none" }}
+              />
 
               {showCamera ? (
-                <div className="customer-photo-container">
+                <div className="cf-photo">
                   <video
                     ref={videoRef}
                     autoPlay
                     playsInline
                     muted
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      borderRadius: "50%",
-                    }}
+                    className="cf-video"
                   />
-                  <div className="absolute bottom-0 w-full flex justify-center gap-2 mb-2 z-20">
+                  <div className="cf-photo-actions">
                     <button
+                      type="button"
                       onClick={takePhoto}
-                      className="bg-ink-800 text-white p-2 rounded-full hover:bg-ink-800"
+                      className="cf-round-btn"
+                      title="Take photo"
                     >
                       <FontAwesomeIcon icon={faCamera} />
                     </button>
                     <button
+                      type="button"
                       onClick={closeCamera}
-                      className="bg-gray-500 text-white p-2 rounded-full hover:bg-gray-600"
+                      className="cf-round-btn cf-round-btn-grey"
+                      title="Close camera"
                     >
                       <FontAwesomeIcon icon={faTimes} />
                     </button>
@@ -722,604 +760,407 @@ function CustomerForm() {
                 </div>
               ) : (
                 <div
-                  className="customer-photo-container"
+                  className="cf-photo"
                   onClick={() => triggerFileInput("customerPhotoInput")}
                 >
                   {getPhotoSrc() ? (
                     <img src={getPhotoSrc()} alt="Customer" />
                   ) : (
-                    <div className="text-center text-gray-500">
-                      <FontAwesomeIcon
-                        icon={faCamera}
-                        className="text-2xl mb-1"
-                      />
-                      <div>Upload Photo</div>
+                    <div className="cf-photo-empty">
+                      <FontAwesomeIcon icon={faCamera} />
+                      <span>Upload Photo</span>
                     </div>
                   )}
                 </div>
               )}
-
+              
               <canvas ref={canvasRef} style={{ display: "none" }} />
-
-              {/* Camera Button */}
-              <button
-                onClick={openCamera}
-                disabled={showCamera}
-                className="mt-3 bg-ink-800 text-white px-4 py-2 rounded-full shadow hover:bg-ink-800 disabled:opacity-50 disabled:cursor-not-allowed"
-                title="Capture from Camera"
-              >
-                <FontAwesomeIcon icon={faCamera} /> Capture
-              </button>
             </div>
+             <div className="cf-side-bottom">
+            <button
+              type="button"
+              onClick={openCamera}
+              disabled={showCamera}
+              className="cf-capture"
+              title="Capture from Camera"
+            >
+              <FontAwesomeIcon icon={faCamera} /> Capture photo
+            </button>
+            {errors.customer_photo && (
+              <p className="cf-side-error">{errors.customer_photo}</p>
+            )}
+            <p className="cf-side-note">
+              Customer photo is required. JPG or PNG, up to 10MB.
+            </p>
           </div>
-        </div>
-
-        {/* ===== FORM ===== */}
-        <form
-          className="CustomerForm"
-          onSubmit={(e) => {
-            const editId =
-              passedState?.selectedCustomer?.customer_id ||
-              passedState?.customer_id;
-            return editId ? handleUpdate(e, editId) : handleSubmit(e);
-          }}
-        >
-          {/* === Name Fields === */}
-          <div className="CustomerForm-1">
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  First Name <span>*</span>
-                </label>
-                {errors.first_name && (
-                  <p className="error-message">{errors.first_name}</p>
-                )}
-              </div>
-              <div className="relative">
-                <input
-                  name="first_name"
-                  className={
-                    errors.first_name ? "InputsText error-feild" : "InputsText"
-                  }
-                  value={formData.first_name}
-                  onChange={handleChange}
-                  placeholder="Ex: John"
-                />
-              </div>
-            </div>
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  Last Name <span>*</span>
-                </label>
-                {errors.last_name && (
-                  <p className="error-message">{errors.last_name}</p>
-                )}
-              </div>
-              <div className="relative">
-                <input
-                  name="last_name"
-                  className={
-                    errors.last_name ? "InputsText error-feild" : "InputsText"
-                  }
-                  value={formData.last_name}
-                  onChange={handleChange}
-                  placeholder="Ex: Cena"
-                />
-              </div>
-            </div>
           </div>
 
-          {/* === DOB & Gender === */}
-          <div className="CustomerForm-1">
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  Date of Birth <span>*</span>
-                </label>
-                {errors.date_of_birth && (
-                  <p className="error-message">{errors.date_of_birth}</p>
-                )}
-              </div>
-              <div className="relative" style={{ height: "52px" }}>
+         
+        </aside>
 
-                <DatePicker
-                  format="dd-MMM-yyyy"
-                  onChange={handleDateChange}
-                  value={formData.date_of_birth}
-                  shouldDisableDate={(date) => date > today}
-                  placeholder="04-Dec-2025"
-                  className={`InputsText ${
-                    errors.date_of_birth ? "error-feild" : ""
-                  }`}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    paddingTop: "7px",
-                  }}
-                  container={() => document.querySelector(".CustomerForm")}
-                />
-              </div>
-            </div>
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  Gender <span>*</span>
-                </label>
-                {errors.gender && (
-                  <p className="error-message">{errors.gender}</p>
-                )}
-              </div>
-              <div className="relative">
-                <select
-                  name="gender"
-                  className={
-                    errors.gender ? "InputsText error-feild" : "InputsText"
-                  }
-                  value={formData.gender}
-                  onChange={handleChange}
+        {/* ============ RIGHT : FORM ============ */}
+        <section className="cf-main">
+          <form
+            className="cf-form"
+            onSubmit={(e) => {
+              const editId =
+                passedState?.selectedCustomer?.customer_id ||
+                passedState?.customer_id;
+              return editId ? handleUpdate(e, editId) : handleSubmit(e);
+            }}
+          >
+        <h2 className="cf-form-title">
+  <span className="cf-hand">
+    <FontAwesomeIcon icon={faHandshake} />
+  </span>
+  {isEdit ? "Edit customer" : "Register a new customer"}
+</h2>
+
+            {/* ---- 1. Personal ---- */}
+            <Section title="Personal information">
+              <div className="cf-grid">
+                <Field
+                  label="First Name"
+                  required
+                  error={errors.first_name}
                 >
-                  <option value="M">Male</option>
-                  <option value="F">Female</option>
-                  <option value="O">OTHERS</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          {/* === Phone Numbers === */}
-          <div className="CustomerForm-1">
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  Phone Number <span>*</span>
-                </label>
-                {errors.phone_number && (
-                  <p className="error-message">{errors.phone_number}</p>
-                )}
-              </div>
-              <div className="relative">
-                <input
-                  name="phone_number"
-                  className={
-                    errors.phone_number
-                      ? "InputsText error-feild"
-                      : "InputsText"
-                  }
-                  value={formData.phone_number}
-                  onChange={handleChange}
-                  placeholder="Ex: 9876543210"
-                  maxLength={10}
-                />
-              </div>
-            </div>
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">Alternate Phone Number</label>
-                {errors.alter_phone_number && (
-                  <p className="error-message">{errors.alter_phone_number}</p>
-                )}
-              </div>
-              <div className="relative">
-                <input
-                  name="alter_phone_number"
-                  className={
-                    errors.alter_phone_number
-                      ? "InputsText error-feild"
-                      : "InputsText"
-                  }
-                  value={formData.alter_phone_number}
-                  onChange={handleChange}
-                  placeholder="Ex: 9876543210"
-                  maxLength={10}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* === Aadhaar + KYC === */}
-
-          {/* 🔹 ROW 1: Aadhaar + KYC Type */}
-          <div className="CustomerForm-1">
-            {/* Aadhaar */}
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  Aadhaar Number <span>*</span>
-                </label>
-                {errors.aadhar_card_number && (
-                  <p className="error-message">{errors.aadhar_card_number}</p>
-                )}
-              </div>
-              <div className="relative">
-                <input
-                  name="aadhar_card_number"
-                  className={
-                    errors.aadhar_card_number
-                      ? "InputsText error-feild"
-                      : "InputsText"
-                  }
-                  value={formData.aadhar_card_number}
-                  onChange={handleChange}
-                  onBlur={handleCheckAadhaar}
-                  placeholder="123456789012"
-                  maxLength={12}
-                />
-              </div>
-            </div>
-
-            {/* KYC Type */}
-            <div className="Fields">
-              <label className="Labels">KYC Type</label>
-              <select
-                value={kyc.doc_type}
-                onChange={(e) =>
-                  setkyc((prev) => ({ ...prev, doc_type: e.target.value }))
-                }
-                className="InputsText"
-              >
-                <option value="AADHAR">Aadhaar</option>
-                <option value="PAN">PAN</option>
-                <option value="VOTER">Voter ID</option>
-                <option value="DL">Driving License</option>
-              </select>
-            </div>
-          </div>
-
-          {/* 🔹 ROW 2: KYC Number + Verified */}
-          <div className="CustomerForm-1">
-            {/* KYC Number */}
-            <div className="Fields">
-              <label className="Labels">KYC Number</label>
-              <input
-                value={kyc.doc_number}
-                onChange={(e) => {
-                  let val = e.target.value;
-
-                  switch (kyc.doc_type) {
-                    case "AADHAR":
-                      val = val.replace(/\D/g, "").slice(0, 12);
-                      break;
-
-                    case "PAN":
-                      val = val.toUpperCase().slice(0, 10);
-                      break;
-
-                    case "VOTER":
-                      val = val.replace(/[^A-Za-z0-9]/g, "").slice(0, 15);
-                      break;
-
-                    case "DL":
-                      val = val.replace(/[^A-Za-z0-9-]/g, "").slice(0, 20);
-                      break;
-
-                    default:
-                      break;
-                  }
-
-                  setkyc((prev) => ({
-                    ...prev,
-                    doc_number: val,
-                  }));
-                }}
-                maxLength={
-                  kyc.doc_type === "AADHAR"
-                    ? 12
-                    : kyc.doc_type === "PAN"
-                      ? 10
-                      : kyc.doc_type === "VOTER"
-                        ? 15
-                        : 20
-                }
-                className="InputsText"
-                placeholder={
-                  kyc.doc_type === "AADHAR"
-                    ? "Enter 12 digit Aadhaar"
-                    : kyc.doc_type === "PAN"
-                      ? "ABCDE1234F"
-                      : kyc.doc_type === "VOTER"
-                        ? "Enter Voter ID"
-                        : "Enter DL Number"
-                }
-              />
-            </div>
-
-            {/* KYC Verified */}
-            <div className="Fields">
-              <label className="Labels">KYC Verified</label>
-
-              <div className="flex gap-4 mt-2">
-                <label className="flex items-center gap-2 cursor-pointer">
                   <input
-                    type="radio"
-                    name="kyc_verified"
-                    checked={kyc.verified === 1}
-                    onChange={() => setkyc((p) => ({ ...p, verified: 1 }))}
+                    name="first_name"
+                    className={inputCls("first_name")}
+                    value={formData.first_name}
+                    onChange={handleChange}
+                    placeholder="Ex: John"
                   />
-                  <span className="text-green-600 font-medium">Yes</span>
-                </label>
+                </Field>
 
-                <label className="flex items-center gap-2 cursor-pointer">
+                <Field label="Last Name" required error={errors.last_name}>
                   <input
-                    type="radio"
-                    name="kyc_verified"
-                    disabled={user?.role !== "ADMIN"}
-                    checked={kyc.verified === 0}
-                    onChange={() => setkyc((p) => ({ ...p, verified: 0 }))}
+                    name="last_name"
+                    className={inputCls("last_name")}
+                    value={formData.last_name}
+                    onChange={handleChange}
+                    placeholder="Ex: Cena"
                   />
-                  <span className="text-red-600 font-medium">No</span>
-                </label>
-              </div>
-            </div>
-          </div>
+                </Field>
 
-          <div className="CustomerForm-1">
-            {/* 🔹 ID PROOF */}
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  ID Proof <span>*</span>
-                </label>
-                {errors.id_card_photo && (
-                  <p className="error-message">{errors.id_card_photo}</p>
-                )}
-              </div>
+           
+<Field
+  label="Date of Birth"
+  required
+  error={errors.date_of_birth}
+>
+ 
+<DatePicker
+  format="dd-MMM-yyyy"
+  editable
+  onChange={handleDateChange}
+  value={formData.date_of_birth}
+  shouldDisableDate={(date) => date > today}
+  placeholder="04-Dec-2025"
+  className={`cf-input cf-datepicker ${
+    errors.date_of_birth ? "cf-input-error" : ""
+  }`}
+  style={{ width: "100%" }}
+  container={() => document.querySelector(".cf-form")}
+/>
 
-              <Whisper
-                placement="top"
-                trigger="hover"
-                speaker={
-                  <Tooltip>
-                    <b>Allowed Files:</b> PDF, JPG, JPEG, PNG (Max 10MB)
-                  </Tooltip>
-                }
-              >
-                <div className="relative">
+</Field>
 
-                  <div
-                    className="InputsText flex items-center cursor-pointer pr-4"
-                    onClick={() => triggerFileInput("idPhotoInput")}
+
+                <Field label="Gender" required error={errors.gender}>
+                  <select
+                    name="gender"
+                    className={inputCls("gender")}
+                    value={formData.gender}
+                    onChange={handleChange}
                   >
-                    <span className="flex-1 truncate text-[#4d4e44]">
-                      {formData.id_card_photo instanceof File
-                        ? formData.id_card_photo.name
-                        : formData.id_card_photo
-                          ? formData.id_card_photo.split("/").pop() ||
-                            "Uploaded Document"
-                          : "Click to upload ID Proof"}
-                    </span>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                    <option value="O">Others</option>
+                  </select>
+                </Field>
+              </div>
+            </Section>
 
-                    <img
-                      src={UploadIcon}
-                      alt="Upload"
-                      className="w-5 h-5 ml-auto"
-                    />
+            {/* ---- 2. Contact ---- */}
+            <Section title="Contact details">
+              <div className="cf-grid">
+                <Field
+                  label="Phone Number"
+                  required
+                  error={errors.phone_number}
+                >
+                  <input
+                    name="phone_number"
+                    className={inputCls("phone_number")}
+                    value={formData.phone_number}
+                    onChange={handleChange}
+                    placeholder="Ex: 9876543210"
+                    maxLength={10}
+                  />
+                </Field>
+
+                <Field
+                  label="Alternate Phone Number"
+                  error={errors.alter_phone_number}
+                >
+                  <input
+                    name="alter_phone_number"
+                    className={inputCls("alter_phone_number")}
+                    value={formData.alter_phone_number}
+                    onChange={handleChange}
+                    placeholder="Ex: 9876543210"
+                    maxLength={10}
+                  />
+                </Field>
+
+                <Field label="Email" error={errors.email} className="cf-span-2">
+                  <input
+                    name="email"
+                    className={inputCls("email")}
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="example@domain.com"
+                  />
+                </Field>
+              </div>
+            </Section>
+
+            {/* ---- 3. KYC ---- */}
+            <Section title="KYC & identity">
+              <div className="cf-grid">
+                <Field
+                  label="Aadhaar Number"
+                  required
+                  error={errors.aadhar_card_number}
+                >
+                  <input
+                    name="aadhar_card_number"
+                    className={inputCls("aadhar_card_number")}
+                    value={formData.aadhar_card_number}
+                    onChange={handleChange}
+                    onBlur={handleCheckAadhaar}
+                    placeholder="123456789012"
+                    maxLength={12}
+                  />
+                </Field>
+
+                <Field label="KYC Type">
+                  <select
+                    value={kyc.doc_type}
+                    onChange={(e) =>
+                      setkyc((prev) => ({ ...prev, doc_type: e.target.value }))
+                    }
+                    className="cf-input"
+                  >
+                    <option value="AADHAR">Aadhaar</option>
+                    <option value="PAN">PAN</option>
+                    <option value="VOTER">Voter ID</option>
+                    <option value="DL">Driving License</option>
+                  </select>
+                </Field>
+
+                <Field label="KYC Number">
+                  <input
+                    value={kyc.doc_number}
+                    onChange={(e) => {
+                      let val = e.target.value;
+
+                      switch (kyc.doc_type) {
+                        case "AADHAR":
+                          val = val.replace(/\D/g, "").slice(0, 12);
+                          break;
+                        case "PAN":
+                          val = val.toUpperCase().slice(0, 10);
+                          break;
+                        case "VOTER":
+                          val = val.replace(/[^A-Za-z0-9]/g, "").slice(0, 15);
+                          break;
+                        case "DL":
+                          val = val.replace(/[^A-Za-z0-9-]/g, "").slice(0, 20);
+                          break;
+                        default:
+                          break;
+                      }
+
+                      setkyc((prev) => ({ ...prev, doc_number: val }));
+                    }}
+                    maxLength={
+                      kyc.doc_type === "AADHAR"
+                        ? 12
+                        : kyc.doc_type === "PAN"
+                          ? 10
+                          : kyc.doc_type === "VOTER"
+                            ? 15
+                            : 20
+                    }
+                    className="cf-input"
+                    placeholder={
+                      kyc.doc_type === "AADHAR"
+                        ? "Enter 12 digit Aadhaar"
+                        : kyc.doc_type === "PAN"
+                          ? "ABCDE1234F"
+                          : kyc.doc_type === "VOTER"
+                            ? "Enter Voter ID"
+                            : "Enter DL Number"
+                    }
+                  />
+                </Field>
+
+                <Field label="KYC Verified">
+                  <div className="cf-radios">
+                    <label className="cf-radio cf-radio-yes">
+                      <input
+                        type="radio"
+                        name="kyc_verified"
+                        checked={kyc.verified === 1}
+                        onChange={() => setkyc((p) => ({ ...p, verified: 1 }))}
+                      />
+                      <span>Yes</span>
+                    </label>
+
+                    <label className="cf-radio cf-radio-no">
+                      <input
+                        type="radio"
+                        name="kyc_verified"
+                        disabled={user?.role !== "ADMIN"}
+                        checked={kyc.verified === 0}
+                        onChange={() => setkyc((p) => ({ ...p, verified: 0 }))}
+                      />
+                      <span>No</span>
+                    </label>
                   </div>
-                </div>
-              </Whisper>
+                </Field>
 
-              <input
-                id="idPhotoInput"
-                type="file"
-                accept=".pdf,.jpg,.jpeg,.png"
-                onChange={handleChange}
-                name="id_card_photo"
-                style={{ display: "none" }}
-              />
-            </div>
-
-            {/* 🔹 EMAIL */}
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">Email</label>
-                {errors.email && (
-                  <p className="error-message">{errors.email}</p>
-                )}
+                <Field
+                  label="ID Proof"
+                  required
+                  error={errors.id_card_photo}
+                  className="cf-span-2"
+                >
+                  <Whisper
+                    placement="top"
+                    trigger="hover"
+                    speaker={
+                      <Tooltip>
+                        <b>Allowed Files:</b> PDF, JPG, JPEG, PNG (Max 10MB)
+                      </Tooltip>
+                    }
+                  >
+                    <div
+                      className={`${inputCls("id_card_photo")} cf-upload`}
+                      onClick={() => triggerFileInput("idPhotoInput")}
+                    >
+                      <span className="cf-upload-name">{idProofName}</span>
+                      <img src={UploadIcon} alt="Upload" className="cf-upload-icon" />
+                    </div>
+                  </Whisper>
+                  <input
+                    id="idPhotoInput"
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    onChange={handleChange}
+                    name="id_card_photo"
+                    style={{ display: "none" }}
+                  />
+                </Field>
               </div>
+            </Section>
 
-              <div className="relative">
-                <input
-                  name="email"
-                  className={
-                    errors.email ? "InputsText error-feild" : "InputsText"
-                  }
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="example@domain.com"
-                />
+            {/* ---- 4. Address ---- */}
+            <Section title="Address">
+              <div className="cf-grid">
+                <Field
+                  label="Address"
+                  required
+                  error={errors.address}
+                  hint={`${formData.address.length}/250`}
+                  className="cf-span-2"
+                >
+                  <input
+                    name="address"
+                    className={inputCls("address")}
+                    value={formData.address}
+                    onChange={handleChange}
+                    placeholder="House No, Street, Area, City"
+                    maxLength={250}
+                  />
+                </Field>
+
+                <Field label="Pin Code" required error={errors.pincode}>
+                  <input
+                    name="pincode"
+                    className={inputCls("pincode")}
+                    value={formData.pincode}
+                    onChange={handleChange}
+                    placeholder="560001"
+                    maxLength={6}
+                  />
+                </Field>
+
+                <Field label="City" required error={errors.city}>
+                  <input
+                    name="city"
+                    className={inputCls("city")}
+                    value={formData.city}
+                    onChange={handleChange}
+                    placeholder="Ex: Madurai"
+                  />
+                </Field>
+
+                <Field label="District" required error={errors.district}>
+                  <input
+                    name="district"
+                    className={inputCls("district")}
+                    value={formData.district}
+                    onChange={handleChange}
+                    placeholder="Ex: Theni"
+                  />
+                </Field>
+
+                <Field label="State" required error={errors.state}>
+                  <input
+                    name="state"
+                    className={inputCls("state")}
+                    value={formData.state}
+                    onChange={handleChange}
+                    placeholder="Ex: Tamil Nadu"
+                  />
+                </Field>
+
+                <Field label="Country" required error={errors.country}>
+                  <input
+                    name="country"
+                    className={inputCls("country")}
+                    value={formData.country}
+                    onChange={handleChange}
+                    placeholder="Ex: India"
+                  />
+                </Field>
               </div>
-            </div>
-          </div>
+            </Section>
 
-          {/* === Address === */}
-          <div className="full-Fields">
-            <div className="feilds-with-err">
-              <label className="Labels">
-                Address <span>*</span>
-              </label>
-              {errors.address ? (
-                <p className="error-message">{errors.address}</p>
-              ) : (
-                <p className="error-message text-gray-500">
-                  {formData.address.length}/250
-                </p>
-              )}
-            </div>
-            <div className="relative">
-              <input
-                name="address"
-                className={
-                  errors.address ? "InputsText error-feild" : "InputsText"
-                }
-                value={formData.address}
-                onChange={handleChange}
-                placeholder="House No, Street, Area, City"
-                maxLength={250}
-              />
-            </div>
-          </div>
-
-          {/* === Location Fields === */}
-          <div className="CustomerForm-1">
-            {/* PINCODE */}
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  Pin Code <span>*</span>
-                </label>
-
-                {errors.pincode && (
-                  <p className="error-message">{errors.pincode}</p>
-                )}
-              </div>
-
-              <div className="relative">
-
-                <input
-                  name="pincode"
-                  className={
-                    errors.pincode ? "InputsText error-feild" : "InputsText"
-                  }
-                  value={formData.pincode}
-                  onChange={handleChange}
-                  placeholder="560001"
-                  maxLength={6}
-                />
-              </div>
-            </div>
-
-            {/* CITY */}
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  City <span>*</span>
-                </label>
-
-                {errors.city && <p className="error-message">{errors.city}</p>}
-              </div>
-
-              <div className="relative">
-
-                <input
-                  name="city"
-                  className={
-                    errors.city ? "InputsText error-feild" : "InputsText"
-                  }
-                  value={formData.city}
-                  onChange={handleChange}
-                  placeholder="Ex: Madurai"
-                />
-              </div>
-            </div>
-
-            {/* DISTRICT */}
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  District <span>*</span>
-                </label>
-
-                {errors.district && (
-                  <p className="error-message">{errors.district}</p>
-                )}
-              </div>
-
-              <div className="relative">
-
-                <input
-                  name="district"
-                  className={
-                    errors.district ? "InputsText error-feild" : "InputsText"
-                  }
-                  value={formData.district}
-                  onChange={handleChange}
-                  placeholder="Ex: Theni"
-                />
-              </div>
-            </div>
-
-            {/* STATE */}
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  State <span>*</span>
-                </label>
-
-                {errors.state && (
-                  <p className="error-message">{errors.state}</p>
-                )}
-              </div>
-
-              <div className="relative">
-
-                <input
-                  name="state"
-                  className={
-                    errors.state ? "InputsText error-feild" : "InputsText"
-                  }
-                  value={formData.state}
-                  onChange={handleChange}
-                  placeholder="Ex: Tamil Nadu"
-                />
-              </div>
-            </div>
-
-            {/* COUNTRY */}
-            <div className="Fields">
-              <div className="feilds-with-err">
-                <label className="Labels">
-                  Country <span>*</span>
-                </label>
-
-                {errors.country && (
-                  <p className="error-message">{errors.country}</p>
-                )}
-              </div>
-
-              <div className="relative">
-
-                <input
-                  name="country"
-                  className={
-                    errors.country ? "InputsText error-feild" : "InputsText"
-                  }
-                  value={formData.country}
-                  onChange={handleChange}
-                  placeholder="Ex: India"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* === ACTIONS === */}
-          <div className="FooterButtons">
-            <div className="d-flex flex-column flex-md-row justify-content-md-between gap-3">
-              <Link
-                to="/customerDetails"
-                className="BackButton w-100 w-md-auto text-center"
-              >
+            {/* ---- Actions ---- */}
+            <div className="cf-actions">
+              <Link to="/customerDetails" className="cf-btn cf-btn-back">
                 Back
               </Link>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="SubmitButton w-100 w-md-auto"
+                className="cf-btn cf-btn-submit"
               >
-                {(() => {
-                  const isEdit =
-                    passedState?.selectedCustomer?.customer_id ||
-                    passedState?.customer_id;
-                  if (isSubmitting) return isEdit ? "Updating..." : "Saving...";
-                  return isEdit ? "Update Customer" : "Add Customer";
-                })()}
+                {isSubmitting
+                  ? isEdit
+                    ? "Updating..."
+                    : "Saving..."
+                  : isEdit
+                    ? "Update Customer"
+                    : "Add Customer"}
               </button>
             </div>
-          </div>
-        </form>
-      </div>
-
-      <div className="CustomerFormRight">
-        <img className="GoldGrowth" src={GoldGrowth} alt="Gold Growth" />
+          </form>
+        </section>
       </div>
     </div>
   );

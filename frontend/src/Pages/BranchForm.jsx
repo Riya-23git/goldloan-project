@@ -6,6 +6,7 @@ import Api from "../api/api";
 import showModal from "../Components/PopupModels";
 import UserContext from "../Context/UserContext";
 import "../Styles/BranchForm.css";
+import "../Styles/entity-form.css";
 
 import { toast } from "../utils/toast";
 function BranchForm() {

@@ -369,7 +369,7 @@ function DocumentsStep({
 
       {/* ---------- SANCTION READINESS RAIL ---------- */}
       <aside className="dc-rail">
-        <section className="ds-card">
+        <section className="ds-card ds-san">
           <header className="ds-card-head">
             <span className="ds-card-title">Sanction Readiness</span>
           </header>

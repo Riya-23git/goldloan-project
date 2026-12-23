@@ -1,0 +1,126 @@
+/* ===========================================================================
+   APP THEME BRIDGE — Dashboard look everywhere
+   ===========================================================================
+   The Dashboard (DashBoard.css) defines the app's colours as --dash-* tokens:
+   maroon #641b2b, gold #c89a3a, ink #29232a, page #f7f5f6, white cards.
+
+   Older stylesheets each carry their own palette (--primary near-black,
+   indigo focus rings, cool-grey pages). This file points those older
+   variables at the Dashboard tokens so every page shares one look,
+   without editing each stylesheet.
+
+   Loaded LAST from all.css. To undo: remove its @import line in all.css.
+   =========================================================================== */
+
+/* Legacy globals from CustomerDetails.css (used by Customer, User, Branch,
+   Company, Reports and LogDownload pages). */
+html:root {  /* html:root beats :root, so a page stylesheet loaded later cannot undo it */
+  --primary: var(--dash-maroon);
+  --primary-hover: var(--dash-maroon-dark);
+  --success: var(--dash-green);
+  --success-hover: #12613e;
+  --danger: var(--dash-red);
+  --danger-hover: #9c2a38;
+  --warning: var(--dash-amber);
+  --gold: var(--dash-gold);
+  --gold-hover: #a97f2b;
+}
+
+/* Accounts (Accounts.jsx → voucher-modern.css). `body .vex` beats `.vex`
+   even though that stylesheet loads later with the page. */
+body .vex {
+  --vex-bg: var(--dash-page);
+  --vex-ink: var(--dash-ink);
+  --vex-ink-2: var(--dash-muted);
+  --vex-line: var(--dash-border);
+  --vex-brand: var(--dash-maroon);
+  --vex-brand-2: #7d2537;
+  --vex-gold: var(--dash-gold);
+  --vex-gold-soft: var(--dash-gold-light);
+  --vex-focus: var(--dash-maroon);
+  --vex-good: var(--dash-green);
+  --vex-danger: var(--dash-red);
+  --vex-radius: 16px;
+  --vex-shadow: 0 8px 24px rgba(57, 18, 29, 0.055);
+}
+
+/* Accounts suite: Day Book, Trial Balance, Balance Sheet, Voucher Entry
+   (accounts-suite.css). */
+body .acx-root {
+  --acx-paper: var(--dash-page);
+  --acx-ink: var(--dash-ink);
+  --acx-ink-2: var(--dash-muted);
+  --acx-line: var(--dash-border);
+  --acx-maroon: var(--dash-maroon);
+  --acx-maroon-2: #7d2537;
+  --acx-gold: var(--dash-gold);
+  --acx-gold-soft: var(--dash-gold-light);
+  --acx-focus: var(--dash-maroon);
+  --acx-cr: var(--dash-green);
+  --acx-dr: var(--dash-red);
+  --acx-radius-lg: 16px;
+  --acx-shadow: 0 8px 24px rgba(57, 18, 29, 0.055);
+}
+
+/* Form error text (UserForm, BranchForm) — Dashboard red, not #ff4d4f. */
+.error-message {
+  color: var(--dash-red);
+}
+
+/* ===========================================================================
+   ONE TYPE SCALE FOR THE WHOLE APP
+   ---------------------------------------------------------------------------
+   Taken from the Dashboard: body 14px, section heading (.dash-h) ≈ 18px.
+     Page title (top Header h1) .......... 23px  (Header.css, unchanged)
+     h1 inside a page .................... 22px
+     h2  section heading ................. 18px
+     h3  sub heading ..................... 15px
+     h4–h6 small heading ................. 14px
+     p, li, td, label, inputs ............ 14px  (content)
+     th  table header .................... 12px
+   Each page stylesheet sets its own sizes, often with Tailwind or !important,
+   so these rules need !important to win. The side menu, the top Header and
+   the login screen keep their own sizes. Delete this block to undo.
+   =========================================================================== */
+#root :is(h1):not(.gl-menu *, header.w-full *, .lg *) {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+}
+#root :is(h2):not(.gl-menu *, header.w-full *, .lg *) {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+#root :is(h3):not(.gl-menu *, header.w-full *, .lg *) {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+#root :is(h4, h5, h6):not(.gl-menu *, header.w-full *, .lg *) {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+#root :is(p, li, td, label, input, select, textarea):not(.gl-menu *, header.w-full *, .lg *) {
+  font-size: 14px !important;
+}
+#root th:not(.gl-menu *, header.w-full *, .lg *) {
+  font-size: 12px !important;
+}
+
+/* Branch Management: the page's own title bar (.royal-surface) shows as a grey
+   strip and its search icon sits on the placeholder. Match the Loans toolbar. */
+.CustomerDetailsPage .royal-surface,
+.CustomerDetailsPage .royal-surface.royal-surface {
+  margin: 20px 28px 0;
+  background: #fffdf9 !important;
+  border: 1px solid #e9e0d6 !important;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(65, 29, 31, 0.055) !important;
+}
+.CustomerDetailsPage .royal-surface h1 {
+  color: var(--dash-maroon) !important;
+}
+.CustomerDetailsPage .royal-surface input.pl-10 {
+  padding-left: 40px !important;
+}

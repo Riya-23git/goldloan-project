@@ -41,19 +41,11 @@ function BranchDetails() {
 
   const navigate = useNavigate();
 
-  // Handle responsive menu
-  // Handle responsive menu
-  const handleResize = () => {
-    setMenuVisible(window.innerWidth >= 1300);
-  };
+  // Menu stays visible on every screen width, like the Dashboard and Loans pages.
+  // Only the Header menu button hides it (it used to auto-hide below 1300px).
+
 
   const toggleMenu = () => setMenuVisible((prev) => !prev);
-
-  useEffect(() => {
-    window.addEventListener("resize", handleResize);
-    handleResize();
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   // ✅ Fetch branches with head branch normalization
   const getBranches = useCallback(
@@ -211,11 +203,6 @@ function BranchDetails() {
 
   return (
     <div
-      onClick={() => {
-        if (menuVisible && window.innerWidth < 1300) {
-          setMenuVisible(false);
-        }
-      }}
       className="CustomerDetailsPage"
       style={{ position: "relative" }}
     >

@@ -229,6 +229,26 @@ const ROUTE_POLICY = [
 
   // ── Dashboard (MANAGER and up — matches the frontend menu) ───────────────
   { method: "GET", path: "/dashboard", role: "MANAGER" },
+
+  // ── Bank pledge module (maker-checker; suffix rules must stay first) ─────
+  // Checker != maker is also enforced in Service/bank/BankService.js.
+  { method: "POST", path: "/bank/pledges/", role: "ADMIN", suffix: "/approve" },
+  { method: "POST", path: "/bank/pledges/", role: "MANAGER", suffix: "/repledge" },
+  { method: "POST", path: "/bank/pledges/", role: "ADMIN", suffix: "/interest" },
+  { method: "POST", path: "/bank/pledges/", role: "ADMIN", suffix: "/charge" },
+  { method: "POST", path: "/bank/pledges/", role: "ADMIN", suffix: "/payment" },
+  { method: "POST", path: "/bank/pledges/", role: "ADMIN", suffix: "/reverse" },
+  { method: "POST", path: "/bank/pledges/", role: "ADMIN", suffix: "/close" },
+  { method: "POST", path: "/bank/redemptions/", role: "ADMIN", suffix: "/pay-bank" },
+  { method: "POST", path: "/bank/redemptions/", role: "MANAGER", suffix: "/bank-release" },
+  { method: "POST", path: "/bank/redemptions/", role: "MANAGER", suffix: "/release" },
+  { method: "POST", path: "/bank/redemptions/", role: "MANAGER", suffix: "/cancel" },
+  { method: "POST", path: "/bank/pledges/", role: "MANAGER", suffix: "/cancel" },
+  { method: "POST", path: "/bank/pledges", role: "MANAGER" },
+  { method: "POST", path: "/bank/pockets/", role: "MANAGER", suffix: "/verify" },
+  { method: "POST", path: "/bank/movements/", role: "MANAGER", suffix: "/verify" },
+  { method: "POST", path: "/bank/banks", role: "ADMIN" },
+  { method: "PUT", path: "/bank/banks", role: "ADMIN" },
 ];
 
 /** Default floor when no explicit rule matches. */

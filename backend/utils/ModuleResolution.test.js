@@ -281,13 +281,13 @@ for (const file of files) {
  * one to make the build green.
  */
 const KNOWN_BROKEN = [
-  "Controller/LedgerController.js → service.getAllDetailedLedgerByTenant()",
-  "Controller/LoanController.js → loanValidation.isIdPresentOrNot()",
-  "Controller/TenantController.js → tenantValidate.getTenantByTenatnameAndIdValidation()",
+  // False positive: the scanner matches `goldService.` inside
+  // `loan_goldService.getLoanByGoldId()`, which does exist.
   "Validation/LoanValidation.js → goldService.getLoanByGoldId()",
 ];
 
-const uniqueBad = [...new Set(badCalls)];
+// Normalise Windows path separators so entries match on every OS.
+const uniqueBad = [...new Set(badCalls.map((m) => m.replace(/\\/g, "/")))];
 const isKnown = (msg) => KNOWN_BROKEN.some((k) => msg.startsWith(k));
 const newlyBroken = uniqueBad.filter((m) => !isKnown(m));
 const stillBroken = uniqueBad.filter(isKnown);

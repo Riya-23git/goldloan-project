@@ -73,6 +73,9 @@ const STUB_PATTERNS = [
   /utils\/Convertion/,
   /utils\/Date/,
   /Config\//,
+  // Need JWT_SECRET etc. at import time; not part of the barrel's shape.
+  /Logics\/TokenService/,
+  /utils\/BuildUserContext/,
 ];
 
 /** Any bare npm package (no ./ or ../ prefix) that isn't a Node builtin. */
@@ -80,7 +83,9 @@ const BUILTINS = new Set(require("module").builtinModules);
 const ALSO_STUB = /(Config\/|utils\/(AuditUtils|CalculateEmi|Convertion|Date))/;
 const isUninstalledPackage = (r) =>
   ALSO_STUB.test(r) ||
-  !r.startsWith(".") && !r.startsWith("/") && !BUILTINS.has(r);
+  // path.isAbsolute: on Windows an absolute path is "D:\..." — without this
+  // check the real loan modules were stubbed out and the test saw no exports.
+  !r.startsWith(".") && !path.isAbsolute(r) && !BUILTINS.has(r);
 
 const originalLoad = Module._load;
 Module._load = function (request, parent, isMain) {

@@ -1,0 +1,84 @@
+/* ===========================================================================
+   GOLD LOAN FORM — Loans-page look for the 3 steps
+   ===========================================================================
+   The Customer, Loan Details and Documents steps (.cs-wrap, .ld-wrap,
+   .dc-wrap) each sit on a solid maroon block with white headings. Every other
+   screen uses a cream page with white cards, a maroon heading and a gold
+   accent (Dashboard, Loans, Reports, Users). This file switches the three
+   steps to that look without touching CustomerStep.css, LoanDetailsStep.css
+   or DocumentsStep.css. `#root` makes it win over those files' !important
+   rules. Delete this file's @import in all.css to go back.
+   =========================================================================== */
+
+/* Cream page instead of the maroon block */
+#root :is(.cs-wrap, .ld-wrap, .dc-wrap) {
+  background: #f6f2eb !important;
+  padding: 20px 24px !important;
+  border-radius: 14px;
+}
+
+/* Step heading row: maroon title + gold underline, muted hint */
+#root :is(.cs-page-head, .ld-page-head, .dc-page-head) {
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e9e0d6 !important;
+}
+
+#root :is(.cs-page-head, .ld-page-head, .dc-page-head) h2 {
+  color: #641f2c !important;
+  font-family: "DM Sans", sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+#root :is(.cs-page-head, .ld-page-head, .dc-page-head) h2::after {
+  content: "";
+  display: block;
+  width: 62px;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #641f2c, #bd9140);
+}
+
+#root :is(.cs-page-head, .ld-page-head, .dc-page-head) :is(.cs-hint, .ld-hint, .dc-hint),
+#root .cs-hint.cs-span1 {
+  color: #887a76 !important;
+}
+
+/* Hints elsewhere: muted brown, not dark red */
+#root .cs-hint,
+#root .dc-hint {
+  color: #887a76 !important;
+}
+
+/* Cards: Loans-page card (thin border, soft shadow, gold top bar) */
+#root :is(.cs-wrap, .ld-wrap, .dc-wrap) .ds-card {
+  background: #fffdf9 !important;
+  border: 1px solid #e9e0d6 !important;
+  box-shadow: 0 5px 20px rgba(65, 29, 31, 0.055) !important;
+}
+
+#root :is(.cs-wrap, .ld-wrap, .dc-wrap) .ds-card-head {
+  border-top: 3px solid #bd9140 !important;
+  border-bottom: 1px solid #e9e0d6 !important;
+}
+
+#root :is(.cs-wrap, .ld-wrap, .dc-wrap) .ds-card-head .ld-hint {
+  color: #887a76 !important;
+}
+
+/* Inputs: the step files paint every input goldenrod — use the Loans border */
+#root :is(.cs-wrap, .ld-wrap, .dc-wrap) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea, .rs-input, .rs-picker-toggle) {
+  border: 1px solid #e4d9cf !important;
+  background-color: #fff !important;
+}
+
+#root :is(.cs-wrap, .ld-wrap, .dc-wrap) :is(input, select, textarea):focus {
+  border-color: #bd9140 !important;
+  box-shadow: 0 0 0 3px rgba(189, 145, 64, 0.12) !important;
+}
+
+/* Right-hand summary rail lines up with the first card */
+#root .cs-rail {
+  margin-top: 70px !important;
+}

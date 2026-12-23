@@ -881,9 +881,9 @@ function GLTenure({
                     <div
                       className="card flex-1 min-w-[140px] max-w-[200px] p-3 rounded-lg border cursor-pointer transition-all text-center"
                       style={{
-                        backgroundColor: pt === "E" ? "#2563eb" : "var(--ds-surface)",
+                        backgroundColor: pt === "E" ? "#641b2b" : "var(--ds-surface)",
                         color: pt === "E" ? "var(--ds-surface)" : "#000",
-                        borderColor: pt === "E" ? "#2563eb" : "#d1d5db",
+                        borderColor: pt === "E" ? "#641b2b" : "#d1d5db",
                       }}
                       onClick={() =>
                         setFormData((prev) => ({ ...prev, payType: "E" }))
@@ -905,9 +905,9 @@ function GLTenure({
                     <div
                       className="card flex-1 min-w-[140px] max-w-[200px] p-3 rounded-lg border cursor-pointer transition-all text-center"
                       style={{
-                        backgroundColor: pt === "BP" ? "#2563eb" : "var(--ds-surface)",
+                        backgroundColor: pt === "BP" ? "#641b2b" : "var(--ds-surface)",
                         color: pt === "BP" ? "var(--ds-surface)" : "#000",
-                        borderColor: pt === "BP" ? "#2563eb" : "#d1d5db",
+                        borderColor: pt === "BP" ? "#641b2b" : "#d1d5db",
                       }}
                       onClick={() =>
                         setFormData((prev) => ({ ...prev, payType: "BP" }))
@@ -929,9 +929,9 @@ function GLTenure({
                     <div
                       className="card flex-1 min-w-[140px] max-w-[200px] p-3 rounded-lg border cursor-pointer transition-all text-center"
                       style={{
-                        backgroundColor: pt === "BPM" ? "#2563eb" : "var(--ds-surface)",
+                        backgroundColor: pt === "BPM" ? "#641b2b" : "var(--ds-surface)",
                         color: pt === "BPM" ? "var(--ds-surface)" : "#000",
-                        borderColor: pt === "BPM" ? "#2563eb" : "#d1d5db",
+                        borderColor: pt === "BPM" ? "#641b2b" : "#d1d5db",
                       }}
                       onClick={() =>
                         setFormData((prev) => ({ ...prev, payType: "BPM" }))

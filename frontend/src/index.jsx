@@ -2,6 +2,11 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
+   import "bootstrap/dist/css/bootstrap.min.css";
+   import "./Styles/Dashboard.css"
+  //  import "./Components/MenuToggle.js";
+
+
 // ── Design tokens ───────────────────────────────────────────────────────────
 // MUST be imported globally, and FIRST.
 //
@@ -45,6 +50,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 //    this before Bootstrap and Bootstrap wins instead — which is a different
 //    bug, not a fix.
 import "./Styles/all.css";
+
 // ⚡ WEAK-POINT #24 — rsuite's stylesheet was imported in 16 component files.
 // Bundlers dedupe it, but every one of those imports forces the component's
 // chunk to depend on the full rsuite CSS, which defeats the code splitting
@@ -56,6 +62,7 @@ import App from "./App";
 import { ThemeProvider } from "./Components/ThemeContext";
 import { BrowserRouter } from "react-router-dom";
 import { UserProvider } from "./Context/UserContext";
+
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 

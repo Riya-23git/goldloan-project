@@ -1,411 +1,738 @@
-/* ====================== RESET & VARIABLES ====================== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap");
 
-  
-  /* ====================== PAGE LAYOUT ====================== */
-  
-  .CustomerFormMain {
-    width: 100vw;
-    min-height: 100vh;
-    background-color: var(--background-color);
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 24px 16px;
-  }
-  
-  .CustomerFormLeft {
-    width: 100%;
-    max-width: 900px;
-    background-color: var(--white);
-    border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    padding: 32px;
-    margin: 24px 0;
-  }
-  
-  /* Hide right decorative panel */
-  .CustomerFormRight {
-    display: none;
-  }
-  
-  /* ====================== FORM HEADER ====================== */
-  
-  .CustomerFormHead {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin-bottom: 36px;
-    gap: 16px;
-  }
-  
-  .FormHeading {
-    font-size: var(--xxlfont);
-    font-weight: 800;
-    margin: 0;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1.2;
-  }
-  
-  .FormHeadIcon {
-    width: 80px;
-    height: 60px;
-    opacity: 0.85;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
-  }
+/* ============================================================
+   CustomerForm — Maroon + Gold (matches reference design)
+   Works with the current CustomerForm.jsx (cf-* class names).
 
-  .customer-photo-container {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    overflow: hidden; /* 🔑 Essential to clip the image */
-    border: 3px solid var(--primary-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--tertiary-color);
-    cursor: pointer;
-    transition: all 0.25s ease;
-    box-shadow: 0 4px 8px rgba(67, 97, 238, 0.1);
-  }
-  
-  .customer-photo-container:hover {
-    transform: scale(1.03);
-    box-shadow: 0 6px 12px rgba(67, 97, 238, 0.2);
-  }
-  
-  /* Make the image inside perfectly round */
-  .customer-photo-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* 🔑 Ensures no distortion */
-    border-radius: 50%; /* 🔑 Ensures circular crop even if container changes */
-  }
-  
-  .CustomerFormHead-2 {
-    position: relative;
-    display: flex;
-    justify-content: center;
-  }
-  
-  /* ====================== PHOTO UPLOAD ====================== */
-  
-  .customer-photo {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--primary-color);
-    transition: all 0.3s ease;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(67, 97, 238, 0.12);
-  }
-  
-  .customer-photo:hover {
-    transform: scale(1.03);
-    border-color: var(--primary-hover);
-  }
-  
-  /* ====================== FORM LAYOUT ====================== */
-  
-  .CustomerForm {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-  
-  /* Enforce 2 columns on desktop, 1 on mobile */
-  .CustomerForm-1,
-  .CustomerForm-2,
-  .CustomerForm-3,
-  .CustomerForm-4 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  
-  @media (max-width: 768px) {
-    .CustomerForm-1,
-    .CustomerForm-2,
-    .CustomerForm-3,
-    .CustomerForm-4 {
-      grid-template-columns: 1fr;
-    }
-  }
-  
-  .Fields,
-  .photoFields,
-  .SelectFields {
-    width: 100%;
-    position: relative;
-  }
-  
-  .full-Fields {
-    width: 100%;
-    position: relative;
-  }
-  
-  /* ====================== LABELS & ERRORS ====================== */
-  
-  .Labels {
-    font-size: var(--mfont);
-    font-weight: 700;
-    color: var(--secondary-color);
-    margin-bottom: 8px;
-    display: block;
-  }
-  
-  .Labels span {
-    color: var(--failed);
-  }
-  
-  .feilds-with-err {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-  }
-  
-  .error-message {
-    font-size: var(--smfont);
-    color: var(--failed);
-    margin: 4px 0 0;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  
-  .error-message::before {
-    content: "⚠️";
-    font-size: 0.9em;
-  }
-  
-  /* ====================== INPUTS & SELECTS ====================== */
-  
-  .InputsText,
-  .InputsText1,
-  .SelectBox {
-    width: 100%;
-    height: 48px;
-    padding: 0 16px;
-    padding-left: 48px;
-    border: 1px solid var(--lwhite);
-    border-radius: 12px;
-    background-color: var(--tertiary-color);
-    color: var(--secondary-color);
-    font-size: var(--mfont);
-    font-weight: 600;
-    outline: none;
-    transition: all 0.2s ease;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-  }
-  
-  .InputsText::placeholder,
-  .InputsText1::placeholder,
-  .SelectBox::placeholder {
-    color: var(--ds-faint-3);
-  }
-  
-  .InputsText:focus,
-  .InputsText:hover,
-  .SelectBox:focus,
-  .SelectBox:hover {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
-  }
-  
-  .error-feild {
-    border-color: var(--failed) !important;
-    background-color: var(--ds-bad-wash) !important;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
-  }
-  
-  /* Special case: InputsText1 is a clickable file upload wrapper */
-  .InputsText1 {
-    display: flex;
-    align-items: center;
-    padding: 0;
-    height: auto;
-    min-height: 48px;
-    background: none;
-    border: none;
-    box-shadow: none;
-  }
-  
-  .InputsText1 > div {
-    width: 100%;
-    padding: 0 16px;
-    padding-left: 48px;
-    border: 1px solid var(--lwhite);
-    border-radius: 12px;
-    background-color: var(--tertiary-color);
-    color: var(--secondary-color);
-    font-size: var(--mfont);
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    transition: all 0.2s ease;
-    position: relative;
-  }
-  
-  .InputsText1 > div:hover {
-    border-color: var(--primary-color);
-    background-color: #edf2ff;
-  }
-  
-  .Photo-Logo {
-    width: 24px !important;
-    height: 24px !important;
-    margin-left: auto;
-    margin-right: 12px;
-    opacity: 0.8;
-  }
-  
-  .icon {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--primary-color);
-    font-size: 1.1rem;
-    pointer-events: none;
-  }
-  
-  /* ====================== BUTTONS ====================== */
-  
-  .FooterButtons {
-    margin-top: 24px;
-  }
-  
-  .BackButton,
-  .SubmitButton {
-    padding: 12px 28px;
-    font-size: var(--lgfont);
-    font-weight: 700;
-    border-radius: 12px;
-    cursor: pointer;
-    outline: none;
-    transition: all 0.25s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-decoration: none;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    border: none;
-    flex: 1;
-    max-width: 240px;
-  }
-  
-  .SubmitButton {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
-    color: white;
-    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
-  }
-  
-  .SubmitButton:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(67, 97, 238, 0.4);
-  }
-  
-  .BackButton {
-    background-color: var(--white);
-    color: var(--primary-color);
-    border: 1px solid var(--lwhite);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  }
-  
-  .BackButton:hover {
-    background-color: var(--tertiary-color);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  }
-  
-  /* Mobile: stack buttons */
-  @media (max-width: 576px) {
-    .FooterButtons .col-12 {
-      flex-direction: column !important;
-      gap: 12px;
-    }
-  
-    .BackButton,
-    .SubmitButton {
-      width: 100%;
-      max-width: none;
-    }
-  }
-  
-  /* ====================== RESPONSIVE TWEAKS ====================== */
-  
-  @media (max-width: 768px) {
-    .CustomerFormLeft {
-      padding: 24px 16px;
-    }
-  
-    .FormHeading {
-      font-size: 1.375rem;
-    }
-  
-    .InputsText,
-    .InputsText1,
-    .SelectBox {
-      height: 46px;
-      padding-left: 44px;
-      font-size: var(--mfont);
-    }
-  
-    .icon {
-      left: 14px;
-      font-size: 1rem;
-    }
-  }
+   Layout:  [ cream FORM panel | gold PHOTO panel ]
+   NOTE: this file expects to live in  src/Styles/  so that
+   ../Images/handshake.png resolves correctly.
+   ============================================================ */
 
-/* ============================================================================
-   BASE INPUT + ICON RULES (fix for icon overlapping the typed text).
-   The existing .InputsText / .icon rules were trapped inside @media blocks, so
-   at some widths the input got no left padding while the icon still sat at
-   left:16px — landing on top of the first character. These base rules apply at
-   ALL widths so the icon always has its own gutter. Appended last to win.
-   ============================================================================ */
-.feilds-with-err .relative,
-.feilds-with-err > .relative,
-.relative {
+:root {
+  --maroon-950: #2e050c;
+  --maroon-900: #3d0711;
+  --maroon-800: #560b18;
+  --maroon-700: #6e1022;
+  --gold-600: #a8832f;
+  --gold-500: #c9a24b;
+  --gold-400: #d9b865;
+  --gold-300: #e8cf8f;
+  --gold-200: #f3e2b3;
+  --cream: #fbf3e2;
+  --cream-2: #f6ead2;
+  --ink: #3a2a2a;
+  --ink-soft: #7a6a64;
+  --field-line: #e6d6b4;
+  --danger: #c0392b;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ============================================================
+   PAGE  (maroon canvas + gold ribbons + leaves)
+   ============================================================ */
+.cf-page {
   position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 48px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--sans);
+  color: var(--ink);
+background: url("../Images/Formback.png") no-repeat;
+background-size: cover;
+background-position: top center;
+
+
 }
-.relative .InputsText,
-.relative .SelectBox,
-.feilds-with-err .InputsText,
-.feilds-with-err .SelectBox,
-.InputsText1 > div {
-  /* Icons were removed from these fields, so no left gutter is needed.
-     Keep a normal, comfortable padding. */
-  padding-left: 14px !important;
+/* ============================================================
+   CARD   (form left, gold panel right)
+   ============================================================ */
+.cf-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 850px;
+  display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(0, 2.02fr);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--cream);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  box-shadow:
+    0 0 0 3px var(--gold-400),
+    0 0 0 5px rgba(232, 207, 143, 0.35),
+    0 30px 70px rgba(0, 0, 0, 0.5) ;
 }
-.relative .icon,
-.feilds-with-err .icon {
+
+/* swap visual order: form on the left, gold panel on the right */
+.cf-side {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.cf-main {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* ============================================================
+   LEFT — FORM
+   ============================================================ */
+.cf-main {
+  min-width: 0;
+  padding: 30px 34px 28px;
+  background: linear-gradient(180deg, #fdf7ea 0%, var(--cream-2) 100%);
+}
+
+.cf-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---- header: maroon icon + serif title + tagline ---- */
+.cf-form-title {
+  position: relative;
+  margin: 0 0 6px;
+  padding: 2px 0 30px 62px;
+  min-height: 46px;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--maroon-800);
+}
+
+.cf-hand {
   position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--primary-color);
-  font-size: 1.05rem;
-  pointer-events: none;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: var(--maroon-800);
+  box-shadow: inset 0 0 0 1px rgba(232, 207, 143, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--gold-300);
+}
+
+.cf-form-title::after {
+  content: "Create a new customer profile to get started.";
+  position: absolute;
+  left: 62px;
+  bottom: 0;
+  padding-bottom: 8px;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  /* background: linear-gradient(var(--gold-500), var(--gold-500)) left bottom / 56px 2px no-repeat; */
+}
+
+/* ---- sections: no visible headings in this design ---- */
+.cf-section {
+  display: block;
+}
+
+.cf-section-head {
+  display: none;
+}
+
+.cf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 22px;
+}
+
+.cf-section + .cf-section {
+  margin-top: 12px;
+}
+
+.cf-span-2 {
+  grid-column: span 2;
+}
+
+/* ---- field ---- */
+.cf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cf-field-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 14px;
+}
+
+.cf-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink) !important;
+}
+
+.cf-star {
+  color: var(--danger);
+  margin-left: 3px;
+}
+
+.cf-error,
+.cf-hint {
+  margin: 0;
+  font-size: 0.64rem;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.cf-error {
+  color: var(--danger) ;
+}
+
+.cf-hint {
+  color: var(--ink-soft);
+}
+.cf-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea, .rs-input, .rs-picker-toggle {
+     border: 1px solid var(--gold-500) !important ;
+    background-color: white !important;
+    
+}
+.cf-page input:focus, select:focus, textarea:focus, .rs-input:focus, .rs-picker-toggle:focus {
+  box-shadow:none !important;
+
+}
+.cf-page .rs-input-group:focus-within, .rs-input-group:not(.rs-input-group-disabled).rs-input-group-focus, .rs-input-group:not(.rs-input-group-disabled):hover {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- inputs ---- */
+.cf-input {
+    
+  width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+
+  border-radius: 6px;
+  font-family: var(--sans) ;
+  font-size: 0.75rem;
+  color: var(--ink);
+  outline: none;
+  /* box-shadow: 0 1px 2px rgba(120, 90, 30, 0.06) !important; */
+  /* transition: border-color 0.15s ease, box-shadow 0.15s ease; */
+}
+/* .cf-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.cf-page select,
+.cf-page textarea,
+.cf-page .rs-input {
+ border: 1px solid var(--gold-500) !important;
+}  */
+
+
+/* ========================= */
+/* DatePicker input group */
+/* .cf-page .cf-datepicker .rs-picker-input-group {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+   border: 1px solid var(--gold-500) !important;
+
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+} */
+
+/* Inner input */
+/* .cf-page .cf-datepicker .rs-picker-input-group .rs-input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 9px 12px;
+  border: none !important;
+  outline: none;
+  background: transparent;
+  box-shadow: none !important;
+} */
+
+/* Focus */
+/* .cf-page .cf-datepicker .rs-picker-input-group:focus-within {
+  border-color: #b8860b;
+  box-shadow: 0 0 0 2px rgb(184 134 11 / 12%);
+} */
+
+/* Validation error */
+/* .cf-page .cf-datepicker.cf-input-error .rs-picker-input-group {
+  border-color: #dc3545;
+} */
+
+/* .cf-input::placeholder {
+  color: #b0a08a;
+}
+
+.cf-input:hover {
+  border-color: var(--gold-400);
+} */
+
+/* .cf-input:focus,
+.cf-input:focus-within {
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.22) !important;
+} */
+
+.cf-input-error {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.08);
+}
+
+select.cf-input {
+  appearance: none !important;
+  cursor: pointer;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%236e1022' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+}
+
+
+/* ---- ID proof upload row ---- */
+.cf-upload {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+     border: 1px solid var(--gold-500) !important;
+  background: white !important;
+}
+
+.cf-upload-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #8a7a68;
+  margin-left: 10px;
+}
+
+.cf-upload-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  opacity: 0.8;
+}
+
+/* ---- KYC verified radios ---- */
+.cf-radios {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 40px;
+}
+
+.cf-radio {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.cf-radio input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--maroon-700);
+  background: #fffaf0;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.cf-radio input::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--maroon-700);
+  transform: scale(0);
+  transition: transform 0.12s ease;
+}
+
+.cf-radio input:checked::before {
+  transform: scale(1);
+}
+
+.cf-radio input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* same neutral text colour as the design (Yes / No not green / red) */
+.cf-radio-yes span,
+.cf-radio-no span {
+  color: var(--ink);
+}
+
+/* ---- actions ---- */
+.cf-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.cf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 26px;
+  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.cf-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.cf-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Back = dark maroon, with arrow */
+.cf-btn-back {
+  min-width: 112px;
+  background: linear-gradient(180deg, var(--maroon-800), var(--maroon-950));
+  color: var(--cream);
+  border: 1px solid var(--maroon-950);
+  box-shadow: 0 4px 10px rgba(46, 5, 12, 0.3);
+}
+
+.cf-btn-back::before {
+  content: "←";
+  font-size: 1rem;
+  line-height: 1;
+}
+.cf-btn-back:hover{
+  color:white !important;
+  text-decoration: none !important;
+
+}
+
+/* Add / Update = gold */
+.cf-btn-submit {
+  min-width: 176px;
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500) 60%, var(--gold-600));
+  color: var(--maroon-900);
+  border: 1px solid var(--gold-600);
+  box-shadow: 0 4px 12px rgba(168, 131, 47, 0.4);
+}
+
+.cf-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cf-btn:focus-visible,
+.cf-capture:focus-visible,
+.cf-round-btn:focus-visible {
+  outline: 2px solid var(--maroon-700);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   RIGHT — GOLD PANEL  (text injected with CSS, photo in middle)
+   ============================================================ */
+.cf-side {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 28px ;
+  text-align: center;
+  color: var(--maroon-900);
+  background:
+    radial-gradient(ellipse 120% 40% at 80% 85%, rgba(255, 244, 205, 0.55), transparent 70%),
+    radial-gradient(ellipse 90% 35% at 10% 60%, rgba(255, 255, 255, 0.25), transparent 70%),
+    linear-gradient(160deg, #f5df9d 0%, #e2bd6a 40%, #c99a3f 100%);
+}
+
+/* "—— GOLD LOAN ——" */
+.cf-side::before {
+  content: "—  GOLD LOAN  —";
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: var(--maroon-800);
+  white-space: pre;
+}
+
+/* hide the JSX icon + replace the title / sub with design text */
+.cf-side-icon {
+  display: none;
+}
+
+.cf-side-top {
+  margin-top: -6px;
+}
+
+.cf-side-title {
+  margin: 0;
+  font-size: 0;
+  line-height: 0;
+}
+
+.cf-side-title::after {
+  content: "Your Trust\A Our Commitment";
+  display: block;
+  white-space: pre;
+  font-family: var(--serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--maroon-900);
+}
+
+.cf-side-sub {
+  margin: 12px 0 0;
+  font-size: 0;
+}
+/* 
+.cf-side-sub::after {
+  content: "Safe  •  Secure  •  Hassle Free";
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #6b4a1a;
+} */
+
+/* ---- photo: plain gold-ringed circle (no stacked squares here) ---- */
+.cf-stack {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 8px 0 0;
+}
+
+.cf-stack-gold,
+.cf-stack-cream {
+  display: none;
+}
+
+.cf-stack-layer,
+.cf-stack-front {
+  position: static;
+  width: auto;
+  height: auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cf-photo {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--maroon-700), var(--maroon-900));
+  border: 4px solid var(--cream);
+  box-shadow:
+    0 0 0 3px var(--gold-600),
+    0 18px 34px rgba(80, 45, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cf-photo img,
+.cf-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cf-photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--gold-300);
+}
+
+.cf-photo-empty svg {
+  font-size: 1.6rem;
+}
+
+.cf-photo-actions {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
   z-index: 2;
 }
-/* When the field label sits above the input (the normal case), the icon must
-   align to the INPUT, not the whole field. Anchor it to the input row height. */
-.feilds-with-err .Labels + .InputsText,
-.feilds-with-err .Labels + .SelectBox {
-  position: relative;
+
+.cf-round-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--gold-400);
+  color: var(--maroon-900);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cf-round-btn-grey {
+  background: #e6dfd6;
+}
+
+/* ---- capture button + notes ---- */
+.cf-side-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cf-capture {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 11px 26px;
+  border-radius: 6px;
+  border: 1px solid var(--maroon-950);
+  background: linear-gradient(180deg, var(--maroon-800), var(--maroon-950));
+  color: var(--gold-200);
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(46, 5, 12, 0.3);
+  transition: filter 0.15s ease;
+}
+
+.cf-capture:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.cf-capture:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cf-side-note {
+  margin: 0;
+  font-size: 0.68rem;
+  color: #6b4a1a;
+}
+
+.cf-side-error {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #8b1a10;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .cf-page {
+    padding: 28px 14px;
+    align-items: flex-start;
+  }
+
+  .cf-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-main,
+  .cf-side {
+    grid-column: 1;
+  }
+
+  .cf-main {
+    grid-row: 2;
+  }
+
+  .cf-side {
+    grid-row: 1;
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+
+  .cf-page::before,
+  .cf-page::after {
+    width: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cf-main {
+    padding: 24px 18px 24px;
+  }
+
+  .cf-form-title {
+    font-size: 1.25rem;
+  }
+
+  .cf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-span-2 {
+    grid-column: span 1;
+  }
+
+  .cf-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cf-btn {
+    width: 100%;
+  }
+
+  .cf-side-title::after {
+    font-size: 1.5rem;
+  }
 }

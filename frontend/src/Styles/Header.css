@@ -1,116 +1,456 @@
-.Header {
-    width: 100%;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-    display: flex;
+/* ==========================================
+   GOLDLOAN - PREMIUM HEADER DESIGN
+   Theme: Maroon + Gold
+========================================== */
+
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+:root {
+  --header-maroon: #4a101b;
+  --header-maroon-dark: #300a12;
+  --header-gold: #c9a45c;
+  --header-gold-light: #f0dba5;
+  --header-text: #34232a;
+  --header-muted: #806e73;
+}
+
+/* Main Header */
+header.w-full.bg-white.shadow-sm.border-b {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  min-height: 76px;
+  padding: 15px 28px;
+   background-image: url("https://i.pinimg.com/736x/9e/d5/6e/9ed56e0b51997483b66847f12494738b.jpg") !important;
+   background-size: cover !important;      /* responsive: image ellaa width-layum fit aagum */
+   background-position: center;
+ background-repeat: no-repeat !important;
+  border-bottom: 2px solid var(--header-gold);
+  box-shadow: 0 4px 18px rgba(48, 10, 18, 0.09) !important;
+  box-sizing: border-box;
+}
+
+/* Page Title */
+header h1 {
+  position: relative;
+  margin: 0;
+  color: rgb(116, 12, 12) !important;
+  font-size: 23px;
+  letter-spacing: 0.3px;
+  line-height: 1.4;
+    font-weight: 900 !important;
+  letter-spacing: -.02em;
+  font-family: "Bricolage Grotesque", sans-serif; 
+}
+
+/* Gold Accent Under Title */
+header h1::after {
+  content: "";
+  display: block;
+  width: 62px;
+  height: 3px;
+  margin-top: 5px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    rgba(93, 5, 5, 0.982),
+    rgba(198, 186, 8, 0.605)
+  );
+}
+
+/* Right Section Layout */
+header .flex.flex-wrap.items-center.justify-end {
+  gap: 12px 18px;
+}
+
+/* Branch Details */
+header .text-gray-600.text-xs.sm\:text-sm {
+  color: var(--header-muted) !important;
+  font-size: 12px ;
+  letter-spacing: 0.2px;
+}
+
+/* Branch Name Badge */
+.text-xs .tle{
+  color:rgb(130, 9, 9);
+  font-size: 10px;
+  
+
+}
+.text-xs{
+    font-family: "Josefin Sans", sans-serif;
+    
+    
+
+}
+header .font-semibold.text-gray-800 {
+  display: inline-flex;
+  align-items: center;
+  /* padding: 7px 12px; */
+  /* border: 1px solid #e5d1a4; */
+  border-radius: 8px;
+  /* background: #fff8e8; */
+  color: maroon !important;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.6px;
+  
+}
+
+/* Username (ippo avatar use aagurathaala indha rule thevai illa, safe-ah vachirukken) */
+header .font-mono h5 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--header-maroon) !important;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+header .font-mono h5::before {
+  content: "\f2bd";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 400;
+  color: var(--header-gold);
+  font-size: 19px;
+
+}
+
+
+
+/* Date & Time */
+header .font-mono.hidden.md\:block {
+  padding: 9px 12px;
+  border: 1px solid #eee2ce;
+  border-radius: 8px;
+  /* background: #ffffff; */
+  color: #8f0b2e !important;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+header .font-mono.hidden.md\:block:hover{
+  background-color:var(--header-maroon);
+  color: white !important;
+}
+/* ==========================================
+   AVATAR BUTTON  (ADMIN text-ku pathila)
+========================================== */
+
+header .hdr-user {
+  position: relative;
+  flex: none;
+}
+
+header .hdr-user__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 11px 4px 4px;
+  border: 1px solid #eee2ce;
+  border-radius: 999px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+header .hdr-user__btn:hover,
+header .hdr-user__btn[aria-expanded="true"] {
+  border-color: var(--header-gold);
+  box-shadow: 0 4px 12px rgba(74, 16, 27, 0.15);
+}
+
+header .hdr-user__btn:focus-visible {
+  outline: 2px solid var(--header-gold);
+  outline-offset: 3px;
+}
+
+header .hdr-user__img,
+header .hdr-user__initial {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--header-gold);
+}
+
+header .hdr-user__img {
+  object-fit: cover;
+  background: var(--header-gold-light);
+}
+
+header .hdr-user__initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--header-maroon);
+  color: var(--header-gold-light);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+header .hdr-user__chev {
+  font-size: 10px;
+  color: var(--header-maroon);
+  transition: transform 0.25s ease;
+}
+
+header .hdr-user__chev.is-open {
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   DROPDOWN MENU
+========================================== */
+
+header .hdr-menu {
+  text-align: center;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 200;
+  width: 220px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #eee2ce;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(48, 10, 18, 0.22);
+  transform-origin: top right;
+  animation: hdr-menu-in 0.16s ease-out;
+}
+
+/* Avatar-a point panra chinna notch */
+header .hdr-menu::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 24px;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-left: 1px solid #eee2ce;
+  border-top: 1px solid #eee2ce;
+  transform: rotate(45deg);
+}
+
+@keyframes hdr-menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+header .hdr-menu__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #eee2ce;
+}
+
+header .hdr-menu__name {
+  color: var(--header-maroon);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  word-break: break-word;
+}
+
+header .hdr-menu__sub {
+  color: var(--header-muted);
+  font-size: 12px;
+}
+
+/* Date/time: chinna screen-la header-la maraiyum, appo inga kaattum */
+header .hdr-menu__time {
+  display: none;
+  margin-top: 6px;
+  color: #6c5158;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Logout (un original logout button style ippo menu item) */
+header .hdr-menu__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid #e4c9c8;
+  border-radius: 9px;
+  background: #fff8f7;
+  color: var(--header-maroon) !important;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+header .hdr-menu__item svg {
+  color: var(--header-gold) !important;
+  font-size: 17px;
+  transition: transform 0.25s ease;
+  
+}
+
+header .hdr-menu__item:hover {
+  background: linear-gradient(
+    135deg,
+    var(--header-maroon),
+    var(--header-maroon-dark)
+  );
+  border-color: var(--header-gold);
+  color: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(74, 16, 27, 0.2);
+  transform: translateY(-1px);
+}
+
+header .hdr-menu__item:hover svg {
+  color: var(--header-gold-light) !important;
+  transform: translateX(2px);
+}
+
+header .hdr-menu__item:focus-visible {
+  outline: 2px solid var(--header-gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+/* Small laptop / large tablet: konjam compact */
+@media (max-width: 1023px) {
+  header.w-full.bg-white.shadow-sm.border-b {
+    padding: 14px 20px;
+  }
+
+  header .flex.flex-wrap.items-center.justify-end {
+    gap: 10px 14px;
+  }
+
+  header .font-mono.hidden.md\:block {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
+
+/* Tablet + Mobile: title left, controls right, ore row-la */
+@media (max-width: 767px) {
+  header.w-full.bg-white.shadow-sm.border-b {
+    min-height: 64px;
+    padding: 12px 16px;
+  }
+
+  header > .flex {
+    flex-direction: row;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    padding: 10px 0;
-    box-shadow: var(--shadow-soft);
-    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    gap: 10px;
   }
-  
-  /* Page name */
-  .Page-name {
-    font-size: var(--xlfont);
-    font-weight: 700;
-    color: var(--white);
-    padding: 10px 30px;
-    margin: 0;
+
+  header > .flex > .flex.items-center:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
   }
-  
-  /* Branch name */
-  .branch {
-    font-size: var(--mfont);
-    color: var(--white);
-    margin: 0 20px;
-    font-weight: 600;
+
+  header h1 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
   }
-  
-  /* Date & Time */
-  .datetime {
-    font-size: var(--smfont);
-    color: var(--white);
-    margin: 0 20px;
+
+  header .flex.flex-wrap.items-center.justify-end {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 10px;
   }
-  
-  /* User section alignment */
-  .Page-div {
-    display: flex;
-    align-items: center;
+
+  /* Date/time header-la hide (Tailwind) -> menu kulla kaattum */
+  header .hdr-menu__time {
+    display: block;
   }
-  
-  /* Mobile navigation bars icon */
-  .header-bar {
-    margin: 0 10px;
-    font-size: 1.375rem;
-    color: var(--white);
-    cursor: pointer;
-    transition: 0.2s;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  header.w-full.bg-white.shadow-sm.border-b {
+    padding: 10px 12px;
   }
-  
-  .header-bar:hover {
-    transform: scale(1.15);
-    color: #fdfdfd;
+
+  header h1 {
+    font-size: 18px;
   }
-  
-  /* Company name visible on medium screens */
-  .Company-h {
-    display: flex;
-    align-items: center;
-    color: var(--white);
-  }
-  
-  /* Company logo */
-  .logo-h {
+
+  header h1::after {
     width: 40px;
-    height: 40px;
-    margin: 0 10px;
+    margin-top: 3px;
   }
-  
-  /* Popup menu (for small screens) */
-  .menu-popup {
-    position: relative;
-    width: 60%;
-    top: 0;
-    left: 0;
-    display: none;
+
+  header .flex.flex-wrap.items-center.justify-end {
+    gap: 8px;
   }
-  
-  /* Divider */
-  hr {
-    margin: 0;
-    border-color: rgba(255, 255, 255, 0.3);
+
+  /* Branch badge: neenda peyar irundha ... nu cut aagum */
+  header .font-semibold.text-gray-800 {
+    display: inline-block;
+    max-width: 96px;
+    padding: 6px 8px;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
   }
-  
-  /* =======================
-     RESPONSIVE
-  ======================= */
-  @media only screen and (max-width: 1300px) {
-    .Company-h {
-      display: flex;
-    }
-  
-    .Company-Name-h {
-      font-size: var(--lgfont);
-      font-weight: 600;
-      margin-right: 30px;
-    }
-  
-    .header-bar,
-    .menu-popup {
-      display: block;
-    }
+
+  header .hdr-user__btn {
+    gap: 6px;
+    padding: 3px 9px 3px 3px;
   }
-  
-  @media only screen and (max-width: 450px) {
-    .Company-Name-h {
-      font-size: var(--mfont);
-      margin-right: 20px;
-    }
-  
-    .Page-name {
-      font-size: var(--mfont);
-      padding: 10px;
-    }
+
+  header .hdr-user__img,
+  header .hdr-user__initial {
+    width: 30px;
+    height: 30px;
   }
-  
+
+  header .hdr-menu {
+    width: 210px;
+  }
+}
+
+/* Romba chinna phones */
+@media (max-width: 360px) {
+  header .font-semibold.text-gray-800 {
+    max-width: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header .hdr-menu {
+    animation: none;
+  }
+
+  header .hdr-user__btn,
+  header .hdr-user__chev,
+  header .hdr-menu__item,
+  header .hdr-menu__item svg {
+    transition: none;
+  }
+}

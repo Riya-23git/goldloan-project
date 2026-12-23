@@ -58,6 +58,7 @@ const BranchForm = lazy(() => import("./Pages/BranchForm"));
 const BranchDetails = lazy(() => import("./Pages/BranchDetails"));
 const LogDownload = lazy(() => import("./Pages/LogDownload"));
 const Reports = lazy(() => import("./Pages/Reports"));
+const BankPledge = lazy(() => import("./Pages/bank/BankPledge"));
 
 /** Shown while a route chunk downloads. */
 const RouteFallback = () => (
@@ -333,6 +334,14 @@ const PublicRoute = ({ children }) => {
           element={
             <PrivateRoute>
               <Reports />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/BankPledge/*"
+          element={
+            <PrivateRoute roles={["ADMIN","MANAGER","OPERATOR"]}>
+              <BankPledge />
             </PrivateRoute>
           }
         />

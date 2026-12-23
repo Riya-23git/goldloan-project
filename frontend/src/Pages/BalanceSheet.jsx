@@ -602,7 +602,7 @@ function BalanceSheet() {
             <div className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar bg-slate-50/30">
               <table className="w-full border-separate border-spacing-0">
                 <thead className="sticky top-0 z-20 shadow-hallmark">
-                  <tr className="bg-slate-800">
+                  <tr className="bg-[#641b2b]">
                     {showModalType === "interest" ? (
                       <>
                         <th className="px-8 py-2 text-left text-xs font-bold text-slate-200 uppercase">

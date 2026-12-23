@@ -14,11 +14,11 @@ export const LOAN_STATUS_CONFIG = {
   },
   R: {
     label: "Rejected",
-    color: "bg-gray-200 text-gray-700", // same as Completed
+    color: "bg-gray-200 text-gray-700",
   },
   O: {
     label: "Overdue",
-    color: "bg-gray-200 text-gray-700", // same as Completed
+    color: "bg-red-100 text-red-800",
   },
 };
 

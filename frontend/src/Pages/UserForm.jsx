@@ -11,6 +11,7 @@ import UserContext from "../Context/UserContext";
 // import axios from "axios";
 import { Tooltip, Whisper } from "rsuite";
 import "../Styles/UserForm.css";
+import "../Styles/entity-form.css";
 
 import { toast } from "../utils/toast";
 import { log } from "../utils/logger";
@@ -780,7 +781,7 @@ function UserForm() {
                   </p>
                 )}
                 {usernameStatus === "checking" && (
-                  <p style={{ color: "#2563eb", fontSize: 13 }}>
+                  <p style={{ color: "#641b2b", fontSize: 13 }}>
                     Checking username...
                   </p>
                 )}

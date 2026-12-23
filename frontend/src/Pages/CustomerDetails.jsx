@@ -41,6 +41,14 @@ import { useSubmitGuard } from "../utils/useSubmitGuard";
 import MenuBar from "../Components/MenuBar";
 import Header from "../Components/Header";
 import "../Styles/customers.css";
+import {
+  faPlus,
+  faEye,
+  faPenToSquare,
+  faTrashCan
+} from "@fortawesome/free-solid-svg-icons";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 /* ------------------------------------------------------------------------- */
 
@@ -93,7 +101,7 @@ function Row({ c, onOpen, onDelete }) {
   const kycOk = c.kyc_status === "VERIFIED";
 
   return (
-    <div className={`cust-row ${overdue ? "is-overdue" : ""}`}>
+    <div className={`cust-row  ${overdue ? "is-overdue" : ""}`}>
 
       {/* Identity */}
       <div className="cust-who" onClick={() => onOpen(c)} role="button" tabIndex={0}
@@ -127,7 +135,7 @@ function Row({ c, onOpen, onDelete }) {
 
       <div className="cust-stat">
         <span className="cust-stat-l">Loans</span>
-        <span className="cust-stat-v">
+        <span className="cust-stat-v  is-loans">
           {live ? c.active_loans : <span className="is-nil">—</span>}
         </span>
       </div>
@@ -143,7 +151,7 @@ function Row({ c, onOpen, onDelete }) {
       <div className="cust-flags">
         {overdue && (
           <span className="cust-tag is-late">
-            {c.overdue_loans} overdue
+            {c.overdue_loans} Overdue
           </span>
         )}
         {!kycOk && <span className="cust-tag is-kyc">KYC pending</span>}
@@ -158,11 +166,12 @@ function Row({ c, onOpen, onDelete }) {
           onClick={() => navigate("/GoldLoanForm", { state: { customer_id: c.customer_id } })}
           title={kycOk ? "Raise a new loan" : "KYC must be verified before a loan can be approved"}
         >
-          New loan
+          <FontAwesomeIcon icon={faPlus} /> New loan
         </button>
-        <button className="cust-btn" onClick={() => onOpen(c)}>View</button>
+        <button className="cust-btn is-view" onClick={() => onOpen(c)}>
+           <FontAwesomeIcon icon={faEye} />View</button>
         <button
-          className="cust-btn"
+          className="cust-btn is-edit"
           onClick={() =>
             navigate("/CustomerForm", {
               state: { customer_id: c.customer_id },
@@ -170,7 +179,7 @@ function Row({ c, onOpen, onDelete }) {
           }
           title="Edit customer details"
         >
-          Edit
+          <FontAwesomeIcon icon={faPenToSquare} /> Edit
         </button>
         <button
           className="cust-btn is-icon is-danger"
@@ -179,7 +188,7 @@ function Row({ c, onOpen, onDelete }) {
           title={live ? "A customer with live loans cannot be deleted" : "Delete"}
           disabled={live}
         >
-          ×
+            <FontAwesomeIcon icon={faTrashCan} /> delete
         </button>
       </div>
     </div>
@@ -314,10 +323,22 @@ export default function CustomerDetails() {
           {/* ── Toolbar ─────────────────────────────────────────────────── */}
           <div className="cust-bar">
             <div className="cust-search">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
+              {/* <svg viewBox="0 0 20 20" aria-hidden="true">
                 <circle cx="9" cy="9" r="6" />
                 <line x1="13.5" y1="13.5" x2="18" y2="18" />
-              </svg>
+              </svg> */}
+              <svg
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  strokeWidth="2"
+  strokeLinecap="round"
+  strokeLinejoin="round"
+  aria-hidden="true"
+>
+  <circle cx="11" cy="11" r="7" />
+  <path d="m20 20-4-4" />
+</svg>
               <input
                 type="search"
                 placeholder="Search by name, phone or code"

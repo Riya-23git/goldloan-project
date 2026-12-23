@@ -205,3 +205,50 @@
   .um-count { margin-left:0; }
   .um-list li { grid-template-columns:44px 1fr; }
 }
+
+/* ===========================================================================
+   LOANS-PAGE LOOK
+   UserDetails now renders `.reg.um`: the Loans page wrapper (loan-register.css)
+   plus this file. These rules switch the user screen to the Loans page palette,
+   spacing and toolbar so the two pages match. Remove this block to go back.
+   =========================================================================== */
+.reg.um {
+  --maroon:#641f2c; --maroon-2:#42141e;
+  --gold:#bd9140;   --gold-2:#a57925;  --gold-w:#f5ebd4;
+  --page:#f6f2eb;   --card:#fffdf9;
+  --line:#e9e0d6;   --line-2:#e4d9cf;
+  --ink:#342324;    --ink-2:#5f4f4c;   --ink-3:#887a76;
+  --red:#b44442;    --grn:#287653;
+  --blu:#bd9140;    /* focus outline: gold, not blue */
+  padding:25px 28px 36px;
+  background:transparent;
+  font-family:"DM Sans", sans-serif;
+}
+.reg.um .um-wrap { max-width:1800px; }
+
+/* Toolbar: one white bar like the Loans page search bar */
+.reg.um .um-bar {
+  padding:10px; background:var(--card);
+  border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow);
+}
+.reg.um .um-search { flex:1 1 260px; }
+.reg.um .um-search input { background:#fff; border-color:var(--line-2); border-radius:8px; padding-left:40px !important; }
+.reg.um .um-search input:focus { box-shadow:0 0 0 3px rgba(189,145,64,.12); }
+
+/* Add user: maroon primary button like "New loan" */
+.reg.um .um-add { background:var(--maroon); border-color:var(--maroon); color:#fffaf0; border-radius:8px; }
+.reg.um .um-add:hover { background:var(--maroon-2); }
+
+.reg.um .um-list li { box-shadow:var(--shadow); }
+.reg.um .um-group.is-manager .um-list li { border-left-color:var(--gold); }
+.reg.um .um-group.is-dev     .um-list li { border-left-color:var(--ink-3); }
+.reg.um .um-av { color:var(--maroon); }
+
+@media (max-width:640px) {
+  .reg.um { padding:18px 16px 48px; }
+}
+/* The top Header's `header h1` / gradient rules (Header.css) leak into any
+   <header> element on the page. Cancel them inside the user list. */
+.reg.um header { background-image:none !important; background:transparent !important; }
+.reg.um header h1::after { content:none; }
+.reg.um .um-group > header h2 { color:var(--maroon); }

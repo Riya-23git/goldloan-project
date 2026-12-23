@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useContext } from "react";
 import "../Styles/CustomerStep.css";
 import Api from "../api/api";
 import UserContext from "../Context/UserContext";
+import User from "../svg/user-circle.svg";
 
 /**
  * ============================================================================
@@ -75,6 +76,27 @@ function CustomerStep({
   const [result, setResult] = useState(null);
   const [searched, setSearched] = useState(false);
   const { user } = useContext(UserContext);
+  const [historyModal, setHistoryModal] = useState(false);
+  const [selectedHistory, setSelectedHistory] = useState(null);
+
+  const formatDate = (dateInput) => {
+    try {
+      const date = new Date(dateInput);
+      if (Number.isNaN(date.getTime())) return "Invalid Date";
+      return new Intl.DateTimeFormat("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }).format(date).replace(/ /g, " - ");
+    } catch {
+      return "Invalid Date";
+    }
+  };
+
+  const handleLoanHistoryDetails = (items) => {
+    setSelectedHistory(items);
+    setHistoryModal(true);
+  };
 
   // The whole branch list is small enough to hold client-side, which makes
   // filtering instant and lets the field show every customer on focus.
@@ -317,7 +339,7 @@ function CustomerStep({
       <div className="cs-main">
         <div className="cs-page-head">
           <h2>Customer</h2>
-          <span className="cs-hint">Search first to avoid creating a duplicate.</span>
+          <span className="cs-hint cs-span1">Search first to avoid creating a duplicate.</span>
         </div>
 
         {/* ---------- Find existing ---------- */}
@@ -430,9 +452,12 @@ function CustomerStep({
               </div>
             )}
 
-            {searched && !result && !searching && (
+            {/* {searched && !result && !searching && (
               <p className="cs-note">No match found — fill the form below to create a new customer.</p>
-            )}
+            )} */}
+            {searched && !result && (
+  <p className="cs-note">No match found — fill the form below to create a new customer.</p>
+)}
           </div>
         </section>
 
@@ -515,13 +540,30 @@ function CustomerStep({
           </header>
           <div className="ds-card-body">
             <div className="cs-ident">
-              <div className="cs-avatar cs-avatar-lg">{initials}</div>
-              <div>
-                <div className="cs-result-name">
-                  {`${get("first_name")} ${get("last_name")}`.trim() || "New customer"}
-                </div>
-                <div className="cs-hint">{editMode ? "Editing" : "New"}</div>
-              </div>
+              
+<div className="cs-ident">
+  <img
+    className="Customer-Photo cs-summary-photo"
+    src={
+      formData.customer?.[0]?.customer_photo
+        ? `${import.meta.env.VITE_PHOTO_URL}/${formData.customer[0].customer_photo}`
+        : User
+    }
+    alt="Customer"
+  />
+
+  <div className="cs-ident-info">
+    <div className="cs-result-name">
+      {`${get("first_name")} ${get("last_name")}`.trim() ||
+        "New customer"}
+    </div>
+
+    <div className="cs-hint">
+      {editMode ? "Editing" : "New"}
+    </div>
+  </div>
+</div>
+
             </div>
 
             <p className="ds-section-title">Completion</p>
@@ -554,6 +596,74 @@ function CustomerStep({
           </div>
         </section>
       </aside>
+
+      {/* {formData.customer?.length > 0 && (
+        <div className="CustomerDetailsRightSide">
+          <div className="CustomerDetailsRight-Group">
+            <div className="CustomerDetailsRight-Header">
+              <img
+                className="Customer-Photo"
+                src={
+                  formData.customer[0]?.customer_photo
+                    ? `${import.meta.env.VITE_PHOTO_URL}/${formData.customer[0].customer_photo}`
+                    : User
+                }
+                alt="Customer"
+              />
+              <p className="Customer-Name-Label">
+                {formData.customer[0]
+                  ? `${formData.customer[0].first_name} ${formData.customer[0].last_name}`
+                  : ""}
+              </p>
+            </div>
+          </div>
+
+          {historyModal && selectedHistory && (
+            <div className="modal-overlay1">
+              <div className="modal-content1">
+                <div className="w-100 d-flex justify-content-between">
+                  <h2>Loan Details</h2>
+                  <button
+                    className="close-btn1"
+                    onClick={() => setHistoryModal(false)}
+                  >
+                    X
+                  </button>
+                </div>
+                <p>
+                  <strong>Customer Name:</strong>{" "}
+                  {selectedHistory.customer_name}
+                </p>
+                <p>
+                  <strong>Branch:</strong>{" "}
+                  {selectedHistory.branch_name?.toUpperCase()}
+                </p>
+                <p>
+                  <strong>Loan ID:</strong> {selectedHistory.loan_id}
+                </p>
+                <p>
+                  <strong>Status:</strong> {selectedHistory.loan_status}
+                </p>
+                <p>
+                  <strong>Loan Amount:</strong> ₹{selectedHistory.loan_amount}
+                </p>
+                {selectedHistory.loan_status !== "P" && (
+                  <>
+                    <p>
+                      <strong>Loan Date:</strong>{" "}
+                      {formatDate(selectedHistory.loan_date)}
+                    </p>
+                    <p>
+                      <strong>Loan End Date:</strong>{" "}
+                      {formatDate(selectedHistory.loan_end_date)}
+                    </p>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )} */}
     </div>
   );
 }

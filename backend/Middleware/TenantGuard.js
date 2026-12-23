@@ -359,6 +359,60 @@ const tenantGuard = async (req, res, next) => {
 };
 
 // ---------------------------------------------------------------------------
+// Path-parameter guard
+// ---------------------------------------------------------------------------
+/**
+ * tenantGuard runs BEFORE the router, when req.params is still empty, so a
+ * tenant_id or branch_id in the URL PATH (/getAllPaymentByTenantId/2) was
+ * never compared with the session. A user of tenant 1 could read tenant 2.
+ *
+ * guardRouterParams(router) registers router.param() hooks, which Express
+ * runs once the route has matched and the path ids are known. index.js calls
+ * it for every router mounted through withAuthAndCache.
+ */
+const tenantParamCheck = (req, res, next, value) => {
+  try {
+    const role = String(req.role || "").toUpperCase();
+    const requested = toInt(value);
+    if (requested === null) return next(deny(req, "malformed_tenant_id", { raw: value, found_in: "params.tenant_id" }));
+    if (!CROSS_TENANT_ROLES.includes(role) && requested !== toInt(req.tenant_id)) {
+      return next(deny(req, "tenant_mismatch", { requested_tenant: requested, found_in: "params.tenant_id" }));
+    }
+    req.scopedTenantId = requested;
+    return next();
+  } catch (err) {
+    return next(new AppError("Access denied", 403));
+  }
+};
+
+const branchParamCheck = async (req, res, next, value) => {
+  try {
+    const role = String(req.role || "").toUpperCase();
+    const requested = toInt(value);
+    if (requested === null) return next(deny(req, "malformed_branch_id", { raw: value, found_in: "params.branch_id" }));
+    if (!ALL_BRANCH_ROLES.includes(role)) {
+      const allowed = await getAllowedBranchIds(req);
+      if (!allowed.includes(requested)) {
+        return next(deny(req, "branch_not_assigned", { requested_branch: requested, allowed_branches: allowed, found_in: "params.branch_id" }));
+      }
+    }
+    req.scopedBranchId = requested;
+    return next();
+  } catch (err) {
+    return next(new AppError("Access denied", 403));
+  }
+};
+
+const guardRouterParams = (router) => {
+  if (router && typeof router.param === "function" && !router.__tenantParamsGuarded) {
+    router.param("tenant_id", tenantParamCheck);
+    router.param("branch_id", branchParamCheck);
+    router.__tenantParamsGuarded = true;
+  }
+  return router;
+};
+
+// ---------------------------------------------------------------------------
 // Object-level ownership helper
 // ---------------------------------------------------------------------------
 
@@ -448,6 +502,7 @@ const assertOwnership = async (req, entity, _pkName, id) => {
 };
 
 module.exports = {
+  guardRouterParams,
   tenantGuard,
   assertOwnership,
   getAllowedBranchIds,

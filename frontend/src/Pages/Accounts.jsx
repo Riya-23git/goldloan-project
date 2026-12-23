@@ -1316,9 +1316,9 @@ function Accounts() {
         {`
     .ledger-scroll::-webkit-scrollbar { width: 8px; }
     .ledger-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
-    .ledger-scroll::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 10px; }
-    .ledger-scroll::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
-    .ledger-scroll { scrollbar-width: thin; scrollbar-color: #6366f1 #f1f5f9; }
+    .ledger-scroll::-webkit-scrollbar-thumb { background: #c89a3a; border-radius: 10px; }
+    .ledger-scroll::-webkit-scrollbar-thumb:hover { background: #641b2b; }
+    .ledger-scroll { scrollbar-width: thin; scrollbar-color: #c89a3a #f7f5f6; }
 
     /* === REQUIRED FIELD VALIDATION ON BLUR === */
     input[required]:invalid,

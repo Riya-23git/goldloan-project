@@ -225,18 +225,24 @@ const {
 
 const getAllLoanByCustomerId = async (customer_id) => {
   const conn = await pool.getConnection();
-
-  const results = await conn.query(
-    "select * from loan where customer_id=? order by loan_id desc ",
-    [customer_id],
+  let results;
+  try {
+    results = await conn.query(
+      "select * from loan where customer_id=? order by loan_id desc ",
+      [customer_id],
+    );
+  } finally {
+    conn.release();
+  }
+  // Wait for every gold lookup; returning the bare .map() sent an array of
+  // unresolved Promises, which serialise to {}.
+  return Promise.all(
+    results.map(async (result) => ({
+      ...result,
+      interest_rate: result.interest_rate,
+      gold_ids: await loanGoldservice.getGoldByLoan(result.loan_id),
+    })),
   );
-  conn.release();
-  const loan = results.map(async (result) => ({
-    ...result,
-    interest_rate: result.interest_rate,
-    gold_ids: await loanGoldservice.getGoldByLoan(result.loan_id),
-  }));
-  return loan;
 };
 
 const getAllLoanByUserId = async (user_id) => {

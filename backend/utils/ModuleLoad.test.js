@@ -96,6 +96,13 @@ for (const dir of ["Controller", "Router", "Service"]) {
       continue;
     }
 
+    // An Express Router is a function whose own options (caseSensitive,
+    // mergeParams, strict) are undefined by default; those are not exports.
+    if (typeof mod === "function" && Array.isArray(mod.stack)) {
+      check(rel, true);
+      continue;
+    }
+
     // The actual assertion: nothing exported is undefined.
     const undef = Object.entries(mod)
       .filter(([, v]) => v === undefined)

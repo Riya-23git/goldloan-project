@@ -62,6 +62,12 @@ const getTenantByTenatnameAndTenantDomainValidation = async (
   // if (result.length === 0) throw new AppError("Tenant not exists", 404);
 };
 
+const getTenantByTenantnameAndIdValidation = async (tenant_name, tenant_id) => {
+  if (!tenant_name || !tenant_id)
+    throw new AppError("Tenantname and TenantId are required", 400);
+  // Existence (404) is checked by TenantService.getTenantByTenantnameAndId.
+};
+
 const updateTenantValidation = async (id, details) => {
   await getTenantValidation(id);
   if (details.updated_by === null)
@@ -78,5 +84,6 @@ module.exports = {
   getBranchValidation,
   updateTenantValidation,
   deleteTenantValidation,
+  getTenantByTenantnameAndIdValidation,
   getTenantByTenatnameAndTenantDomainValidation,
 };

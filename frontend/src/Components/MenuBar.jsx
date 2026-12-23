@@ -1,144 +1,235 @@
-import React, { useContext, useState } from "react";
+
+
+
+
+
+import React, { useContext, useState, useEffect } from "react";
 import Logo from "../Images/goldlogo.png";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import {
-  faCheckCircle,
   faDashboard,
-  faDiamond,
-  faMoneyBill,
-  faPaintBrush,
-  faReceipt,
-  faUserCircle,
-  faSignOutAlt,
-  faPencil,
-  // Added so each destination is distinguishable. Five entries previously
-  // shared faUserCircle — Company, Branch, Customer and User all looked
-  // identical, which makes the icon column decoration rather than navigation.
   faBuilding,
   faCodeBranch,
+  faPaintBrush,
+  faReceipt,
+  faMoneyBill,
   faUsers,
+  faDiamond,
+  faCheckCircle,
   faUserGear,
-  faChartLine,
   faBookOpen,
   faRotate,
+  faBars,
+  faChevronRight,
+  faLandmark,
 } from "@fortawesome/free-solid-svg-icons";
+
 import UserContext from "../Context/UserContext";
 import API from "../api/api";
+
+import "../Styles/MenuBar.css";
 
 function MenuBar(props) {
   const { user } = useContext(UserContext);
   const location = useLocation();
   const navigate = useNavigate();
 
-  const role = user?.role;
+  // Full menu is open initially
+const [collapsed, setCollapsed] = useState(() => {
+  return sessionStorage.getItem("sidebarCollapsed") === "true";
+});
+
+useEffect(() => {
+  sessionStorage.setItem("sidebarCollapsed", String(collapsed));
+}, [collapsed]);
+
+const [openMenu, setOpenMenu] = useState(null);
+
+
+  const role = String(user?.role || "").toUpperCase();
   const logo = user?.tenant_app_logo;
   const tenantname = user?.tenant_name;
-  const [openMenu, setOpenMenu] = useState(null);
 
- const RoleAccess = {
-  DEV: ["Company Details", "User Details", "Logs"],
+  const RoleAccess = {
+    DEV: ["Company Details", "User Details", "Logs"],
 
-  OPERATOR: [
-    "Customer Details",
-    "Gold Loan",
-    "Receipt",
-    "Renewal",
-    "Reports",
-    "Accounts",
-  ],
-
-  MANAGER: [
-    "Dashboard",
-    // "Company Details",
-    "User Details",
-    "Customer Details",
-    "Gold Loan",
-    "Loan Approval",
-    "Receipt",
-    "Renewal",
-    "Reports",
-    "Accounts",
-  ],
-
-  ADMIN: [
-    "Dashboard",
-    "Branch Details",
-    "Master Setup",
-    "User Details",
-    "Customer Details",
-    "Gold Loan",
-    "Loan Approval",
-    "Receipt",
-    "Renewal",
-    "Reports",
-    "Accounts",
-  ],
-};
-
-
-const MenuLists = [
-  { section: "Today", name: "Dashboard", icon: faDashboard, path: `/DashBoard` },
-  { section: "Setup", name: "Company Details", icon: faBuilding, path: `/Company` },
-  { section: "Setup", name: "Branch Details", icon: faCodeBranch, path: `/BranchDetails` },
-  { section: "Setup", name: "Master Setup", icon: faPaintBrush, path: `/ThemeSelector` },
-
-  {
-    section: "Insight",
-    name: "Reports",
-    icon: faReceipt,
-    submenu: [
-      { name: "Upcoming EMIs", path: "/Reports/upcoming-emi" },
-      { name: "Overdue EMIs", path: "/Reports/overdue-emi" },
-      { name: "Upcoming Closure", path: "/Reports/upcoming-closure" },
-      { name: "Loan Status", path: "/Reports/loan-status" },
-      { name: "Income", path: "/Reports/income" },
-      { name: "Expense", path: "/Reports/expense" },
+    OPERATOR: [
+      "Customer Details",
+      "Gold Loan",
+      "Receipt",
+      "Renewal",
+      "Reports",
+      "Accounts",
+      "Bank Pledge",
     ],
-  },
 
-  // ✅ NEW MENU
-  {
-    section: "Insight",
-    name: "Accounts",
-    icon: faMoneyBill,
-    path: "/Accounts",
-  },
+    MANAGER: [
+      "Dashboard",
+      "User Details",
+      "Customer Details",
+      "Gold Loan",
+      "Loan Approval",
+      "Receipt",
+      "Renewal",
+      "Reports",
+      "Accounts",
+      "Bank Pledge",
+    ],
 
-  { section: "Today", name: "Customer Details", icon: faUsers, path: `/CustomerDetails` },
-  { section: "Today", name: "Gold Loan", icon: faDiamond, path: `/GoldLoanDetails` },
-  { section: "Today", name: "Loan Approval", icon: faCheckCircle, path: `/LoanApproval` },
-  { section: "Today", name: "Receipt", icon: faMoneyBill, path: `/LoanPayment` },
-  { section: "Today", name: "Renewal", icon: faRotate, path: `/LoanRenewal` },
-  { section: "Setup", name: "User Details", icon: faUserGear, path: `/UserDetails` },
-  { section: "Setup", name: "Logs", icon: faBookOpen, path: `/logs` },
-];
-
-  const filterMenuByRole = () => {
-    // 🔧 FIX #43 — this used `RoleAccess[role] || RoleAccess["ADMIN"]`, so an
-    // unrecognised or undefined role was shown the ADMIN menu (fail OPEN). An
-    // unknown role now gets NO menu items (fail closed).
-    const allowedPages = RoleAccess[String(role || "").toUpperCase()] || [];
-    return MenuLists.filter((item) => allowedPages.includes(item.name));
+    ADMIN: [
+      "Dashboard",
+      "Branch Details",
+      "Master Setup",
+      "User Details",
+      "Customer Details",
+      "Gold Loan",
+      "Loan Approval",
+      "Receipt",
+      "Renewal",
+      "Reports",
+      "Accounts",
+      "Bank Pledge",
+    ],
   };
 
-  /**
-   * Group the allowed items by section, preserving declaration order.
-   *
-   * A flat list of thirteen destinations gives no sense of which are used
-   * hourly and which are visited twice a year. "Today" is the counter work,
-   * "Insight" is reporting, "Setup" is configuration — so a clerk's eye lands
-   * in the right third before reading a single label.
-   *
-   * The ROLE GATE ABOVE IS UNCHANGED. Grouping is presentational only; an
-   * empty section simply does not render.
-   */
-  const groupedMenu = () => {
-    const order = ["Today", "Insight", "Setup"];
-    const allowed = filterMenuByRole();
-    return order
-      .map((s) => ({ section: s, items: allowed.filter((i) => i.section === s) }))
-      .filter((g) => g.items.length);
+  const MenuLists = [
+    {
+      section: "Today",
+      name: "Dashboard",
+      icon: faDashboard,
+      path: "/DashBoard",
+    },
+    {
+      section: "Setup",
+      name: "Company Details",
+      icon: faBuilding,
+      path: "/Company",
+    },
+    {
+      section: "Setup",
+      name: "Branch Details",
+      icon: faCodeBranch,
+      path: "/BranchDetails",
+    },
+    {
+      section: "Setup",
+      name: "Master Setup",
+      icon: faPaintBrush,
+      path: "/ThemeSelector",
+    },
+    {
+      section: "Insight",
+      name: "Reports",
+      icon: faReceipt,
+      submenu: [
+        { name: "Upcoming EMIs", path: "/Reports/upcoming-emi" },
+        { name: "Overdue EMIs", path: "/Reports/overdue-emi" },
+        { name: "Upcoming Closure", path: "/Reports/upcoming-closure" },
+        { name: "Loan Status", path: "/Reports/loan-status" },
+        { name: "Income", path: "/Reports/income" },
+        { name: "Expense", path: "/Reports/expense" },
+      ],
+    },
+    {
+      section: "Insight",
+      name: "Bank Pledge",
+      icon: faLandmark,
+      submenu: [
+        { name: "Overview", path: "/BankPledge/overview" },
+        { name: "Gold Tracking", path: "/BankPledge/tracking" },
+        { name: "Pockets", path: "/BankPledge/pockets" },
+        { name: "Bank Pledges", path: "/BankPledge/pledges" },
+        { name: "Redemption", path: "/BankPledge/redemption" },
+        { name: "Movements", path: "/BankPledge/movements" },
+        { name: "Reports", path: "/BankPledge/reports" },
+        { name: "Banks", path: "/BankPledge/banks" },
+      ],
+    },
+    {
+      section: "Insight",
+      name: "Accounts",
+      icon: faMoneyBill,
+      path: "/Accounts",
+    },
+    {
+      section: "Today",
+      name: "Customer Details",
+      icon: faUsers,
+      path: "/CustomerDetails",
+    },
+    {
+      section: "Today",
+      name: "Gold Loan",
+      icon: faDiamond,
+      path: "/GoldLoanDetails",
+    },
+    {
+      section: "Today",
+      name: "Loan Approval",
+      icon: faCheckCircle,
+      path: "/LoanApproval",
+    },
+    {
+      section: "Today",
+      name: "Receipt",
+      icon: faMoneyBill,
+      path: "/LoanPayment",
+    },
+    {
+      section: "Today",
+      name: "Renewal",
+      icon: faRotate,
+      path: "/LoanRenewal",
+    },
+    {
+      section: "Setup",
+      name: "User Details",
+      icon: faUserGear,
+      path: "/UserDetails",
+    },
+    {
+      section: "Setup",
+      name: "Logs",
+      icon: faBookOpen,
+      path: "/logs",
+    },
+  ];
+
+  const allowedPages = RoleAccess[role] || [];
+
+  const allowedMenu = MenuLists.filter((item) =>
+    allowedPages.includes(item.name)
+  );
+
+  const sectionOrder = ["Today", "Insight", "Setup"];
+
+  const groupedMenu = sectionOrder
+    .map((section) => ({
+      section,
+      items: allowedMenu.filter((item) => item.section === section),
+    }))
+    .filter((group) => group.items.length > 0);
+
+const toggleSidebar = () => {
+  setCollapsed((prev) => !prev);
+  setOpenMenu(null);
+};
+
+const handleNavigation = () => {
+  setOpenMenu(null);
+};
+
+  const handleSubmenuClick = (name) => {
+    // When collapsed, expand the sidebar so the submenu is accessible.
+    if (collapsed) {
+      setCollapsed(false);
+      setOpenMenu(name);
+      return;
+    }
+
+    setOpenMenu((previous) => (previous === name ? null : name));
   };
 
   const handleLogout = async () => {
@@ -151,6 +242,7 @@ const MenuLists = [
           headers: { "x-realm": user?.tenant_name },
         }
       );
+
       localStorage.clear();
       sessionStorage.clear();
       navigate("/");
@@ -161,153 +253,129 @@ const MenuLists = [
 
   return (
     <aside
-      className={`${
-        props.isVisible ? "flex" : "hidden"
-      } w-[18%] h-screen sticky top-0 bg-[var(--background-color)] flex-col shadow-2xl border-r border-white/5
-      max-[1300px]:fixed max-[1300px]:left-0 max-[1300px]:z-[99] max-[1300px]:w-[280px]`}
+      className={`gl-menu ${collapsed ? "is-collapsed" : ""} ${
+        props.isVisible === false ? "is-hidden" : ""
+      }`}
     >
-      {/* Header: Fixed Height */}
-      <div className="p-6 flex flex-col items-center justify-center shrink-0">
-        <div className="relative">
-          <img
-            src={logo ? `${import.meta.env.VITE_PHOTO_URL}/${logo}` : Logo}
-            alt="Logo"
-            className="w-14 h-14 rounded-2xl object-cover shadow-xl border border-white/20"
-          />
-          <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-[var(--background-color)] rounded-full"></div>
-        </div>
-        <h1 className="mt-4 text-lg font-bold text-white text-center leading-tight tracking-tight uppercase">
+      {/* Logo and sidebar toggle */}
+      <div className="gl-head">
+         <h1 className="gl-title">
           {user?.tenant_app_name || tenantname || "Instant Loan"}
         </h1>
+        <div className="gl-topbar">
+          <button
+            type="button"
+            className="gl-toggle btn"
+            onClick={toggleSidebar}
+            title={collapsed ? "Expand menu" : "Collapse menu"}
+            aria-label={collapsed ? "Expand menu" : "Collapse menu"}
+            aria-expanded={!collapsed}
+          >
+            <FontAwesomeIcon icon={faBars} />
+          </button>
+        </div>
+
+       
       </div>
 
-      {/* Scrollable Menu Area */}
-      <nav className="flex-1 overflow-y-auto px-4 py-3 custom-scrollbar">
-        <p className="text-[10px] font-bold text-white/40 uppercase tracking-[2px] mb-4 ml-2">
-          Main Menu
-        </p>
-        <div className="space-y-1">
-          {groupedMenu().map((group) => (
-            <div key={group.section} className="mb-sect">
-              <span className="mb-sect-t">{group.section}</span>
-              {group.items.map((item, index) => {
-            const isActive = item.path && location.pathname === item.path;
+      {/* Navigation */}
+      <nav className="gl-nav custom-scrollbar">
+        {groupedMenu.map((group) => (
+          <div key={group.section} className="gl-group">
+            <span className="gl-section">{group.section}</span>
 
-            const isSubmenuActive =
-              item.submenu &&
-              item.submenu.some((sub) =>
-                location.pathname.startsWith(sub.path)
+            {group.items.map((item) => {
+              const isActive = item.path
+                ? location.pathname === item.path
+                : item.submenu?.some(
+                    (sub) =>
+                      location.pathname === sub.path ||
+                      location.pathname.startsWith(`${sub.path}/`)
+                  );
+
+              const isSubmenuActive = item.submenu?.some(
+                (sub) =>
+                  location.pathname === sub.path ||
+                  location.pathname.startsWith(`${sub.path}/`)
               );
 
-            const isOpen = openMenu === item.name || isSubmenuActive;
+              const isOpen =
+                openMenu === item.name || Boolean(isSubmenuActive);
 
-            return (
-              <div key={index}>
-                {/* Main Menu Item */}
-                {item.submenu ? (
-                  <div
-                    onClick={() => setOpenMenu(isOpen ? null : item.name)}
-                    className={`flex items-center hover:no-underline px-4 py-2 rounded-xl transition-all duration-200 group cursor-pointer
-            ${
-              isOpen || isSubmenuActive
-                ? "bg-white/10 text-white shadow-lg border border-white/10"
-                : "text-white/60 hover:bg-white/5 hover:text-white"
-            }`}
-                  >
-                    <FontAwesomeIcon icon={item.icon} className="w-5 h-5" />
+              const linkClass = `gl-link ${
+                isActive || isOpen ? "active" : ""
+              }`;
 
-                    <span className="ml-4 text-white text-sm font-medium flex-1">
-                      {item.name}
-                    </span>
+              return (
+                <div key={item.name} className="gl-item">
+                  {item.submenu ? (
+                    <button
+                      type="button"
+                      className={linkClass}
+                      onClick={() => handleSubmenuClick(item.name)}
+                      title={collapsed ? item.name : undefined}
+                      aria-expanded={isOpen}
+                    >
+                      <span className="gl-ico">
+                        <FontAwesomeIcon icon={item.icon} />
+                      </span>
 
-                    {/* Arrow */}
-                    <span
-                      className={`transition-transform text-white duration-300 ${
-                        isOpen ? "rotate-90" : ""
+                      <span className="gl-label">{item.name}</span>
+
+                      <span
+                        className={`gl-caret ${
+                          isOpen ? "is-open" : ""
+                        }`}
+                      >
+                        <FontAwesomeIcon icon={faChevronRight} />
+                      </span>
+                    </button>
+                  ) : (
+     <Link
+  to={item.path}
+  className={linkClass}
+  title={collapsed ? item.name : undefined}
+  onClick={handleNavigation}
+>
+  <span className="gl-ico">
+    <FontAwesomeIcon icon={item.icon} />
+  </span>
+
+  <span className="gl-label">{item.name}</span>
+</Link>
+                  )}
+
+                  {/* Reports submenu */}
+                  {item.submenu && (
+                    <div
+                      className={`gl-sub ${
+                        isOpen && !collapsed ? "is-open" : ""
                       }`}
                     >
-                      ▶
-                    </span>
-                  </div>
-                ) : (
-                  <Link
-                    to={item.path}
-                    className={`flex items-center hover:no-underline px-4 py-2 rounded-xl transition-all duration-200 group
-            ${
-              isActive
-                ? "bg-white/10 text-white shadow-lg border border-white/10"
-                : "text-white/60 hover:bg-white/5 hover:text-white"
-            }`}
-                  >
-                    <FontAwesomeIcon icon={item.icon} className="w-5 h-5" />
-                    <span className="ml-4 text-white text-sm font-medium">
-                      {item.name}
-                    </span>
-                  </Link>
-                )}
+                      {item.submenu.map((sub) => {
+                        const subActive = location.pathname === sub.path;
 
-                {/* Submenu */}
-                {item.submenu && (
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-60 mt-1" : "max-h-0"
-                    }`}
-                  >
-                    {item.submenu.map((sub, subIndex) => {
-                      const isSubActive = location.pathname === sub.path;
-
-                      return (
-                        <Link
-                          key={subIndex}
-                          to={sub.path}
-                          className={`flex items-center px-10 hover:no-underline rounded-xl py-2 text-sm transition-all
-      ${
-        isSubActive
-          ? "bg-white/10 text-white font-semibold hover:no-underline border border-white/10"
-          : "text-white/60 hover:bg-white/5 hover:text-white"
-      }`}
-                        >
-                          {sub.name}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            );
-              })}
-            </div>
-          ))}
-        </div>
+                        return (
+                          <Link
+                            key={sub.path}
+                            to={sub.path}
+                            className={`gl-sub-link ${
+                              subActive ? "active" : ""
+                            }`}
+                          >
+                            <span className="gl-sub-dot" />
+                            <span>{sub.name}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </nav>
-
-      <style>{`
-        /* Section labels. A flat list of thirteen destinations gave no sense
-           of which are used hourly and which twice a year. */
-        .mb-sect + .mb-sect { margin-top: 14px; }
-        .mb-sect-t {
-          display: block;
-          padding: 0 14px 6px;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: .14em;
-          text-transform: uppercase;
-          color: rgba(255,255,255,.32);
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 10px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: rgba(255, 255, 255, 0.2);
-        }
-      `}</style>
     </aside>
   );
 }

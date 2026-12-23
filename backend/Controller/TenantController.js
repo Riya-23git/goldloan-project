@@ -94,7 +94,7 @@ const deleteTenant = async (req, res, next) => {
 const getTenantByTenantnameAndId = async (req, res, next) => {
   const { tenant_name,tenant_id } = req.params;
   try {
-    await tenantValidate.getTenantByTenatnameAndIdValidation(tenant_name,tenant_id);
+    await tenantValidate.getTenantByTenantnameAndIdValidation(tenant_name,tenant_id);
     const tenant = await tenantService.getTenantByTenantnameAndId(tenant_name,tenant_id);
     logger.info("getTenantByTenantnameAndId Fetched Successfully")
     res.status(200).send({ success: true, data: tenant });

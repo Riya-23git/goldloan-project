@@ -1,9 +1,13 @@
 const pool = require("../Config/DbConfig");
 const { AppError } = require("../Logics/AppError");
 
-// Function to add multiple gold_ids to a loan
-async function addLoanGold(goldIds) {
-  const conn = await pool.getConnection();
+// Function to add multiple gold_ids to a loan.
+// externalConn: a caller inside a transaction (LoanWrite.addLoan during a
+// renewal) passes its own connection. Inserting on a separate connection
+// waited on the uncommitted loan row and failed with "Lock wait timeout".
+async function addLoanGold(goldIds, externalConn = null) {
+  const conn = externalConn || (await pool.getConnection());
+  const ownsConn = !externalConn;
 
   const placeholders = goldIds.map(() => "(?, ?)").join(", ");
   const flatValues = goldIds.flat();
@@ -17,7 +21,7 @@ async function addLoanGold(goldIds) {
     console.error("Error inserting loan_gold:", err);
     throw new AppError(err.message, 404);
   } finally {
-    conn.release();
+    if (ownsConn) conn.release();
   }
 }
 

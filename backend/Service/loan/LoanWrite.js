@@ -255,7 +255,8 @@ const addLoan = async (details, no_of_due = null, externalConn = null) => {
 
     // ---- MAP GOLD ITEMS ----
     const goldValues = details.gold_ids.map((gold_id) => [loan_id, gold_id]);
-    await loanGoldservice.addLoanGold(goldValues);
+    // Same connection as the loan INSERT above (see Loan_GoldService.addLoanGold).
+    await loanGoldservice.addLoanGold(goldValues, conn);
 
     return {
       loan_id,

@@ -754,7 +754,7 @@ p, span, div, td, li, label { color: inherit; }
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
 select, textarea, .rs-input, .rs-picker-toggle {
   background: #FFFFFF !important;
-  border: 1px solid var(--g-line) !important;
+  border: 1px solid var(--g-line) ;
   color: var(--g-ink) !important;
   border-radius: 9px !important;
 }

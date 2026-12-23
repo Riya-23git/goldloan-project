@@ -10,6 +10,7 @@ import Api from "../api/api";
 import showModal from "../Components/PopupModels";
 import showModalMSG from "../Components/PopupModelMSG";
 import { Tooltip, Whisper } from "rsuite";
+import "../Styles/loan-register.css";
 import "../Styles/users.css";
 import UserContext from "../Context/UserContext";
 
@@ -30,17 +31,9 @@ function UserDetails() {
   );
   const navigate = useNavigate();
 
-  const handleResize = () => {
-    if (window.innerWidth > 1300) setMenuVisible(true);
-    else setMenuVisible(false);
-  };
+  // Menu stays visible on every screen width, like the Dashboard and Loans pages.
+  // Only the Header menu button hides it (it used to auto-hide below 1300px).
 
-  useEffect(() => {
-    window.addEventListener("resize", handleResize);
-    // initial
-    handleResize();
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const getAllUsers = async (tenantIdOverride) => {
     try {
@@ -148,23 +141,22 @@ function UserDetails() {
     }
   }, [selectedTenantId, selectedBranchId]);
 
-  const handleClickOutside = () => {
-    if (menuVisible && window.innerWidth < 1300) setMenuVisible(false);
-  };
+  const handleClickOutside = () => {};
 
   const toggleMenu = () => setMenuVisible((prev) => !prev);
 
   return (
     <>
+      {/* Same shell as the Loans page (GoldLoanDetails) so the background,
+          font and spacing match. */}
       <div
         onClick={handleClickOutside}
-        style={{ position: "relative" }}
-        className="CustomerDetailsPage"
+        style={{ position: "relative", display: "flex", minHeight: "100vh" }}
+        className="LoanDetailsPage"
       >
         <MenuBar isVisible={menuVisible} />
-        <div className="Customer-Content">
+        <div className="Loan-Content reg-shell">
           <Header onMenuToggle={toggleMenu} pageName="User Management" />
-          <hr className="divider" />
           <UserList
             branchData={branchData}
             tenantData={tenantData}
@@ -365,22 +357,33 @@ function UserList({
      scrolling column — and menuVisible is its state. An earlier version of
      this render duplicated that shell here and referenced menuVisible from the
      wrong scope: "ReferenceError: menuVisible is not defined". */
+  const activeCount = searched.filter((u) => !u.status || u.status === "A").length;
+  const managerCount = searched.filter((u) => u.role === "MANAGER").length;
+  const neverCount = searched.filter((u) => !u.last_login).length;
   return (
-    <div className="um">
+    <div className="reg um">
       <div className="um-wrap">
-
-            <header className="um-head">
+            {/* ── Summary band (same cards as the Loans page) ────────── */}
+            <section className="reg-summary">
               <div>
-                <h1>Users &amp; access</h1>
-                <p>
-                  Who can sign in, and what each of them is permitted to do.
-                  Changing a role takes effect the next time that person signs in.
-                </p>
+                <span>Users shown</span>
+                <strong>{searched.length}</strong>
               </div>
-              <button className="um-add" onClick={() => openForm(null)}>
-                <span aria-hidden="true">+</span> Add user
-              </button>
-            </header>
+              <div>
+                <span>Active</span>
+                <strong>{activeCount}</strong>
+              </div>
+              <div>
+                <span>Managers</span>
+                <strong>{managerCount}</strong>
+              </div>
+              <div>
+                <span>Never signed in</span>
+                <strong className={neverCount ? "is-late" : ""}>{neverCount}</strong>
+              </div>
+            </section>
+
+            {/* Title lives in the top Header ("User Management"), like the Loans page. */}
 
             <div className="um-bar">
               <div className="um-search">
@@ -412,6 +415,9 @@ function UserList({
               <span className="um-count">
                 {searched.length} user{searched.length === 1 ? "" : "s"}
               </span>
+              <button className="um-add" onClick={() => openForm(null)}>
+                <span aria-hidden="true">+</span> Add user
+              </button>
             </div>
 
             {grouped.length === 0 ? (

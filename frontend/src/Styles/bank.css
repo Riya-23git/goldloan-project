@@ -1,0 +1,346 @@
+/* ===========================================================================
+   BANK PLEDGE MODULE — sits inside `.reg` (Loans page look, loan-register.css)
+   Reuses .reg-summary, .reg-search, .reg-btn, .reg-tabs. Adds tables, chips,
+   the detail drawer, forms and the trace cards.
+   `#root .bk` beats design-system.css's global !important input rules.
+   =========================================================================== */
+
+.bk-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.bk-bar .reg-search { flex: 1 1 260px; }
+.bk-bar .bk-grow { flex: 1; }
+
+.bk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.bk-tabs a {
+  padding: 8px 16px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.bk-tabs a:hover { color: var(--maroon); border-color: var(--gold); }
+.bk-tabs a.is-on {
+  color: #fff;
+  background: var(--maroon);
+  border-color: var(--maroon);
+}
+
+.bk-card {
+  margin-bottom: 18px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.bk-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--line);
+}
+.bk-card > header h2 {
+  margin: 0;
+  color: var(--maroon);
+}
+.bk-card > .bk-body { padding: 16px 18px; }
+
+.bk-table-wrap { max-height: 62vh; overflow: auto; }
+.bk-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink);
+}
+.bk-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 11px 14px;
+  color: var(--maroon-dark);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  white-space: nowrap;
+  background: var(--gold-light);
+  border-bottom: 1px solid var(--line);
+}
+.bk-table tbody td {
+  padding: 11px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1ebe3;
+}
+.bk-table tbody tr.is-click { cursor: pointer; }
+.bk-table td:first-child { white-space: nowrap; }
+.bk-table tbody tr:hover td { background: #fbf5ec; }
+.bk-table tbody tr.is-removed td { color: var(--muted); text-decoration: line-through; }
+.bk-table tfoot td {
+  padding: 11px 14px;
+  font-weight: 700;
+  background: #fbf5ec;
+  border-top: 1px solid var(--line);
+}
+.bk-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bk-table .group-row td {
+  padding: 8px 14px;
+  color: var(--maroon);
+  font-weight: 700;
+  background: #fdf8f0;
+}
+.bk-empty {
+  padding: 36px 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.bk-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border-radius: 999px;
+  color: #6b5a3a;
+  background: var(--gold-light);
+}
+.bk-chip.is-green { color: var(--green); background: #e5f2ea; }
+.bk-chip.is-red { color: var(--red); background: #f8e5e4; }
+.bk-chip.is-maroon { color: #fff; background: var(--maroon); }
+.bk-chip.is-grey { color: var(--muted); background: #f0ebe6; }
+.bk-chip.is-blue { color: #2f5d86; background: #e6eef6; }
+
+/* ── Drawer ─────────────────────────────────────────────────────────────── */
+.bk-drawer-back {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(40, 20, 22, 0.35);
+}
+.bk-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  width: min(980px, 96vw);
+  background: #f6f2eb;
+  box-shadow: -10px 0 40px rgba(40, 20, 22, 0.25);
+}
+.bk-drawer > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  background: var(--paper) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--line);
+}
+.bk-drawer > header h2 { margin: 0; color: var(--maroon); }
+.bk-drawer > .bk-drawer-body { flex: 1; overflow: auto; padding: 18px 22px 40px; }
+
+.bk-x {
+  padding: 4px 12px;
+  color: var(--maroon);
+  font-size: 20px !important;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* ── Facts grid ─────────────────────────────────────────────────────────── */
+.bk-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px 18px;
+}
+.bk-facts > div { min-width: 0; }
+.bk-facts span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px !important;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.bk-facts b {
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+/* ── Forms ──────────────────────────────────────────────────────────────── */
+.bk-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px 18px;
+}
+.bk-form .is-wide { grid-column: 1 / -1; }
+.bk-field label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.bk-field label i { color: var(--red); font-style: normal; }
+.bk-field small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px !important; }
+#root .bk :is(input[type="text"], input[type="number"], input[type="date"], input[type="search"], select, textarea).bk-in {
+  width: 100%;
+  height: 38px;
+  padding: 6px 12px;
+  color: var(--ink);
+  background: #fff !important;
+  border: 1px solid #e4d9cf !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+#root .bk textarea.bk-in { height: 70px; }
+#root .bk .bk-in:focus {
+  border-color: var(--gold) !important;
+  outline: 2px solid rgba(189, 145, 64, 0.2);
+}
+.bk-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.bk-check input { width: 16px; height: 16px; accent-color: var(--maroon); }
+
+.bk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.bk-note {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  color: #6b5a3a;
+  background: var(--gold-light);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+}
+.bk-note.is-red { color: var(--red); background: #f8e5e4; border-left-color: var(--red); }
+.bk-note.is-green { color: var(--green); background: #e5f2ea; border-left-color: var(--green); }
+
+/* ── Trace cards ────────────────────────────────────────────────────────── */
+.bk-trace {
+  display: grid;
+  gap: 14px;
+}
+.bk-trace-cust > header h2 small { color: var(--muted); font-weight: 500; }
+.bk-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+.bk-chain > div {
+  min-width: 120px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.bk-chain > div.is-here { border-color: var(--maroon); box-shadow: 0 0 0 2px rgba(100, 31, 44, 0.12); }
+.bk-chain > div > span:first-child {
+  display: block;
+  color: var(--muted);
+  font-size: 11px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.bk-chain > div b { display: block; color: var(--ink); }
+.bk-chain > div .bk-chip { margin-top: 4px; }
+.bk-chain > i {
+  align-self: center;
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 700;
+}
+.bk-gold-row {
+  padding: 12px 0;
+  border-top: 1px dashed var(--line);
+}
+.bk-gold-row:first-child { border-top: 0; }
+.bk-gold-row h3 { margin: 0 0 6px; color: var(--ink); }
+.bk-where {
+  margin: 0 0 8px;
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+/* ── Timeline ───────────────────────────────────────────────────────────── */
+.bk-timeline { margin: 0; padding: 0; list-style: none; }
+.bk-timeline li {
+  position: relative;
+  padding: 0 0 14px 22px;
+  border-left: 2px solid var(--line);
+  margin-left: 6px;
+}
+.bk-timeline li::before {
+  position: absolute;
+  top: 3px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  content: "";
+  background: var(--gold);
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.bk-timeline li b { color: var(--ink); }
+.bk-timeline li span { display: block; color: var(--muted); font-size: 12px !important; }
+
+@media (max-width: 900px) {
+  .reg.bk .reg-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.bk-barcode { display: inline-block; line-height: 0; }
+.bk-barcode svg { max-width: 100%; height: auto; }
+.bk-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+.bk-steps > div {
+  padding: 10px 12px;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.bk-steps > div b { display: block; color: var(--ink); font-size: 13px !important; }
+.bk-steps > div.is-done { color: var(--green); background: #eef7f1; border-color: #bfdcc9; }
+.bk-steps > div.is-now { border-color: var(--maroon); box-shadow: 0 0 0 2px rgba(100, 31, 44, 0.15); }
+.bk-steps > div.is-skip { opacity: 0.45; text-decoration: line-through; }
+@media (max-width: 1100px) { .bk-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Reports: one line per cell, scroll sideways when a report has many columns */
+.bk-report-wrap { overflow-x: auto; }
+.bk-report-wrap .bk-table td,
+.bk-report-wrap .bk-table th { white-space: nowrap; }

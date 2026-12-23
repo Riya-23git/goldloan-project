@@ -26,7 +26,7 @@ import { formatDate } from "date-fns";
 import UserContext from "../Context/UserContext";
 import { useLocation } from "react-router-dom";
 import showModalMSG from "../Components/PopupModelMSG";
-
+import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { toast } from "../utils/toast";
 import { useDraft } from "../utils/draftStorage";
 import { log } from "../utils/logger";
@@ -1017,15 +1017,6 @@ if (editMode && (selectedLoan?.loan_id || formData?.loan_id)) {
 
   if (serverQuote) loanDetails = serverQuote;
 
-  // --- Loan History Modal ---
-  const [historyModal, setHistoryModal] = useState(false);
-  const [selectedHistory, setSelectedHistory] = useState(null);
-
-  const handleLoanHistoryDetails = (items) => {
-    setSelectedHistory(items);
-    setHistoryModal(true);
-  };
-
   const paymentDetails = Array.isArray(user?.payment_type)
     ? user.payment_type
     : [];
@@ -1088,15 +1079,15 @@ if (editMode && (selectedLoan?.loan_id || formData?.loan_id)) {
       {/* 🔧 WEAK-POINT #35 — offer an unfinished draft rather than silently
           restoring it. Overwriting a form the clerk has already started would
           be worse than losing the draft, so they choose. */}
-      {draftForm && !draftOffered && !editMode && (
+      {/* {draftForm && !draftOffered && !editMode && (
         <div
           role="status"
           aria-live="polite"
-          className="mx-4 mb-3 flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3"
+          className="mx-4 mb-3 flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3 "
           style={{
-            background: "var(--ds-accent-wash)",
-            borderColor: "var(--ds-warn-line)",
-            color: "var(--ds-ink)",
+            background: "goldenrod",
+            borderColor: "maroon",
+            color: "white",
           }}
         >
           <span className="text-sm">
@@ -1123,7 +1114,38 @@ if (editMode && (selectedLoan?.loan_id || formData?.loan_id)) {
             Start fresh
           </button>
         </div>
-      )}
+      )} */}
+      {draftForm && !draftOffered && !editMode && (
+  <div
+    role="status"
+    aria-live="polite"
+    className="draft-notice"
+  >
+    <span className="draft-notice-text">
+      You have an unfinished loan entry
+      {draftInfo_?.savedAt
+        ? ` from ${draftInfo_.savedAt.toLocaleTimeString()}`
+        : ""}
+      . Restore it?
+    </span>
+
+    <button
+      type="button"
+      onClick={applyDraft}
+      className="draft-restore-btn"
+    >
+      Restore
+    </button>
+
+    <button
+      type="button"
+      onClick={dismissDraft}
+      className="draft-fresh-btn"
+    >
+      Start fresh
+    </button>
+  </div>
+)}
 
       <StepIndicator
         currentStep={currentStep - 1}
@@ -1141,6 +1163,7 @@ if (editMode && (selectedLoan?.loan_id || formData?.loan_id)) {
             {/* 🔙 BACK TO MAIN PAGE — ONLY IN STEP 1 */}
             {currentStep === 1 && (
               <button className="BackButton" onClick={goBackToMainPage}>
+                <FontAwesomeIcon icon={faArrowLeft} />
                 Back
               </button>
             )}
@@ -1148,7 +1171,8 @@ if (editMode && (selectedLoan?.loan_id || formData?.loan_id)) {
             {/* ⬅️ PREVIOUS — STEP 2+ */}
             {currentStep > 1 && (
               <button className="BackButton" onClick={prevStep}>
-                Previous
+                              <FontAwesomeIcon icon={faArrowLeft} />
+                     Previous
               </button>
             )}
 
@@ -1156,6 +1180,7 @@ if (editMode && (selectedLoan?.loan_id || formData?.loan_id)) {
             {currentStep < totalSteps && (
               <button className="SubmitButton" onClick={nextStep}>
                 Next
+                <FontAwesomeIcon icon={faArrowRight} />
               </button>
             )}
 
@@ -1501,81 +1526,6 @@ if (editMode && (selectedLoan?.loan_id || formData?.loan_id)) {
           removed here: LoanDetailsStep renders its own Sanction Summary rail,
           which duplicated the panel. */}
 
-      {/* Step 1 Customer Info */}
-
-      {currentStep === 1 && formData.customer.length > 0 && (
-        <div className="CustomerDetailsRightSide">
-          <div className="CustomerDetailsRight-Group">
-            <div className="CustomerDetailsRight-Header">
-              <img
-                className="Customer-Photo"
-                src={
-                  formData.customer[0]?.customer_photo
-                    ? `${import.meta.env.VITE_PHOTO_URL}/${
-                        formData.customer[0].customer_photo
-                      }`
-                    : User
-                }
-                alt="Customer"
-              />
-              <p className="Customer-Name-Label">
-                {formData.customer[0]
-                  ? `${formData.customer[0].first_name} ${formData.customer[0].last_name}`
-                  : ""}
-              </p>
-            </div>
-            {/* Loan History panel removed — it occupied the whole right column of the
-                customer step to say "No History" for every new borrower, which is
-                the common case. Past loans belong on the customer record, not in
-                the middle of raising a new one. */}
-          </div>
-
-          {historyModal && selectedHistory && (
-            <div className="modal-overlay1">
-              <div className="modal-content1">
-                <div className="w-100 d-flex justify-content-between">
-                  <h2>Loan Details</h2>
-                  <button
-                    className="close-btn1"
-                    onClick={() => setHistoryModal(false)}
-                  >
-                    X
-                  </button>
-                </div>
-                <p>
-                  <strong>Customer Name:</strong>{" "}
-                  {selectedHistory.customer_name}
-                </p>
-                <p>
-                  <strong>Branch:</strong>{" "}
-                  {selectedHistory.branch_name?.toUpperCase()}
-                </p>
-                <p>
-                  <strong>Loan ID:</strong> {selectedHistory.loan_id}
-                </p>
-                <p>
-                  <strong>Status:</strong> {selectedHistory.loan_status}
-                </p>
-                <p>
-                  <strong>Loan Amount:</strong> ₹{selectedHistory.loan_amount}
-                </p>
-                {selectedHistory.loan_status !== "P" && (
-                  <>
-                    <p>
-                      <strong>Loan Date:</strong>{" "}
-                      {formatDate(selectedHistory.loan_date)}
-                    </p>
-                    <p>
-                      <strong>Loan End Date:</strong>{" "}
-                      {formatDate(selectedHistory.loan_end_date)}
-                    </p>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }

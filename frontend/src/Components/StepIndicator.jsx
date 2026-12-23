@@ -26,6 +26,7 @@ function StepIndicator({ currentStep, totalSteps, steps }) {
               className={`ds-step ${done ? "is-done" : ""} ${active ? "is-active" : ""}`}
             >
               <span className="ds-step-num" aria-hidden="true">
+                
                 {done ? "✓" : i + 1}
               </span>
               <span className="ds-step-label">{labels[i] || `Step ${i + 1}`}</span>

@@ -1,0 +1,285 @@
+/* ===========================================================================
+   USER FORM + BRANCH FORM LAYOUT
+   ===========================================================================
+   UserForm.jsx and BranchForm.jsx are built on the classes CustomerFormMain,
+   CustomerFormLeft, CustomerForm-1, Fields, Labels, InputsText, … These used
+   to live in CustomerForm.css. That file was rewritten for the new Customer
+   form (cf-* classes) and the old classes went with it, so both pages lost
+   their layout: no card, no two-column grid, labels beside inputs.
+
+   This file brings the layout back, in the Dashboard / Loans colours
+   (maroon #641b2b, gold #bd9140, cream page, white card), and scoped under
+   .CustomerFormMain so it cannot leak into other pages.
+   =========================================================================== */
+
+.CustomerFormMain {
+  --ef-maroon: #641f2c;
+  --ef-maroon-dark: #42141e;
+  --ef-gold: #bd9140;
+  --ef-page: #f6f2eb;
+  --ef-card: #fffdf9;
+  --ef-line: #e4d9cf;
+  --ef-ink: #342324;
+  --ef-muted: #887a76;
+  --ef-red: #b44442;
+
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 16px;
+  background: var(--ef-page);
+  color: var(--ef-ink);
+  font-family: "DM Sans", sans-serif;
+  box-sizing: border-box;
+}
+
+.CustomerFormMain *,
+.CustomerFormMain *::before,
+.CustomerFormMain *::after {
+  box-sizing: border-box;
+}
+
+/* White card */
+.CustomerFormMain .CustomerFormLeft {
+  width: 100%;
+  max-width: 900px;
+  margin: 24px 0;
+  padding: 32px;
+  background: var(--ef-card);
+  border: 1px solid #e9e0d6;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(65, 29, 31, 0.055);
+}
+
+/* Decorative right panel is not used */
+.CustomerFormMain .CustomerFormRight {
+  display: none;
+}
+
+/* ── Heading + photo ─────────────────────────────────────────────────────── */
+.CustomerFormMain .CustomerFormHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.CustomerFormMain .FormHeading {
+  margin: 0;
+  color: var(--ef-maroon);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.CustomerFormMain .FormHeading::after {
+  content: "";
+  display: block;
+  width: 62px;
+  height: 3px;
+  margin: 8px auto 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--ef-maroon), var(--ef-gold));
+}
+
+.CustomerFormMain .CustomerFormHead-2 {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Two-column grid ─────────────────────────────────────────────────────── */
+.CustomerFormMain .CustomerForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.CustomerFormMain .CustomerForm-1,
+.CustomerFormMain .CustomerForm-2,
+.CustomerFormMain .CustomerForm-3,
+.CustomerFormMain .CustomerForm-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.CustomerFormMain .Fields,
+.CustomerFormMain .full-Fields,
+.CustomerFormMain .SelectFields {
+  width: 100%;
+  position: relative;
+}
+
+/* ── Labels ──────────────────────────────────────────────────────────────── */
+.CustomerFormMain .Labels {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ef-muted);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.CustomerFormMain .Labels span {
+  color: var(--ef-red);
+}
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+.CustomerFormMain .InputsText,
+.CustomerFormMain .SelectBox,
+.CustomerFormMain select.InputsText {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  color: var(--ef-ink);
+  background: #fff;
+  border: 1px solid var(--ef-line);
+  border-radius: 8px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.CustomerFormMain .InputsText::placeholder {
+  color: #a2948e;
+}
+
+.CustomerFormMain .InputsText:focus,
+.CustomerFormMain .SelectBox:focus {
+  border-color: var(--ef-gold);
+  box-shadow: 0 0 0 3px rgba(189, 145, 64, 0.12);
+}
+
+.CustomerFormMain .error-feild {
+  border-color: var(--ef-red) !important;
+  background: #fff6f5 !important;
+}
+
+.CustomerFormMain .error-message {
+  margin: 4px 0 0;
+  color: var(--ef-red);
+  font-weight: 600;
+}
+
+/* File-upload field (ID proof etc.) */
+.CustomerFormMain .InputsText1 {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+}
+
+.CustomerFormMain .InputsText1 > div {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--ef-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.CustomerFormMain .InputsText1 > div:hover {
+  border-color: var(--ef-gold);
+}
+
+.CustomerFormMain .Photo-Logo {
+  width: 24px !important;
+  height: 24px !important;
+  margin-left: auto;
+  opacity: 0.8;
+}
+
+/* ── Footer buttons ──────────────────────────────────────────────────────── */
+.CustomerFormMain .FooterButtons {
+  margin-top: 24px;
+}
+
+/* ── Small screens ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .CustomerFormMain .CustomerFormLeft {
+    padding: 24px 16px;
+  }
+  .CustomerFormMain .CustomerForm-1,
+  .CustomerFormMain .CustomerForm-2,
+  .CustomerFormMain .CustomerForm-3,
+  .CustomerFormMain .CustomerForm-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Overrides found from screenshots (2026-12-22) ───────────────────────── */
+/* design-system.css colours every h1 and strips input borders with
+   !important, so these need !important too. */
+.CustomerFormMain .FormHeading {
+  color: var(--ef-maroon) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+}
+.CustomerFormMain .InputsText,
+.CustomerFormMain .SelectBox,
+.CustomerFormMain textarea,
+.CustomerFormMain .InputsText1 > div {
+  border: 1px solid var(--ef-line) !important;
+  background-color: #fff !important;
+}
+.CustomerFormMain .InputsText:focus,
+.CustomerFormMain textarea:focus {
+  border-color: var(--ef-gold) !important;
+}
+
+/* Footer buttons: maroon primary like "New loan", outline Back. */
+.CustomerFormMain form button[type="submit"] {
+  min-width: 140px;
+  padding: 10px 22px;
+  color: #fffaf0;
+  background: var(--ef-maroon);
+  border: 1px solid var(--ef-maroon);
+  border-radius: 8px;
+  font-weight: 700;
+}
+.CustomerFormMain form button[type="submit"]:hover:not(:disabled) {
+  background: var(--ef-maroon-dark);
+}
+.CustomerFormMain form a[href="/UserDetails"],
+.CustomerFormMain form a[href="/BranchDetails"],
+.CustomerFormMain a[href="/BranchDetails"] {
+  min-width: 120px;
+  padding: 10px 22px;
+  color: var(--ef-maroon);
+  background: #fffdf9;
+  border: 1px solid #dfcfc5;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.CustomerFormMain form a[href="/UserDetails"]:hover,
+.CustomerFormMain a[href="/BranchDetails"]:hover {
+  background: #f8efeb;
+}
+
+/* design-system.css styles every input with
+   `input:not(...):not(...):not(...):not(...) { border: … !important }`
+   (4 pseudo-classes = high specificity) and every `bg-ink-800` button with
+   !important. `#root` lifts these two rules above both. */
+#root .CustomerFormMain :is(input.InputsText, select.InputsText, textarea, .SelectBox) {
+  border: 1px solid var(--ef-line) !important;
+}
+#root .CustomerFormMain :is(input.InputsText, select.InputsText, textarea, .SelectBox):focus {
+  border-color: var(--ef-gold) !important;
+}
+#root .CustomerFormMain form button[type="submit"] {
+  background: var(--ef-maroon) !important;
+  background-image: none !important;
+}
+#root .CustomerFormMain form button[type="submit"]:hover:not(:disabled) {
+  background: var(--ef-maroon-dark) !important;
+}

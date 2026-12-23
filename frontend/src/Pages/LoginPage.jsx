@@ -9,10 +9,11 @@ import React, {
 import { useNavigate } from "react-router-dom";
 // import UserContext from "../../Context/UserContext";
 import Api from "../api/api";
-import "../Styles/login.css";
-import goldBg from "../Images/gllogin1.jpeg";
+import "../Styles/loginPage.css";
+import goldBg from "../Images/back-3.png";
 import axios from "axios";
 import UserContext from "../Context/UserContext";
+import { Eye, EyeOff } from "lucide-react";
 
 import { log } from "../utils/logger";
 // ============================================================================
@@ -763,14 +764,15 @@ export default function DentalLoginWithOtp() {
      ========================================================================= */
   return (
     <div className="lg">
+       <img className="lg-hero-img" src={ BACKGROUND_IMAGE} alt="" />
       {/* ═══ LEFT — the vault ══════════════════════════════════════════ */}
       <aside className="lg-hero" aria-hidden="true">
-        <img className="lg-hero-img" src={BACKGROUND_IMAGE} alt="" />
+       
         <div className="lg-hero-scrim" />
 
         {/* Kolam lattice. Drawn, not shipped — it scales to any screen and
             costs nothing to download. */}
-        <svg className="lg-kolam" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+        {/* <svg className="lg-kolam" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
           <defs>
             <pattern id="kolam" width="80" height="80" patternUnits="userSpaceOnUse">
               <circle cx="40" cy="40" r="3" fill="currentColor" opacity=".55" />
@@ -784,18 +786,23 @@ export default function DentalLoginWithOtp() {
             </pattern>
           </defs>
           <rect width="400" height="400" fill="url(#kolam)" />
-        </svg>
+        </svg> */}
 
         <div className="lg-hero-in">
           <div className="lg-brand">
             <span className="lg-mark">
-              <svg viewBox="0 0 40 40" width="22" height="22">
+              <svg viewBox="0 0 40 40" width="30" height="30">
                 <path d="M8 26h24l-3-9H11z" fill="currentColor" />
                 <path d="M13 17h14l-2-6H15z" fill="currentColor" opacity=".75" />
                 <circle cx="20" cy="31" r="2" fill="currentColor" />
               </svg>
             </span>
-            <b>{"Gold Loan"}</b>
+            
+<h1 className="goldloan-logo">
+  <span className="gold-text">Gold</span>
+  <span className="loan-text">Loan</span>
+</h1>
+
           </div>
 
           <p className="lg-eyebrow">Certified 999.9 · Secure</p>
@@ -919,6 +926,7 @@ export default function DentalLoginWithOtp() {
                       disabled={loading}
                     />
                   </div>
+                  
                 </div>
 
                 <div className="lg-field">
@@ -942,13 +950,21 @@ export default function DentalLoginWithOtp() {
                       placeholder="Your password"
                       disabled={loading}
                     />
-                    <button
+                    {/* <button
                       type="button" className="lg-eye"
                       onClick={() => setShowPassword((v) => !v)}
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? "Hide" : "Show"}
-                    </button>
+                    </button> */}
+                    <button
+  type="button"
+  className="lg-eye"
+  onClick={() => setShowPassword((v) => !v)}
+  aria-label={showPassword ? "Hide password" : "Show password"}
+>
+  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+</button>
                   </div>
                 </div>
 
