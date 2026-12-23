@@ -1,0 +1,656 @@
+/* ====================== GENERAL RESET & VARIABLES ====================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+
+  
+  /* ====================== LAYOUT ====================== */
+  
+  .UserDetailsPage {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--ds-subtle-2);
+  }
+  
+  .User-Content {
+    flex: 1;
+    padding: 0 var(--space-4);
+    transition: margin-left 0.3s ease;
+  }
+  
+  .divider {
+    height: 1px;
+    background-color: var(--gray-200);
+    margin: var(--space-4) 0;
+    border: none;
+  }
+  
+  /* ====================== MAIN CONTAINER ====================== */
+  
+  .UserDetailsMain {
+    display: flex;
+    gap: var(--space-6);
+    height: calc(100vh - 140px);
+    margin-top: var(--space-4);
+  }
+  
+  .UserDetails-Left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  
+  .UserDetailsRight {
+    width: 460px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-6);
+    animation: slideInFromRight 0.5s ease-out;
+  }
+  
+  .UserDetailsRight-Group {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: var(--space-2);
+  }
+  
+  .UserDetailsRight-Group::-webkit-scrollbar {
+    width: 6px;
+  }
+  .UserDetailsRight-Group::-webkit-scrollbar-thumb {
+    background-color: var(--gray-300);
+    border-radius: 10px;
+  }
+  
+  /* ====================== HEADER (SEARCH + ADD) ====================== */
+  
+  .UserDetails-Left-Header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid var(--gray-200);
+    background: var(--white);
+  }
+  
+  .User-SearchMain {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  .User-SearchBox {
+    width: 220px;
+    height: 40px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    background-color: var(--white);
+    font-size: var(--text-base);
+    color: var(--gray-900);
+    outline: none;
+    transition: all 0.2s;
+  }
+  
+  .User-SearchBox:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+  
+  .User-SearchIcon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  
+  .User-SearchIcon:hover {
+    transform: scale(1.1);
+  }
+  
+  .Add-User-Btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--white);
+    background: linear-gradient(90deg, var(--success), var(--success-hover));
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+  }
+  
+  .Add-User-Btn:hover {
+    background: linear-gradient(90deg, var(--success-hover), var(--success));
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  
+  .Add-User-Btn:active {
+    transform: translateY(0);
+  }
+  
+  .Add-User-Btn i {
+    font-size: 1.25rem;
+    transition: transform 0.3s;
+  }
+  
+  .Add-User-Btn:hover i {
+    transform: rotate(360deg);
+  }
+  
+  /* ====================== USER LIST ====================== */
+  
+  .UserDetails-Group {
+    flex: 1;
+    padding: var(--space-4) var(--space-6);
+    overflow-y: auto;
+  }
+  
+  .NullUsers {
+    text-align: center;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--gray-500);
+    opacity: 0.8;
+    margin-top: var(--space-8);
+  }
+  
+  .UserListItem {
+    display: flex;
+    align-items: center;
+    padding: var(--space-4);
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s;
+    cursor: pointer;
+    margin-bottom: var(--space-3);
+  }
+  
+  .UserListItem:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+  
+  .UserAvatarWrapper {
+    width: 56px;
+    height: 56px;
+    margin-right: var(--space-4);
+  }
+  
+  .UserAvatar {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    border: 2px solid var(--gray-200);
+  }
+  
+  .UserDetailsWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    gap: var(--space-3);
+  }
+  
+  .UserInfo h3 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: var(--space-1);
+  }
+  
+  .UserPhone,
+  .UserEmail {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+  }
+  
+  .UserActions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .EditButton,
+  .DeleteButton {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: none;
+    border: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+  }
+  
+  .EditButton {
+    color: var(--warning);
+  }
+  
+  .EditButton:hover {
+    background-color: var(--ds-warn-wash);
+    color: #d97706;
+  }
+  
+  .DeleteButton {
+    color: var(--danger);
+  }
+  
+  .DeleteButton:hover {
+    background-color: #fee2e2;
+    color: var(--danger-hover);
+  }
+  
+  /* ====================== RIGHT PANEL (USER DETAIL) ====================== */
+  
+  .UserDetailsRight-Header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  
+  .User-Photo {
+    width: 90px;
+    height: 90px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    border: 3px solid var(--gray-200);
+    transition: all 0.3s;
+  }
+  
+  .User-Photo:hover {
+    border-color: var(--primary);
+    transform: scale(1.05);
+  }
+  
+  .User-Name-Label {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--gray-900);
+    text-align: center;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+  }
+  
+  .UserDetailsRight-Info {
+    margin-bottom: var(--space-6);
+  }
+  
+  .User-Info-Label {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: var(--space-4);
+    letter-spacing: 0.5px;
+  }
+  
+  .Details-Group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--gray-100);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-2);
+    transition: all 0.2s;
+  }
+  
+  .Details-Group:hover {
+    background-color: #f0f9ff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .Details-Label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  
+  .Details-Info {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--gray-900);
+  }
+  
+  /* ====================== FOOTER BUTTONS ====================== */
+  
+  .UserDetailsRight-Footer {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--gray-200);
+  }
+  
+  .User-Edit,
+  .User-Delete {
+    flex: 1;
+    padding: var(--space-3) 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-align: center;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  
+  .User-Edit {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+  }
+  
+  .User-Edit:hover {
+    background: linear-gradient(135deg, #4f46e5, #4338ca);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .User-Delete {
+    background: linear-gradient(135deg, var(--danger), var(--danger-hover));
+  }
+  
+  .User-Delete:hover {
+    background: linear-gradient(135deg, var(--danger-hover), var(--ds-bad));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  /* ====================== MODAL (POPUP) ====================== */
+  
+  /* Modal Overlay */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    z-index: 1000;
+    padding: 20px 10px;
+  }
+  
+  /* Modal Content */
+  .modal-content {
+    background: var(--white);
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    background: var(--gray-100);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--gray-500);
+    transition: all 0.2s;
+  }
+  
+  .modal-close:hover {
+    background: var(--gray-200);
+    color: var(--gray-700);
+  }
+  
+  /* Modal Tabs */
+  .modal-tabs {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6) 0;
+    flex-wrap: wrap;
+  }
+  
+  .modal-tab-btn {
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--text-base);
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--gray-100);
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .modal-tab-btn.active {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: var(--shadow);
+  }
+  
+  /* Modal Body */
+  .modal-body {
+    padding: 0 var(--space-6) var(--space-6);
+    overflow-y: auto;
+    max-height: 65vh;
+  }
+  
+  /* Close Button at Bottom */
+  .modal-footer {
+    padding: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--gray-200);
+    text-align: center;
+  }
+  
+  .modal-close-btn {
+    background: linear-gradient(135deg, var(--danger), var(--danger-hover));
+    color: white;
+    border: none;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .modal-close-btn:hover {
+    background: linear-gradient(135deg, var(--danger-hover), var(--ds-bad));
+    transform: translateY(-2px);
+  }
+  
+  /* ====================== DETAIL ROWS (REUSABLE) ====================== */
+  
+  .DetailRow {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .DetailRow .text-sm.font-semibold {
+    color: var(--gray-600);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  
+  .DetailRow .text-sm.font-medium {
+    color: var(--gray-900);
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-top: var(--space-1);
+    word-break: break-word;
+  }
+  
+  /* ====================== GOLD & LOAN CARDS (INSIDE MODAL) ====================== */
+  
+  /* Gold Item Card */
+  .GoldItemCard {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--space-4);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  /* Loan Card */
+  .LoanCard {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    margin-bottom: var(--space-4);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  /* ====================== ANIMATIONS ====================== */
+  
+  @keyframes slideInFromRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animated-list-item {
+    animation: fadeIn 0.4s ease-out;
+  }
+  
+  /* ====================== RESPONSIVE DESIGN ====================== */
+  
+  @media (max-width: 1024px) {
+    .UserDetailsRight {
+      width: 400px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .UserDetailsMain {
+      flex-direction: column;
+      height: auto;
+    }
+  
+    .UserDetails-Left,
+    .UserDetailsRight {
+      width: 100% !important;
+    }
+  
+    .UserDetails-Group {
+      height: 50vh !important;
+    }
+  
+    .UserDetailsRight {
+      padding: var(--space-4);
+      margin-top: var(--space-4);
+    }
+  
+    .User-SearchBox {
+      width: 160px;
+      font-size: var(--text-sm);
+    }
+  
+    .UserDetailsWrapper {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .UserActions {
+      flex-direction: row;
+      margin-top: var(--space-3);
+    }
+  
+    .modal-content {
+      max-width: 95vw;
+      max-height: 95vh;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .User-SearchBox {
+      width: 130px;
+    }
+  
+    .Add-User-Btn {
+      padding: 6px 16px;
+      font-size: var(--text-sm);
+    }
+  
+    .Add-User-Btn i {
+      font-size: 1rem;
+    }
+  
+    .UserDetailsRight-Footer {
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+  
+    .User-Edit,
+    .User-Delete {
+      width: 100%;
+    }
+  
+    .modal-tabs {
+      gap: var(--space-2);
+    }
+  
+    .modal-tab-btn {
+      padding: 8px 16px;
+      font-size: var(--text-sm);
+    }
+  }

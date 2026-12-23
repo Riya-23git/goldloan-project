@@ -1,0 +1,101 @@
+/* ===========================================================================
+   PAGE LAYOUT — shared shell classes
+   ===========================================================================
+
+   WHY THIS FILE EXISTS
+
+     Several pages use `.LoanDetailsPage` as their outer wrapper — the flex
+     container that puts MenuBar and the content column side by side — but only
+     LoanApproval.css, LoanPayment.css and LoanRenewal.css ever declared
+     `display: flex` on it. Pages like ThemeSelector and BranchDetails were
+     silently borrowing that rule from another page's stylesheet.
+
+     That worked as long as every page was statically imported, because Vite
+     bundled all the CSS into one file loaded at startup.
+
+     Adding React.lazy() to App.jsx (weak-point #23, code splitting) broke it.
+     Each route now loads only its own chunk's CSS. Open Master Setup directly
+     and LoanApproval.css was never fetched, so `.LoanDetailsPage` had no
+     `display: flex`, the menu and content stacked instead of sitting side by
+     side, and the content ended up underneath the fixed sidebar.
+
+     It looked like the page was blank. It was rendering the whole time,
+     positioned where it could not be seen — which is why shrinking the window
+     made it appear: below 1300px a media query switches `.Tenentcontent` to
+     `width: 100%` and it came back into view.
+
+   THE RULE THIS ENFORCES
+
+     A class used by more than one page belongs in a globally imported
+     stylesheet. Page stylesheets may only style things unique to that page.
+     Anything shared goes here, or in design-system.css.
+
+     This file is imported from index.jsx, so it is present regardless of which
+     route loads first.
+   =========================================================================== */
+
+/* ── The page shell: sidebar + scrolling content column ──────────────────── */
+.LoanDetailsPage,
+.UserDetailsPage,
+.CustomerDetailsPage,
+.add-company-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── The sidebar must never be squeezed ──────────────────────────────────────
+   MenuBar is an <aside> sized with Tailwind's w-[18%] and positioned
+   `sticky top-0`. Two things it needs from the flex parent:
+
+     flex-shrink: 0   — otherwise the content column's `flex: 1` compresses it
+                        toward zero and the menu disappears entirely.
+
+     no `overflow: hidden` on the parent — an overflow container is a scroll
+                        container, and `position: sticky` resolves against the
+                        nearest one. Clipping here silently breaks the sticky
+                        menu. That is why `height: 100vh; overflow: hidden`
+                        was replaced with `min-height: 100vh` above.
+   ------------------------------------------------------------------------- */
+.LoanDetailsPage > aside,
+.UserDetailsPage > aside,
+.CustomerDetailsPage > aside,
+.add-company-page > aside {
+  flex-shrink: 0;
+}
+
+/* ── The content column beside the menu ──────────────────────────────────────
+   These values are copied from the page stylesheets that already worked
+   (LoanApproval.css, ThemeSelector.css) rather than improved on. The point of
+   this file is only to make the rules AVAILABLE to every page, not to change
+   what they do — a redesign here would break screens nobody is looking at.
+
+   `width: 83%` alongside the sidebar's `w-[18%]` overflows by one percent.
+   That is the original arrangement and it renders correctly; leave it.
+   ------------------------------------------------------------------------- */
+.Loan-Content,
+.Customer-Content,
+.User-Content,
+.Branch-Content,
+.Tenentcontent {
+  width: 83%;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Narrow screens: the menu goes fixed, content takes the full width ────── */
+@media (max-width: 1300px) {
+  .Loan-Content,
+  .Customer-Content,
+  .User-Content,
+  .Branch-Content,
+  .Tenentcontent {
+    width: 100%;
+  }
+}
+
+/* ── Page stylesheets may still override these ───────────────────────────── */
+/* Nothing here uses !important. A page with a genuinely different shell can
+   still set its own rules; this only guarantees a sane default exists when
+   that page's stylesheet is the only one loaded. */

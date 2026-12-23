@@ -1,0 +1,41 @@
+[1mdiff --git a/utils/Exists.js b/utils/Exists.js[m
+[1mindex 8943ec1..0c692ce 100644[m
+[1m--- a/utils/Exists.js[m
+[1m+++ b/utils/Exists.js[m
+[36m@@ -14,6 +14,7 @@[m [mconst mergeWithExistingData = (existingData, updatedData) => {[m
+ [m
+   return finalData;[m
+ };[m
+[32m+[m
+ const normalizeValue = (value) => {[m
+   if (value === undefined) return null;[m
+ [m
+[36m@@ -24,14 +25,24 @@[m [mconst normalizeValue = (value) => {[m
+   return value;[m
+ };[m
+ [m
+[31m-[m
+[31m-[m
+ const SECRET_KEY = process.env.SECRET_KEY;[m
+ [m
+ const decryptData = (encryptedData) => {[m
+[32m+[m[32m  console.log("================================");[m
+[32m+[m[32m  console.log("SECRET_KEY:", SECRET_KEY);[m
+[32m+[m[32m  console.log("Encrypted Payload:", encryptedData);[m
+[32m+[m
+   const bytes = CryptoJS.AES.decrypt(encryptedData, SECRET_KEY);[m
+[32m+[m[32m  const decrypted = bytes.toString(CryptoJS.enc.Utf8);[m
+[32m+[m
+[32m+[m[32m  console.log("Decrypted Text:", JSON.stringify(decrypted));[m
+[32m+[m[32m  console.log("================================");[m
+ [m
+[31m-  return JSON.parse(bytes.toString(CryptoJS.enc.Utf8));[m
+[32m+[m[32m  return JSON.parse(decrypted);[m
+ };[m
+ [m
+[31m-module.exports = { mergeWithExistingData, normalizeValue, decryptData };[m
+[32m+[m[32mmodule.exports = {[m
+[32m+[m[32m  mergeWithExistingData,[m
+[32m+[m[32m  normalizeValue,[m
+[32m+[m[32m  decryptData,[m
+[32m+[m[32m};[m

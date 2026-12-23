@@ -1,0 +1,230 @@
+/* ============================================================================
+   Daily Voucher Entry — modern SaaS redesign (scoped to .vex root)
+   Cards, soft shadows, rounded inputs, refined type & spacing. Purely visual:
+   it restyles the existing markup and changes no handlers or field bindings.
+   Everything is scoped under .vex so it can't leak into other pages.
+   ============================================================================ */
+
+.vex {
+  --vex-bg: #f6f7fb;
+  --vex-surface: #ffffff;
+  --vex-ink: #1a1d29;
+  --vex-ink-2: #5b6172;
+  --vex-ink-3: #8a90a2;
+  --vex-line: #e7e9f0;
+  --vex-line-2: #dfe2ec;
+  --vex-brand: #7a1f3d;      /* maroon */
+  --vex-brand-2: #9c2b4e;
+  --vex-gold: #b8862f;
+  --vex-gold-soft: #fbf6ea;
+  --vex-focus: #6d4bd8;      /* calm indigo focus, SaaS-standard */
+  --vex-good: #16794f;
+  --vex-danger: #d64545;
+  --vex-radius: 14px;
+  --vex-radius-sm: 10px;
+  --vex-shadow: 0 1px 2px rgba(20,25,45,.04), 0 8px 24px rgba(20,25,45,.06);
+  --vex-shadow-sm: 0 1px 2px rgba(20,25,45,.05);
+
+  background: var(--vex-bg);
+  color: var(--vex-ink);
+  max-width: 100%;
+  font-feature-settings: "cv02","cv03","cv04";
+}
+
+/* ── Page header / action bar ─────────────────────────────────────────────── */
+.vex-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.vex-title { display: flex; flex-direction: column; gap: 2px; }
+.vex-title h1 {
+  font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; margin: 0;
+  color: var(--vex-ink);
+}
+.vex-title p { margin: 0; font-size: .8125rem; color: var(--vex-ink-3); }
+.vex-actions { display: flex; gap: 10px; align-items: center; }
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.vex-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 18px; border-radius: var(--vex-radius-sm);
+  font-size: .875rem; font-weight: 600; cursor: pointer; border: 1px solid transparent;
+  transition: all .16s ease; white-space: nowrap;
+}
+.vex-btn-primary {
+  background: linear-gradient(180deg, var(--vex-brand-2), var(--vex-brand));
+  color: #fff; box-shadow: 0 4px 12px rgba(122,31,61,.24);
+}
+.vex-btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.vex-btn-ghost {
+  background: var(--vex-surface); color: var(--vex-ink-2);
+  border-color: var(--vex-line-2);
+}
+.vex-btn-ghost:hover { background: #fafbfe; border-color: var(--vex-gold); color: var(--vex-ink); }
+.vex-btn-gold {
+  background: linear-gradient(180deg, #cf9a3c, var(--vex-gold)); color: #fff;
+  box-shadow: 0 4px 12px rgba(184,134,47,.22);
+}
+.vex-btn-gold:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+.vex-card {
+  background: var(--vex-surface); border: 1px solid var(--vex-line);
+  border-radius: var(--vex-radius); box-shadow: var(--vex-shadow); overflow: hidden;
+}
+.vex-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 22px; border-bottom: 1px solid var(--vex-line);
+}
+.vex-card-head h2 {
+  font-size: .95rem; font-weight: 700; letter-spacing: -.01em; margin: 0; color: var(--vex-ink);
+}
+.vex-card-head .vex-sub { font-size: .75rem; color: var(--vex-ink-3); font-weight: 500; }
+.vex-card-body { padding: 22px; }
+
+/* ── Form grid + fields ───────────────────────────────────────────────────── */
+.vex-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 20px;
+}
+@media (max-width: 900px) { .vex-grid { grid-template-columns: 1fr; } }
+.vex-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vex-field.col-span-3 { grid-column: 1 / -1; }
+.vex-label {
+  font-size: .6875rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--vex-ink-2);
+}
+.vex-label .req { color: var(--vex-danger); margin-left: 2px; }
+
+.vex-input, .vex-select, .vex-textarea {
+  width: 100%; height: 44px; padding: 0 14px;
+  background: var(--vex-surface); color: var(--vex-ink);
+  border: 1.5px solid var(--vex-line-2); border-radius: var(--vex-radius-sm);
+  font-size: .9rem; font-weight: 500; outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.vex-textarea { height: auto; padding: 12px 14px; resize: vertical; min-height: 84px; }
+.vex-input::placeholder, .vex-textarea::placeholder { color: var(--vex-ink-3); font-weight: 400; }
+.vex-input:hover, .vex-select:hover, .vex-textarea:hover { border-color: #cfd3e0; }
+.vex-input:focus, .vex-select:focus, .vex-textarea:focus {
+  border-color: var(--vex-focus);
+  box-shadow: 0 0 0 3.5px rgba(109,75,216,.14);
+}
+/* read-only "derived" fields read as quiet chips, not editable inputs */
+.vex-input[readonly] {
+  background: var(--vex-gold-soft); border-color: #e8dcc0; border-style: dashed;
+  color: var(--vex-ink-2); font-weight: 600;
+}
+.vex-input.is-amount {
+  font-variant-numeric: tabular-nums; text-align: right; font-size: 1.05rem;
+  font-weight: 700; letter-spacing: -.01em;
+}
+.vex-input.is-error, .vex-select.is-error {
+  border-color: var(--vex-danger); background: #fef4f4;
+}
+.vex-err { font-size: .72rem; color: var(--vex-danger); font-weight: 500; }
+
+/* ── Segmented control for Post To (Credit / Debit) ───────────────────────── */
+.vex-seg { display: inline-flex; background: #f0f1f6; border-radius: var(--vex-radius-sm); padding: 3px; gap: 3px; }
+.vex-seg button {
+  height: 38px; padding: 0 18px; border: none; background: transparent; cursor: pointer;
+  font-size: .85rem; font-weight: 650; color: var(--vex-ink-2); border-radius: 8px;
+  transition: all .14s ease;
+}
+.vex-seg button.on-cr { background: #fff; color: var(--vex-good); box-shadow: var(--vex-shadow-sm); }
+.vex-seg button.on-dr { background: #fff; color: var(--vex-brand); box-shadow: var(--vex-shadow-sm); }
+
+/* ── Ledger command palette ───────────────────────────────────────────────── */
+.vex-palette-overlay {
+  position: fixed; inset: 0; background: rgba(20,25,45,.42);
+  backdrop-filter: blur(3px); display: flex; align-items: flex-start;
+  justify-content: center; padding-top: 12vh; z-index: 1000;
+  animation: vexFade .16s ease;
+}
+@keyframes vexFade { from { opacity: 0; } to { opacity: 1; } }
+.vex-palette {
+  width: min(620px, 92vw); background: var(--vex-surface);
+  border-radius: 16px; box-shadow: 0 24px 60px rgba(20,25,45,.32);
+  overflow: hidden; animation: vexRise .18s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes vexRise { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
+.vex-palette-search { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--vex-line); }
+.vex-palette-search input {
+  flex: 1; border: none; outline: none; font-size: 1rem; color: var(--vex-ink); background: transparent;
+}
+.vex-palette-list { max-height: 52vh; overflow-y: auto; padding: 8px; }
+.vex-ledger-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border-radius: 10px; cursor: pointer; transition: background .12s ease;
+}
+.vex-ledger-row:hover, .vex-ledger-row.active { background: var(--vex-gold-soft); }
+.vex-ledger-name { font-weight: 650; font-size: .9rem; color: var(--vex-ink); }
+.vex-ledger-group {
+  font-size: .72rem; font-weight: 600; color: var(--vex-ink-2);
+  background: #f0f1f6; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+.vex-palette-foot { padding: 10px 16px; border-top: 1px solid var(--vex-line); font-size: .72rem; color: var(--vex-ink-3); display: flex; gap: 14px; }
+.vex-kbd { font-family: ui-monospace, monospace; background: #f0f1f6; border: 1px solid var(--vex-line-2); border-radius: 5px; padding: 1px 6px; font-size: .7rem; }
+
+/* ── Footer action row ────────────────────────────────────────────────────── */
+.vex-formfoot {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  padding: 18px 22px; border-top: 1px solid var(--vex-line); background: #fcfcfe;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .vex-palette, .vex-palette-overlay, .vex-btn { animation: none; transition: none; }
+}
+
+/* ============================================================================
+   Two-column layout with INDEPENDENT scrolling.
+   The form column and the ledger column each scroll on their own within a
+   fixed-height row, so the ledger never detaches or forces the page to scroll
+   sideways. On mobile they stack and scroll normally.
+   ============================================================================ */
+.vex-layout {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+.vex-col-form {
+  flex: 1 1 auto;
+  min-width: 0;               /* lets the column shrink; kills horizontal overflow */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.vex-col-ledger {
+  flex: 0 0 340px;
+  width: 340px;
+  min-width: 0;
+}
+
+/* Desktop: pin the row to the viewport height and scroll each side internally */
+@media (min-width: 1024px) {
+  .vex-col-ledger {
+    position: sticky;
+    top: 16px;
+    align-self: flex-start;
+    height: calc(100vh - 130px);   /* header + page padding budget */
+  }
+  .vex-col-ledger > .vex-card {
+    height: 100%;
+  }
+}
+
+/* Mobile: stack, ledger gets a sensible capped height */
+@media (max-width: 1023px) {
+  .vex-layout { flex-direction: column; }
+  .vex-col-ledger { flex: 1 1 auto; width: 100%; }
+  .vex-col-ledger > .vex-card { max-height: 70vh; }
+}
+
+/* The ledger list is the only part that scrolls inside the card */
+.vex-col-ledger .vex-palette-list,
+.vex-col-ledger .ledger-scroll {
+  flex: 1 1 auto;
+  min-height: 0;              /* critical: lets the flex child actually scroll */
+  overflow-y: auto;
+  overflow-x: hidden;
+}

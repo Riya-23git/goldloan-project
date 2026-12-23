@@ -1,0 +1,120 @@
+/* ===========================================
+   Table Section Styling
+   =========================================== */
+.tableMainHeading {
+  font-size: clamp(1.25rem, 2vw, var(--xlfont));
+  color: var(--secondary-color);
+  font-weight: 600;
+  text-align: left;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* ===========================================
+   Chart Container Styling (Both Branch & Agent)
+   =========================================== */
+.tb1,
+.tb2 {
+  height: 56vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Prevent double scrollbars */
+  border: 2px solid #836fff;
+  padding: 10px;
+  border-radius: 1rem;
+  background-color: var(--ds-surface);
+  box-shadow: 0 2px 8px rgba(131, 111, 255, 0.15);
+  transition: all 0.3s ease-in-out;
+  box-sizing: border-box; /* 🔑 Critical: include padding in height */
+  position: relative;
+}
+
+/* Hide scrollbar unless needed (optional) */
+.tb1,
+.tb2 {
+  scrollbar-width: thin;
+  scrollbar-color: #836fff #f3f3f3;
+}
+
+/* Scrollbar Styling (WebKit Browsers) */
+.tb1::-webkit-scrollbar,
+.tb2::-webkit-scrollbar {
+  width: 6px;
+}
+.tb1::-webkit-scrollbar-thumb,
+.tb2::-webkit-scrollbar-thumb {
+  background: #836fff;
+  border-radius: 10px;
+}
+.tb1::-webkit-scrollbar-track,
+.tb2::-webkit-scrollbar-track {
+  background: #f3f3f3;
+}
+
+/* Hover Effect */
+.tb1:hover,
+.tb2:hover {
+  box-shadow: 0 4px 12px rgba(131, 111, 255, 0.25);
+  border-color: #6a5acd;
+}
+
+/* ===========================================
+   Responsive Layout Adjustments
+   =========================================== */
+
+/* Medium screens (tablets) */
+@media (max-width: 1024px) {
+  .tb1,
+  .tb2 {
+    height: 45vh;
+    padding: 8px;
+  }
+
+  .tableMainHeading {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+  }
+}
+
+/* Small screens (mobile) */
+@media (max-width: 768px) {
+  .tableMainHeading {
+    text-align: center;
+  }
+
+  .tb1,
+  .tb2 {
+    height: auto;
+    min-height: 300px; /* Ensure enough space for chart */
+    max-height: 40vh;
+    padding: 12px; /* Slightly more breathing room */
+    width: 95%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+/* Extra small devices (phones) */
+@media (max-width: 480px) {
+  .tableMainHeading {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tb1,
+  .tb2 {
+    border-radius: 0.75rem;
+    padding: 8px;
+    border-width: 1px;
+    min-height: 280px;
+  }
+
+  /* Remove any conflicting margin */
+  #chart {
+    margin-top: 0 !important;
+    width: 100% !important;
+  }
+}

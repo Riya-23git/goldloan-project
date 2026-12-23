@@ -1,0 +1,30 @@
+services:
+  goldloan-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: apps2cloud-goldloan-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "3000"
+    networks:
+      - apps2cloud_network
+
+  goldloan-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: apps2cloud-goldloan-frontend
+    restart: unless-stopped
+    expose:
+      - "80"
+    depends_on:
+      - goldloan-backend
+    networks:
+      - apps2cloud_network
+
+networks:
+  apps2cloud_network:
+    external: true

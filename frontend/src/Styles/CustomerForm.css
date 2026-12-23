@@ -1,0 +1,411 @@
+/* ====================== RESET & VARIABLES ====================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  
+  /* ====================== PAGE LAYOUT ====================== */
+  
+  .CustomerFormMain {
+    width: 100vw;
+    min-height: 100vh;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
+  }
+  
+  .CustomerFormLeft {
+    width: 100%;
+    max-width: 900px;
+    background-color: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    padding: 32px;
+    margin: 24px 0;
+  }
+  
+  /* Hide right decorative panel */
+  .CustomerFormRight {
+    display: none;
+  }
+  
+  /* ====================== FORM HEADER ====================== */
+  
+  .CustomerFormHead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 36px;
+    gap: 16px;
+  }
+  
+  .FormHeading {
+    font-size: var(--xxlfont);
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+  }
+  
+  .FormHeadIcon {
+    width: 80px;
+    height: 60px;
+    opacity: 0.85;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  }
+
+  .customer-photo-container {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden; /* 🔑 Essential to clip the image */
+    border: 3px solid var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--tertiary-color);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 8px rgba(67, 97, 238, 0.1);
+  }
+  
+  .customer-photo-container:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 12px rgba(67, 97, 238, 0.2);
+  }
+  
+  /* Make the image inside perfectly round */
+  .customer-photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 🔑 Ensures no distortion */
+    border-radius: 50%; /* 🔑 Ensures circular crop even if container changes */
+  }
+  
+  .CustomerFormHead-2 {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* ====================== PHOTO UPLOAD ====================== */
+  
+  .customer-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(67, 97, 238, 0.12);
+  }
+  
+  .customer-photo:hover {
+    transform: scale(1.03);
+    border-color: var(--primary-hover);
+  }
+  
+  /* ====================== FORM LAYOUT ====================== */
+  
+  .CustomerForm {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  
+  /* Enforce 2 columns on desktop, 1 on mobile */
+  .CustomerForm-1,
+  .CustomerForm-2,
+  .CustomerForm-3,
+  .CustomerForm-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  @media (max-width: 768px) {
+    .CustomerForm-1,
+    .CustomerForm-2,
+    .CustomerForm-3,
+    .CustomerForm-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .Fields,
+  .photoFields,
+  .SelectFields {
+    width: 100%;
+    position: relative;
+  }
+  
+  .full-Fields {
+    width: 100%;
+    position: relative;
+  }
+  
+  /* ====================== LABELS & ERRORS ====================== */
+  
+  .Labels {
+    font-size: var(--mfont);
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 8px;
+    display: block;
+  }
+  
+  .Labels span {
+    color: var(--failed);
+  }
+  
+  .feilds-with-err {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  
+  .error-message {
+    font-size: var(--smfont);
+    color: var(--failed);
+    margin: 4px 0 0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .error-message::before {
+    content: "⚠️";
+    font-size: 0.9em;
+  }
+  
+  /* ====================== INPUTS & SELECTS ====================== */
+  
+  .InputsText,
+  .InputsText1,
+  .SelectBox {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    padding-left: 48px;
+    border: 1px solid var(--lwhite);
+    border-radius: 12px;
+    background-color: var(--tertiary-color);
+    color: var(--secondary-color);
+    font-size: var(--mfont);
+    font-weight: 600;
+    outline: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+  
+  .InputsText::placeholder,
+  .InputsText1::placeholder,
+  .SelectBox::placeholder {
+    color: var(--ds-faint-3);
+  }
+  
+  .InputsText:focus,
+  .InputsText:hover,
+  .SelectBox:focus,
+  .SelectBox:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+  }
+  
+  .error-feild {
+    border-color: var(--failed) !important;
+    background-color: var(--ds-bad-wash) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+  }
+  
+  /* Special case: InputsText1 is a clickable file upload wrapper */
+  .InputsText1 {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    height: auto;
+    min-height: 48px;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+  
+  .InputsText1 > div {
+    width: 100%;
+    padding: 0 16px;
+    padding-left: 48px;
+    border: 1px solid var(--lwhite);
+    border-radius: 12px;
+    background-color: var(--tertiary-color);
+    color: var(--secondary-color);
+    font-size: var(--mfont);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  
+  .InputsText1 > div:hover {
+    border-color: var(--primary-color);
+    background-color: #edf2ff;
+  }
+  
+  .Photo-Logo {
+    width: 24px !important;
+    height: 24px !important;
+    margin-left: auto;
+    margin-right: 12px;
+    opacity: 0.8;
+  }
+  
+  .icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    pointer-events: none;
+  }
+  
+  /* ====================== BUTTONS ====================== */
+  
+  .FooterButtons {
+    margin-top: 24px;
+  }
+  
+  .BackButton,
+  .SubmitButton {
+    padding: 12px 28px;
+    font-size: var(--lgfont);
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    border: none;
+    flex: 1;
+    max-width: 240px;
+  }
+  
+  .SubmitButton {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: white;
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+  }
+  
+  .SubmitButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(67, 97, 238, 0.4);
+  }
+  
+  .BackButton {
+    background-color: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--lwhite);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+  
+  .BackButton:hover {
+    background-color: var(--tertiary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* Mobile: stack buttons */
+  @media (max-width: 576px) {
+    .FooterButtons .col-12 {
+      flex-direction: column !important;
+      gap: 12px;
+    }
+  
+    .BackButton,
+    .SubmitButton {
+      width: 100%;
+      max-width: none;
+    }
+  }
+  
+  /* ====================== RESPONSIVE TWEAKS ====================== */
+  
+  @media (max-width: 768px) {
+    .CustomerFormLeft {
+      padding: 24px 16px;
+    }
+  
+    .FormHeading {
+      font-size: 1.375rem;
+    }
+  
+    .InputsText,
+    .InputsText1,
+    .SelectBox {
+      height: 46px;
+      padding-left: 44px;
+      font-size: var(--mfont);
+    }
+  
+    .icon {
+      left: 14px;
+      font-size: 1rem;
+    }
+  }
+
+/* ============================================================================
+   BASE INPUT + ICON RULES (fix for icon overlapping the typed text).
+   The existing .InputsText / .icon rules were trapped inside @media blocks, so
+   at some widths the input got no left padding while the icon still sat at
+   left:16px — landing on top of the first character. These base rules apply at
+   ALL widths so the icon always has its own gutter. Appended last to win.
+   ============================================================================ */
+.feilds-with-err .relative,
+.feilds-with-err > .relative,
+.relative {
+  position: relative;
+}
+.relative .InputsText,
+.relative .SelectBox,
+.feilds-with-err .InputsText,
+.feilds-with-err .SelectBox,
+.InputsText1 > div {
+  /* Icons were removed from these fields, so no left gutter is needed.
+     Keep a normal, comfortable padding. */
+  padding-left: 14px !important;
+}
+.relative .icon,
+.feilds-with-err .icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary-color);
+  font-size: 1.05rem;
+  pointer-events: none;
+  z-index: 2;
+}
+/* When the field label sits above the input (the normal case), the icon must
+   align to the INPUT, not the whole field. Anchor it to the input row height. */
+.feilds-with-err .Labels + .InputsText,
+.feilds-with-err .Labels + .SelectBox {
+  position: relative;
+}

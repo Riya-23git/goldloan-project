@@ -1,0 +1,426 @@
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--ds-line-5);
+  border-top: 4px solid #2563eb;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+.multi-step-form {
+  display: flex;
+  width: 100%;
+  background: var(--white);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-container {
+  margin: 20px 10px;
+}
+.class-div{
+  color: grey;
+  margin: 0;
+  z-index: 99;
+}
+.card {
+  width: 100%;
+  padding: 10px;
+  margin: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #f5f5f5;
+  color: black;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  text-align: center;
+}
+
+
+.card.selected {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.animation {
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+  
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ 
+.form-panel {
+  width: 60%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.gold-document-upload-button{
+  width: 30px;
+  height: 30px;
+}
+  
+.form-navigation {
+  display: flex;
+  justify-content: end;
+  width: 90%;
+}
+  
+.gold-loan-right-container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20%;
+}
+.loan-tenure-cal-container{
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding: 0 20px;
+  width: 20%;
+  background-color: var(--tertiary-color);
+}
+.loan-tenure-cal-center-container{
+  width: 90%;
+}
+.loan-cal-labels,.loan-cal-val{
+  margin: 5px 0;
+}
+.loan-cal-card{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.gold-loan-right-img{
+  width: 90%;
+}
+.filenamelabel{
+  width: 80%;
+}
+
+@media only screen and (max-width: 1300px) {
+    .steps{
+      display: none;
+    }
+    .Steps-Label{
+      display:none ;
+    }
+    .Steps-Left{
+      width: 10%;
+    }
+    .form-panel {
+      width: 65%;
+    }
+    .DocDetailsRightSide{
+      width: 35%;
+    }
+}
+@media only screen and (max-width: 950px) {
+  .steps{
+    display: block;
+  }
+  .Steps-Label{
+    display:block ;
+  }
+  .multi-step-form{
+    display: flex;
+    flex-direction: column;
+  }
+  .gold-details-cards{
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .form-panel {
+    width:auto;
+    flex-wrap: wrap;
+    flex-direction: column;
+  }
+  .gold-details-main{
+    margin: 10px 0;
+  }
+  .Steps-Left{
+    width: 100% !important;
+    height: 150px !important;
+    min-height: 150px !important;
+    flex-direction: row !important;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .form-panel {
+    width: 90%;
+  }
+  .DocDetailsRightSide,.gold-loan-right-container,.loan-tenure-cal-container,.CustomerDetailsRightSide{
+    width: 95%;
+  }
+  .customer-select-header{
+    flex-wrap: wrap;
+  }
+  .customer-select-field-grp{
+    flex-wrap: wrap;
+  }
+  .step-indicator-main{
+    flex-direction: column;
+  }
+  .step-indicator {
+    flex-direction: row;
+    align-items:start;
+    padding: 0px 0;
+  }
+  .Steps-Label-Head{
+    padding: 0px 0;
+  }
+  .step-indicator-1{
+    display: flex;
+    flex-direction: row;
+    margin: 0px 0 ;
+  } 
+  .step-number{
+    flex-direction: row;
+  }
+  .step{
+    display: flex;
+    flex-direction: row;
+  }
+  .step-line{
+    height: 2px;
+    width: 100px;
+  }
+}
+@media only screen and (max-width: 750px) {
+  .step-line{
+    height: 2px;
+    width: 70px;
+  }
+  .gold-detail-footer-lables,.gold-values{
+    font-size: var(--smfont);
+  }
+}
+@media only screen and (max-width: 600px) {
+  .step-number{
+    width: 30px;
+    height: 30px;
+  }
+  .gold-detail-footer,.loan-tenure-gold-details{
+    flex-wrap: wrap;
+  }
+  .gold-select{
+    flex-wrap: wrap;
+  }
+  .step-line{
+    height: 2px;
+    width: 60px;
+  }
+  .gold-details-main{
+    margin: 5px;
+  }
+  .gold-document-head{
+    flex-wrap: wrap;
+  }
+  .gold-details-card-items-1{
+    width: 100%;
+    height: 100%;
+    padding-bottom: 5px;
+  }
+  .gold-details-card-items-2{
+    width: 100%;
+    height: 100%;
+  }
+  .Steps-Left{
+    flex-wrap: wrap;
+  }
+  .steps{
+    font-size: var(--smfont);
+  }
+  .step-head-label{
+    font-size: var(--m)font;
+  }
+}
+
+/* Overlay backdrop */
+.modal-overlay1 {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Modal box */
+.modal-content1 {
+  background: linear-gradient(135deg, var(--ds-surface), #eaf4ff);
+  color: var(--ds-ink-3);
+  padding: 15px 15px;
+  border-radius: 18px;
+  width: 480px;
+  height:auto;
+  max-width: 90%;
+  position: relative;
+  box-shadow: 0 25px 45px rgba(0, 123, 255, 0.2);
+  animation: scaleUp 0.5s ease forwards;
+  font-family: "Segoe UI", sans-serif;
+  transform-origin: center;
+}
+
+/* Modal Header */
+.modal-content1 h2,
+.modal-content1 .modal-title {
+  font-size: 1.5rem;
+  color: var(--ds-link);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Text inside modal */
+.modal-content1 p {
+  margin: 10px 0;
+  font-size: 1rem;
+}
+
+/* Close button */
+.close-btn1 {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 1.5rem;
+  color: var(--ds-link);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.close-btn1:hover {
+  transform: rotate(90deg);
+  color: #dc3545;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+
+/* ===========================================================================
+   FORM NAVIGATION BUTTONS
+   ===========================================================================
+   NOTE ON PLACEMENT: these rules must live in THIS file. GoldLoanForm.jsx
+   imports only "../Styles/GoldLoanForm.css" — an earlier attempt put them in
+   CustomerForm.css, which this page never loads, so nothing changed on screen.
+
+   The buttons previously rendered as bare text in the top-right: no fill, no
+   border, no affordance. On a four-step wizard the forward action is the
+   control a clerk hits hundreds of times a day, and it was indistinguishable
+   from a label.
+   =========================================================================== */
+
+.form-navigation {
+  margin-top: 8px;
+}
+
+.form-navigation > div,
+.form-navigation .flex {
+  display: flex !important;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0 4px;
+}
+
+.form-navigation .BackButton,
+.form-navigation .SubmitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  height: 44px;
+  padding: 0 26px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  box-shadow: none;
+  background-image: none;
+}
+
+/* Forward / primary — the app's own gold, not the Bootstrap blue that was
+   inherited from --primary-color and matched nothing else on the page. */
+.form-navigation .SubmitButton {
+  background: #A9741A !important;
+  color: #FFFDF7 !important;
+  border: 1px solid #A9741A !important;
+}
+.form-navigation .SubmitButton:hover:not(:disabled) {
+  background: #8A6410 !important;
+  border-color: #8A6410 !important;
+  transform: none;              /* the lift read as unstable on a dense form */
+}
+.form-navigation .SubmitButton:active:not(:disabled) {
+  background: #6F5110 !important;
+}
+.form-navigation .SubmitButton:disabled {
+  background: #D8CDB4 !important;
+  border-color: #D8CDB4 !important;
+  cursor: not-allowed;
+}
+
+/* Back / secondary — outlined, so the two are never confused at a glance. */
+.form-navigation .BackButton {
+  background: transparent !important;
+  color: #6B5C3E !important;
+  border: 1px solid #D8CDB4 !important;
+}
+.form-navigation .BackButton:hover {
+  background: #F5EFE1 !important;
+  border-color: #A9741A !important;
+  color: #6F5110 !important;
+  transform: none;
+}
+
+/* Clerks work this form on Tab and Enter — focus must stay obvious. */
+.form-navigation .BackButton:focus-visible,
+.form-navigation .SubmitButton:focus-visible {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .form-navigation .BackButton,
+  .form-navigation .SubmitButton { flex: 1 1 auto; min-width: 0; }
+}

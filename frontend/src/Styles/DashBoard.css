@@ -1,0 +1,396 @@
+/* ===========================================================================
+   BRANCH DASHBOARD
+   ===========================================================================
+
+   DESIGN DIRECTION — "the vault, and the ledger"
+
+     The previous version was cream on cream. Everything the same weight, so
+     nothing had presence and the eye had nowhere to land. Readable, but a
+     manager scanning it for five seconds got no hierarchy at all.
+
+     This splits the screen into two materials:
+
+       THE VAULT BAND — deep obsidian, where the position lives. Gold sits on
+       dark the way it does in a strongroom, and the figures glow rather than
+       sit flat. This is the anchor: it tells you at a glance where the
+       important numbers are.
+
+       THE LEDGER — warm paper below, where the working detail lives. Light,
+       calm, made to be read for a long time.
+
+     The contrast between the two is the design. One dark band creates more
+     hierarchy than a dozen shades of beige.
+
+   TYPOGRAPHY
+     Fraunces (already loaded in index.html, and configured in tailwind.config
+     as `display` — the intent was there, unused) carries every headline
+     figure. It is an optical-size serif: at 40px it reads as considered and
+     expensive, which is the correct register for a gold lender's balance.
+
+     Everything else stays on the app's Poppins. Data figures use tabular
+     numerals so columns align and magnitudes compare by shape.
+
+   COLOUR DISCIPLINE — unchanged and non-negotiable
+     Gold appears on the vault and nowhere else, because that IS the gold.
+     Red is money at risk. Green is money received. Amber is waiting.
+     Nothing is coloured for decoration.
+
+   SCOPING
+     Everything is namespaced under `.dash`. This file borrows nothing and is
+     borrowed from by nothing.
+   =========================================================================== */
+
+.dash {
+  /* Gold — from tailwind.config's `gold` scale */
+  --g-100:#F5E9CC; --g-300:#DEB864; --g-400:#CE9A3F;
+  --g-500:#C9973D; --g-600:#A97826; --g-700:#8A611F;
+
+  /* Obsidian — the vault band */
+  --k-700:#1E212A; --k-800:#161821; --k-900:#0F1115;
+  --k-line:rgba(222,184,100,.14);
+
+  /* Paper — the ledger */
+  --p:#FDF8EE;  --p-2:#F7EFDF;  --p-3:#F1E7D3;
+  --card:#FFFFFF;
+  --line:#EADFC6; --line-2:#DECFB0;
+
+  --ink:#1A1714; --ink-2:#5C5348;
+  /* --ink-3 was #8C8377 — 3.73:1 on white, which fails WCAG AA for the
+     caption and label sizes it is used at. Darkened to clear 4.5:1. On a
+     screen a clerk reads for eight hours, a caption that is technically
+     visible but effortful is a real cost. */
+  --ink-3:#787064; --ink-inv:#F4F0E6;
+
+  --red:#B03A3E;  --red-2:#8E2C30;  --red-w:#FBEEEE;
+  --grn:#1E7A46;  --grn-w:#EEF7F1;
+  --amb:#9A6B12;  --amb-w:#FDF6E7;
+  --blu:#2A4FC4;  --blu-w:#EFF2FD;
+
+  --r:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+
+  padding:26px 30px 60px;
+  background:
+    radial-gradient(1200px 400px at 15% -5%, rgba(201,151,61,.07), transparent 60%),
+    var(--p);
+  min-height:100%;
+  color:var(--ink);
+}
+.dash-shell { background:var(--p, #FDF8EE); }
+.dash-sr { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0); }
+
+.dash-h {
+  margin:0; font-size:1rem; font-weight:650; letter-spacing:-.015em; color:inherit;
+}
+.dash-eyebrow {
+  display:block; font-size:.625rem; font-weight:800; letter-spacing:.16em;
+  text-transform:uppercase; margin-bottom:6px;
+}
+.dash-note { font-size:.75rem; color:var(--ink-3); font-weight:500; }
+
+/* Entrance. Staggered so the eye is led top-down on first paint. */
+@keyframes dash-rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.dash > * { animation:dash-rise .5s var(--ease) both; }
+.dash > *:nth-child(2){ animation-delay:.06s }
+.dash > *:nth-child(3){ animation-delay:.12s }
+.dash > *:nth-child(4){ animation-delay:.18s }
+
+/* ═══ ALERT STRIP ═══════════════════════════════════════════════════════════
+   Four decisions. Each is a button because each leads somewhere. */
+.dash-alerts { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px; }
+
+.dash-alert {
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; gap:3px; align-items:flex-start;
+  padding:20px 22px; text-align:left; cursor:pointer; font-family:inherit;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(26,23,20,.04), 0 10px 26px -12px rgba(26,23,20,.14);
+  transition:transform .28s var(--ease), box-shadow .28s var(--ease), border-color .2s;
+}
+/* The status colour rides on a top rule, not a heavy left border — lighter,
+   and it lets the card read as one object. */
+.dash-alert::before {
+  content:''; position:absolute; inset:0 0 auto 0; height:3px; border-radius:var(--r) var(--r) 0 0;
+}
+.dash-alert:hover {
+  transform:translateY(-3px);
+  box-shadow:0 2px 4px rgba(26,23,20,.05), 0 22px 44px -18px rgba(26,23,20,.26);
+  border-color:var(--line-2);
+}
+.dash-alert:focus-visible { outline:2px solid var(--blu); outline-offset:3px; }
+
+.dash-alert-n {
+  font-family:'Fraunces', Georgia, serif;
+  font-size:2.4rem; font-weight:600; line-height:1; letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums; margin-top:2px;
+}
+.dash-alert-l { font-size:.8125rem; font-weight:650; color:var(--ink-2); }
+.dash-alert-s { font-size:.6875rem; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+
+.dash-alert.is-pending::before   { background:linear-gradient(90deg,var(--amb),#D9A845); }
+.dash-alert.is-pending   .dash-alert-n { color:var(--amb); }
+.dash-alert.is-overdue::before   { background:linear-gradient(90deg,var(--red-2),var(--red)); }
+.dash-alert.is-overdue   .dash-alert-n { color:var(--red); }
+.dash-alert.is-due::before       { background:linear-gradient(90deg,var(--blu),#5B7BE0); }
+.dash-alert.is-due       .dash-alert-n { color:var(--blu); }
+.dash-alert.is-collected::before { background:linear-gradient(90deg,var(--grn),#3AA268); }
+.dash-alert.is-collected .dash-alert-n { color:var(--grn); font-size:1.9rem; }
+
+/* ═══ THE VAULT BAND ════════════════════════════════════════════════════════
+   Deep obsidian. Gold on dark is the whole point — it reads as a strongroom,
+   and the figures carry weight the cream version never had. */
+.dash-position {
+  display:grid; grid-template-columns:1.05fr 1fr 1.25fr; gap:1px;
+  margin-bottom:20px; border-radius:calc(var(--r) + 4px); overflow:hidden;
+  background:var(--k-line);
+  box-shadow:0 24px 70px -22px rgba(15,17,21,.55), 0 2px 6px rgba(15,17,21,.2);
+}
+.dash-vault, .dash-book, .dash-risk {
+  position:relative; padding:26px 28px 24px; color:var(--ink-inv);
+  background:
+    radial-gradient(600px 200px at 20% 0%, rgba(201,151,61,.10), transparent 70%),
+    linear-gradient(180deg, var(--k-800), var(--k-900));
+}
+/* The hairline that makes a dark surface read as raised rather than printed. */
+.dash-vault::after, .dash-book::after, .dash-risk::after {
+  content:''; position:absolute; inset:0 0 auto 0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(222,184,100,.3),transparent);
+}
+.dash-vault  .dash-eyebrow { color:var(--g-400); }
+.dash-book   .dash-eyebrow { color:rgba(244,240,230,.45); }
+.dash-risk   .dash-eyebrow { color:rgba(244,240,230,.45); }
+.dash-position .dash-h { color:rgba(244,240,230,.9); font-weight:600; }
+
+.dash-hero { margin:20px 0 22px; }
+.dash-hero-n {
+  display:block; font-family:'Fraunces', Georgia, serif;
+  font-size:2.9rem; font-weight:600; line-height:.95; letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums; color:var(--ink-inv);
+}
+/* Gold, and only here. */
+.dash-vault .dash-hero-n {
+  background:linear-gradient(135deg,var(--g-300) 0%,var(--g-500) 55%,var(--g-600) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(201,151,61,.28));
+}
+.dash-hero-s {
+  display:block; margin-top:9px; font-size:.75rem;
+  color:rgba(244,240,230,.5); letter-spacing:.01em;
+}
+
+.dash-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px 20px; margin:0; }
+.dash-grid dt {
+  font-size:.625rem; text-transform:uppercase; letter-spacing:.11em;
+  color:rgba(244,240,230,.42); font-weight:700; margin-bottom:3px;
+}
+.dash-grid dd {
+  margin:0; font-size:1rem; font-weight:600; font-variant-numeric:tabular-nums;
+  color:rgba(244,240,230,.94);
+}
+.dash-grid dd.is-good { color:#5FCB8E; }
+.dash-grid dd.is-bad  { color:#E88A8D; }
+
+/* ── Exposure: an arc, not a bar ────────────────────────────────────────────
+   An arc reads as a dial — it says "how far through a range are we", which is
+   the actual question. A bar says "how much of a total", which is not. */
+.dash-gauge { display:flex; align-items:center; gap:20px; margin:18px 0 14px; }
+.dash-arc { width:120px; height:68px; flex-shrink:0; overflow:visible; }
+.dash-arc-bg   { fill:none; stroke:rgba(244,240,230,.1); stroke-width:9; stroke-linecap:round; }
+.dash-arc-fill { fill:none; stroke-width:9; stroke-linecap:round;
+                 transition:stroke-dashoffset 1s var(--ease); }
+.dash-arc-tick { stroke:var(--red); stroke-width:2; }
+.dash .is-good .dash-arc-fill { stroke:url(#dashGrad); }
+.dash .is-warn .dash-arc-fill { stroke:#D9A845; }
+.dash .is-bad  .dash-arc-fill { stroke:#E06B6F; }
+
+.dash-gauge-v {
+  font-family:'Fraunces', Georgia, serif; font-size:2.4rem; font-weight:600;
+  letter-spacing:-.035em; font-variant-numeric:tabular-nums; line-height:1;
+  color:var(--ink-inv);
+}
+.dash-gauge-cap { display:block; font-family:inherit; font-size:.6875rem;
+                  color:rgba(244,240,230,.45); margin-top:6px; letter-spacing:.02em; }
+.dash .is-bad .dash-gauge-v { color:#E88A8D; }
+
+.dash-stress {
+  margin:0 0 18px; padding:11px 13px; font-size:.75rem; line-height:1.55;
+  background:rgba(255,255,255,.04); border:1px solid rgba(244,240,230,.07);
+  border-radius:9px; color:rgba(244,240,230,.68);
+}
+.dash-stress strong { color:var(--ink-inv); font-variant-numeric:tabular-nums; }
+.dash-stress .is-bad { color:#E88A8D; }
+
+/* ═══ THE LEDGER ════════════════════════════════════════════════════════════ */
+.dash-lower { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:16px; margin-bottom:20px; }
+.dash-card {
+  padding:22px 24px; background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(26,23,20,.03), 0 10px 26px -14px rgba(26,23,20,.12);
+}
+.dash-card > header {
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:10px; margin-bottom:18px; padding-bottom:12px;
+  border-bottom:1px solid var(--p-3);
+}
+.dash-mid {
+  font-family:'Fraunces', Georgia, serif; font-size:2.1rem; font-weight:600;
+  letter-spacing:-.03em; margin-bottom:12px; font-variant-numeric:tabular-nums;
+}
+.dash-mid small { font-family:inherit; font-size:.8125rem; font-weight:600;
+                  color:var(--ink-3); letter-spacing:0; margin-left:4px; }
+
+/* ── Aging ─────────────────────────────────────────────────────────────────
+   Severity ramps with age, so visual weight matches the size of the problem
+   without reading a digit. */
+.dash-aging { list-style:none; margin:0; padding:0; display:grid; gap:11px; }
+.dash-aging li {
+  display:grid; grid-template-columns:86px 1fr 32px 62px;
+  align-items:center; gap:11px; font-size:.75rem;
+}
+.dash-aging-l { color:var(--ink-2); font-weight:650; }
+.dash-aging-bar { height:22px; background:var(--p-2); border-radius:6px; overflow:hidden; }
+.dash-aging-bar > span {
+  display:block; height:100%; border-radius:6px;
+  transition:width .8s var(--ease);
+}
+.dash .is-b1 .dash-aging-bar > span { background:linear-gradient(90deg,#E7C97E,#DDB158); }
+.dash .is-b2 .dash-aging-bar > span { background:linear-gradient(90deg,#E0A863,#D2823C); }
+.dash .is-b3 .dash-aging-bar > span { background:linear-gradient(90deg,#D07A62,#B84A44); }
+.dash .is-b4 .dash-aging-bar > span { background:linear-gradient(90deg,var(--red),var(--red-2)); }
+.dash-aging-n { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+.dash-aging-v { text-align:right; color:var(--ink-2); font-weight:650; font-variant-numeric:tabular-nums; }
+
+.dash-clear {
+  margin:0; padding:26px; text-align:center; font-size:.8125rem; font-weight:650;
+  color:var(--grn); background:var(--grn-w); border:1px solid #CFE7D9; border-radius:10px;
+}
+.dash-foot { margin:16px 0 0; font-size:.6875rem; color:var(--ink-3); line-height:1.55; }
+
+/* ── Sparkline ─────────────────────────────────────────────────────────────
+   Plain SVG. A charting library for 14 points on one axis costs ~200KB. */
+.dash-spark { width:100%; height:56px; display:block; margin-bottom:14px; }
+.dash-spark-line { fill:none; stroke-width:2px; stroke-linecap:round; stroke-linejoin:round; }
+.dash-spark.is-gold  .dash-spark-line { stroke:var(--g-600); }
+.dash-spark.is-gold  .dash-spark-fill { fill:url(#sparkGold); }
+.dash-spark.is-green .dash-spark-line { stroke:var(--grn); }
+.dash-spark.is-green .dash-spark-fill { fill:url(#sparkGreen); }
+.dash-spark-empty {
+  height:56px; display:flex; align-items:center; justify-content:center;
+  font-size:.6875rem; color:var(--ink-3); background:var(--p-2);
+  border-radius:9px; margin-bottom:14px;
+}
+
+.dash-split {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0;
+  padding-top:14px; border-top:1px solid var(--p-3);
+}
+.dash-split dt { font-size:.625rem; text-transform:uppercase; letter-spacing:.11em;
+                 color:var(--ink-3); font-weight:700; margin-bottom:2px; }
+.dash-split dd { margin:0; font-size:.9375rem; font-weight:650; font-variant-numeric:tabular-nums; }
+
+/* ── Branch table ──────────────────────────────────────────────────────────── */
+.dash-branches table { width:100%; border-collapse:collapse; }
+.dash-branches th {
+  text-align:left; padding:10px 12px; font-size:.625rem; font-weight:800;
+  text-transform:uppercase; letter-spacing:.11em; color:var(--ink-3);
+  background:var(--p-2); border-bottom:1px solid var(--line);
+}
+.dash-branches th:first-child { border-radius:8px 0 0 0; }
+.dash-branches th:last-child  { border-radius:0 8px 0 0; }
+.dash-branches td { padding:13px 12px; font-size:.8125rem; border-bottom:1px solid var(--p-3); }
+.dash-branches tbody tr { transition:background .16s; }
+.dash-branches tbody tr:hover { background:var(--p); }
+.dash-branches tr:last-child td { border-bottom:none; }
+.dash-branches .r { text-align:right; font-variant-numeric:tabular-nums; }
+.dash-branches .is-warn { color:var(--amb); font-weight:700; }
+.dash-branches .is-bad  { color:var(--red); font-weight:700; }
+.dash-code {
+  font-size:.625rem; color:var(--ink-3); padding:2px 6px; font-weight:600;
+  background:var(--p-2); border:1px solid var(--line); border-radius:4px; margin-left:6px;
+}
+
+.dash-stamp { margin:20px 0 0; font-size:.6875rem; color:var(--ink-3); line-height:1.6; }
+
+/* ── Loading / empty ───────────────────────────────────────────────────────── */
+.dash-skeleton { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.dash-skel {
+  height:118px; border-radius:var(--r);
+  background:linear-gradient(90deg,var(--p-2) 25%,var(--p-3) 50%,var(--p-2) 75%);
+  background-size:200% 100%; animation:dash-shimmer 1.5s ease-in-out infinite;
+}
+@keyframes dash-shimmer { to { background-position:-200% 0; } }
+.dash-empty { padding:72px 24px; text-align:center; color:var(--ink-3); }
+.dash-empty h2 { margin-bottom:8px; color:var(--ink); font-family:'Fraunces',serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dash > *, .dash-skel { animation:none; }
+  .dash-alert, .dash-arc-fill, .dash-aging-bar > span { transition:none; }
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width:1400px) {
+  .dash-position { grid-template-columns:1fr 1fr; }
+  .dash-risk { grid-column:1 / -1; }
+  .dash-lower { grid-template-columns:1fr 1fr; }
+  .dash-lower .dash-card:first-child { grid-column:1 / -1; }
+}
+@media (max-width:900px) {
+  .dash { padding:18px; }
+  .dash-alerts { grid-template-columns:repeat(2,1fr); }
+  .dash-position, .dash-lower { grid-template-columns:1fr; }
+  .dash-risk, .dash-lower .dash-card:first-child { grid-column:auto; }
+  .dash-hero-n { font-size:2.4rem; }
+}
+@media (max-width:520px) {
+  .dash-alerts { grid-template-columns:1fr; }
+  .dash-grid { grid-template-columns:1fr; }
+  .dash-gauge { flex-direction:column; align-items:flex-start; gap:12px; }
+  .dash-aging li { grid-template-columns:68px 1fr 26px 54px; gap:7px; font-size:.6875rem; }
+}
+
+/* ============================================================================
+   LIGHT-THEME OVERRIDE for the vault / portfolio / risk band.
+   Converts the near-black panels to a warm cream that matches the rest of the
+   dashboard, and flips the light-on-dark text to dark ink so nothing goes
+   invisible. Appended last so it wins the cascade; delete this block to revert
+   to the dark band.
+   ============================================================================ */
+.dash-vault, .dash-book, .dash-risk {
+  background:
+    radial-gradient(600px 200px at 20% 0%, rgba(201,151,61,.10), transparent 70%),
+    linear-gradient(180deg, #FFFDF8, var(--p-2)) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line);
+}
+/* top hairline: was a gold glow on black; make it a soft gold divider on cream */
+.dash-vault::after, .dash-book::after, .dash-risk::after {
+  background: linear-gradient(90deg, transparent, rgba(201,151,61,.35), transparent);
+}
+/* eyebrows / labels */
+.dash-vault .dash-eyebrow { color: var(--g-600); }
+.dash-book  .dash-eyebrow,
+.dash-risk  .dash-eyebrow { color: var(--ink-2); }
+.dash-position .dash-h    { color: var(--ink); }
+/* hero numbers + sublabels */
+.dash-book .dash-hero-n,
+.dash-risk .dash-hero-n   { color: var(--ink) !important; }
+.dash-hero-s              { color: var(--ink-2) !important; }
+/* the vault's gold gradient number stays gold, just soften the glow on light */
+.dash-vault .dash-hero-n  { filter: drop-shadow(0 1px 6px rgba(201,151,61,.20)); }
+/* metric grid labels/values (dt/dd under each hero) */
+.dash-grid dt             { color: var(--ink-3) !important; }
+.dash-grid dd             { color: var(--ink) !important; }
+.dash-split dt            { color: var(--ink-3) !important; }
+.dash-split dd            { color: var(--ink) !important; }
+/* the risk gauge big number + caption */
+.dash-gauge-v             { color: var(--ink) !important; }
+.dash-gauge-cap           { color: var(--ink-2) !important; }
+/* risk arc track on light */
+.dash-arc-bg              { stroke: rgba(26,23,20,.12) !important; }
+/* the "if gold falls 15%…" stress note chip */
+.dash-stress {
+  background: rgba(201,151,61,.08) !important;
+  border: 1px solid var(--line-2) !important;
+  color: var(--ink-2) !important;
+}
+.dash-stress strong      { color: var(--ink) !important; }

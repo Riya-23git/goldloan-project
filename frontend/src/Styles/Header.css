@@ -1,0 +1,116 @@
+.Header {
+    width: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    box-shadow: var(--shadow-soft);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Page name */
+  .Page-name {
+    font-size: var(--xlfont);
+    font-weight: 700;
+    color: var(--white);
+    padding: 10px 30px;
+    margin: 0;
+  }
+  
+  /* Branch name */
+  .branch {
+    font-size: var(--mfont);
+    color: var(--white);
+    margin: 0 20px;
+    font-weight: 600;
+  }
+  
+  /* Date & Time */
+  .datetime {
+    font-size: var(--smfont);
+    color: var(--white);
+    margin: 0 20px;
+  }
+  
+  /* User section alignment */
+  .Page-div {
+    display: flex;
+    align-items: center;
+  }
+  
+  /* Mobile navigation bars icon */
+  .header-bar {
+    margin: 0 10px;
+    font-size: 1.375rem;
+    color: var(--white);
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .header-bar:hover {
+    transform: scale(1.15);
+    color: #fdfdfd;
+  }
+  
+  /* Company name visible on medium screens */
+  .Company-h {
+    display: flex;
+    align-items: center;
+    color: var(--white);
+  }
+  
+  /* Company logo */
+  .logo-h {
+    width: 40px;
+    height: 40px;
+    margin: 0 10px;
+  }
+  
+  /* Popup menu (for small screens) */
+  .menu-popup {
+    position: relative;
+    width: 60%;
+    top: 0;
+    left: 0;
+    display: none;
+  }
+  
+  /* Divider */
+  hr {
+    margin: 0;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  
+  /* =======================
+     RESPONSIVE
+  ======================= */
+  @media only screen and (max-width: 1300px) {
+    .Company-h {
+      display: flex;
+    }
+  
+    .Company-Name-h {
+      font-size: var(--lgfont);
+      font-weight: 600;
+      margin-right: 30px;
+    }
+  
+    .header-bar,
+    .menu-popup {
+      display: block;
+    }
+  }
+  
+  @media only screen and (max-width: 450px) {
+    .Company-Name-h {
+      font-size: var(--mfont);
+      margin-right: 20px;
+    }
+  
+    .Page-name {
+      font-size: var(--mfont);
+      padding: 10px;
+    }
+  }
+  

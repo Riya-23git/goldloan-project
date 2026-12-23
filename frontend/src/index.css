@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root{
+  --font: Nunito;
+  --xxlfont : 26px;
+  --xlfont : 22px;
+  --lgfont : 18px;
+  --mfont : 14px;
+  --smfont : 12px;
+  --background-color : #2A1E5C;
+  --lwhite : #c3c3c3;
+  --white : #ffffff;
+  --primary-color : #7B1E3A;
+  --secondary-color : #E3B04B;
+  --tertiary-color :#FDF3DC;
+
+  --warning:#FF8E62;
+  --lwarning:#F6D3BB;
+  --success: #59C147;
+  --lsuccess: #D2FFDC;
+  --failed:#FB4141;
+  --lfailed:#FFAAAA;
+}
+*{
+  font-family: var(--font);
+}
+
+.rs-picker-popup {
+  z-index: 9999 !important;
+}
+
+
+
+
+*::-webkit-scrollbar-track {
+  background: #f4f4f4; /* Track color */
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, var(--white),var(--lwhite)); /* Gradient color */
+  border-radius: 10px; /* Rounded scrollbar handle */
+  border: 1px solid #f4f4f4; /* Space between thumb and track */
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, var(--lwhite), var(--white)); /* Hover effect */
+}
+*::-webkit-scrollbar {
+  width: 6px !important;   /* Width for vertical scrollbar */
+  height: 10px !important;  /* Height for horizontal scrollbar */
+  margin: 10px 0;
+}
+body {
+  margin: 0;
+  padding: 0;
+  width: 100dvw;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* Hides spinners in Firefox */
+}
+
+/* Required-field stars only — replaces a global span{color:red} leak that
+   painted every unstyled span in the app red. */
+label > span:not([class]),
+.required-star { color: #dc2626; }
+/* ============================================================
+   GLOBAL MOBILE RESPONSIVENESS LAYER
+   Added app-wide so every page becomes usable on phones/tablets
+   without rewriting each screen. Targets the recurring layout
+   patterns (content rails, fixed heights, wide tables, forms).
+   ============================================================ */
+
+/* Never let the page scroll sideways on small screens */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* CSS-class-based content rails (Customer-Content, User-Content, etc.)
+   sit beside a docked sidebar on desktop; on mobile the sidebar becomes
+   an overlay so the content should take full width with comfy padding. */
+@media (max-width: 1300px) {
+  .Customer-Content,
+  .User-Content,
+  .Branch-Content,
+  .Company-Content,
+  .Loan-Content,
+  .Gold-Content {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Tall fixed-height inner scroll panels: on short mobile viewports a hard
+   90vh/calc(100vh-Npx) can clip content or trap scrolling. Relax them. */
+@media (max-width: 768px) {
+  [class*="h-[90vh]"],
+  [class*="h-[80vh]"] {
+    height: auto !important;
+    max-height: none !important;
+  }
+}
+
+/* Make every data table horizontally scrollable inside its container
+   rather than forcing the whole page wide. Wrap-free cells keep columns
+   readable; the container scrolls on touch. */
+@media (max-width: 900px) {
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  /* rsuite tables manage their own scroll — leave them alone */
+  .rs-table table {
+    display: table;
+    white-space: normal;
+  }
+}
+
+/* Modals / popups: cap width to the viewport and allow inner scroll on
+   small screens so dialogs never overflow off-screen. */
+@media (max-width: 640px) {
+  .modal-content,
+  [class*="max-w-4xl"],
+  [class*="max-w-3xl"],
+  [class*="max-w-2xl"] {
+    max-width: 96vw !important;
+  }
+}
+
+/* Bootstrap grid rows used in a few older pages: stack columns on phones */
+@media (max-width: 640px) {
+  .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* Comfortable minimum tap targets for buttons/links on touch devices */
+@media (max-width: 768px) {
+  button, .btn, a[role="button"] {
+    min-height: 40px;
+  }
+}
+
+/* ============================================================
+   NOTE: the former "Royal Gold", density and finishing layers were
+   removed here. They painted gradients onto every card, table header
+   and button, which conflicts with the design system in
+   Styles/design-system.css. Kept out rather than overridden so the
+   cascade stays understandable.
+   ============================================================ */

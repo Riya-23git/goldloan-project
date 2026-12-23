@@ -1,0 +1,289 @@
+/* ===========================================================================
+   COLLECTIONS — the payment desk
+   ===========================================================================
+
+   A DAY SHEET, NOT A LIST
+
+     Work grouped by urgency, because that is the order a collections desk
+     works in. Overdue first, oldest within it. The severity of each line rides
+     on a coloured left edge that deepens with age — amber at a week, deep red
+     past six months — so a cashier scanning the sheet sees the shape of the
+     day without reading a single figure.
+
+     Deliberately unlike the four screens before it: the register is a card
+     grid, customers are comparison rows, approval is two panes, the dashboard
+     is a dark band. Five jobs, five shapes.
+
+   THE AMOUNT LEADS
+
+     Every other column is context. The due figure is the largest thing on each
+     line and sits immediately left of the Collect button, because that pairing
+     is the entire transaction: this much, from this person, now.
+
+   THE DAY BAND
+
+     Collected-so-far on dark at the top. A cashier reconciling their drawer at
+     close needs it without running a report.
+
+   SCOPED
+     Everything under `.col`.
+   =========================================================================== */
+
+.col {
+  --g-400:#CE9A3F; --g-500:#C9973D; --g-600:#A97826; --g-700:#8A611F;
+  --k-800:#161821; --k-900:#0F1115;
+  --p:#FDF8EE; --p-2:#F7EFDF; --p-3:#F1E7D3;
+  --card:#FFFFFF; --line:#EADFC6; --line-2:#DECFB0;
+  --ink:#1A1714; --ink-2:#5C5348; --ink-3:#787064;
+  --red:#B03A3E; --red-2:#8E2C30; --red-w:#FBEEEE;
+  --grn:#1E7A46; --grn-2:#176036; --grn-w:#EFF7F1;
+  --amb:#9A6B12; --amb-w:#FDF6E7;
+  --blu:#2A4FC4; --blu-w:#EFF2FD;
+  --r:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+
+  padding:22px 26px 56px; min-height:100%;
+  background:
+    radial-gradient(900px 300px at 70% -8%, rgba(201,151,61,.06), transparent 62%),
+    var(--p);
+  color:var(--ink);
+  flex-shrink:0;   /* .Loan-Content is a fixed-height flex column — layout.css */
+}
+.col-shell { background:var(--p, #FDF8EE); }
+
+.col-eyebrow {
+  display:block; font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.13em; margin-bottom:5px;
+}
+
+/* ── The day band ────────────────────────────────────────────────────────── */
+.col-day {
+  display:flex; align-items:center; justify-content:space-between; gap:26px;
+  flex-wrap:wrap; padding:20px 26px; margin-bottom:16px;
+  border-radius:var(--r); color:rgba(244,240,230,.95);
+  background:
+    radial-gradient(480px 180px at 10% 0%, rgba(30,122,70,.20), transparent 70%),
+    linear-gradient(180deg,var(--k-800),var(--k-900));
+  box-shadow:0 20px 52px -22px rgba(15,17,21,.5);
+}
+.col-day .col-eyebrow { color:rgba(244,240,230,.45); }
+.col-day-main strong {
+  display:block; font-size:2.25rem; font-weight:650; letter-spacing:-.035em;
+  line-height:1; color:#5FCB8E; font-variant-numeric:tabular-nums;
+}
+.col-day-main em {
+  display:block; font-style:normal; margin-top:7px;
+  font-size:.75rem; color:rgba(244,240,230,.5);
+}
+.col-day-side { display:flex; gap:26px; }
+.col-day-side > div { padding-left:26px; border-left:1px solid rgba(222,184,100,.18); }
+.col-day-side strong {
+  font-size:1.375rem; font-weight:650; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.col-day-side em {
+  display:block; font-style:normal; font-size:.6875rem;
+  color:rgba(244,240,230,.45); margin-top:3px; font-variant-numeric:tabular-nums;
+}
+.col-day-side .is-late strong { color:#E88A8D; }
+
+/* ── Toolbar ─────────────────────────────────────────────────────────────── */
+.col-bar {
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  margin-bottom:18px; flex-shrink:0;
+}
+.col-search { position:relative; flex:0 0 330px; }
+.col-search svg {
+  position:absolute; left:13px; top:50%; transform:translateY(-50%);
+  width:17px; height:17px; fill:none; stroke:var(--ink-3);
+  stroke-width:1.8; stroke-linecap:round; pointer-events:none;
+}
+.col-search input {
+  width:100%; height:44px; padding:0 14px 0 40px; font:inherit; font-size:.875rem;
+  color:var(--ink); background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r); transition:border-color .18s, box-shadow .18s;
+}
+.col-search input::placeholder { color:var(--ink-3); }
+.col-search input:focus {
+  outline:none; border-color:var(--g-500); box-shadow:0 0 0 3px rgba(201,151,61,.14);
+}
+
+.col-tabs { display:flex; gap:6px; flex-wrap:wrap; }
+.col-tabs button {
+  height:36px; padding:0 15px; font:inherit; font-size:.75rem; font-weight:650;
+  color:var(--ink-2); background:transparent; cursor:pointer;
+  border:1px solid var(--line); border-radius:99px;
+  transition:background .16s, border-color .16s, color .16s;
+}
+.col-tabs button:hover { background:var(--p-2); border-color:var(--line-2); }
+.col-tabs button.is-on { background:var(--ink); color:var(--p); border-color:var(--ink); }
+.col-tabs button:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+
+/* ── Groups ──────────────────────────────────────────────────────────────── */
+.col-group { margin-bottom:22px; }
+.col-group > header {
+  display:flex; align-items:baseline; gap:10px; margin-bottom:9px;
+  padding-bottom:8px; border-bottom:1px solid var(--line);
+}
+.col-group h2 { margin:0; font-size:.875rem; font-weight:750; letter-spacing:-.01em; }
+.col-count {
+  padding:1px 8px; font-size:.6875rem; font-weight:700; border-radius:99px;
+  color:var(--ink-2); background:var(--p-2); border:1px solid var(--line);
+  font-variant-numeric:tabular-nums;
+}
+.col-group header em {
+  font-style:normal; font-size:.6875rem; color:var(--ink-3);
+}
+.col-group header b {
+  margin-left:auto; font-size:.875rem; font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ── Lines ───────────────────────────────────────────────────────────────── */
+.col-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+
+.col-line {
+  position:relative; display:grid;
+  grid-template-columns:14px minmax(190px,1.7fr) 150px 82px 110px 150px auto;
+  align-items:center; gap:14px; padding:12px 16px 12px 0;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .16s;
+}
+.col-line:hover {
+  transform:translateY(-1px); border-color:var(--line-2);
+  box-shadow:0 2px 4px rgba(26,23,20,.04), 0 14px 30px -16px rgba(26,23,20,.2);
+}
+
+/* Severity deepens with age — the shape of the day, without reading. */
+.col-mark {
+  align-self:stretch; width:5px; border-radius:var(--r) 0 0 var(--r); margin-right:2px;
+}
+.col-line.is-b1    .col-mark { background:#E0B252; }
+.col-line.is-b2    .col-mark { background:#D9873A; }
+.col-line.is-b3    .col-mark { background:var(--red-2); }
+.col-line.is-b4    .col-mark { background:var(--red); }
+.col-line.is-today .col-mark { background:var(--blu); }
+.col-line.is-soon  .col-mark { background:var(--line-2); }
+.col-line.is-later .col-mark,
+.col-line.is-none  .col-mark { background:var(--p-3); }
+
+.col-who { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.col-who strong {
+  font-size:.9375rem; font-weight:650; letter-spacing:-.01em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.col-who em {
+  font-style:normal; font-size:.6875rem; color:var(--ink-3);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+
+.col-state, .col-gold, .col-out, .col-due {
+  display:flex; flex-direction:column; gap:2px; min-width:0;
+}
+.col-state b, .col-gold b, .col-out b {
+  font-size:.8125rem; font-weight:650; font-variant-numeric:tabular-nums;
+}
+.col-state em, .col-gold em, .col-out em, .col-due em {
+  font-style:normal; font-size:.625rem; color:var(--ink-3);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.col-late.is-b1 { color:#8A6410; }
+.col-late.is-b2 { color:#B26A28; }
+.col-late.is-b3, .col-late.is-b4 { color:var(--red); }
+.col-late.is-today { color:var(--blu); }
+.col-gold b { color:var(--g-700); }
+
+/* The figure the screen exists for. */
+.col-due { text-align:right; }
+.col-due b {
+  font-size:1.1875rem; font-weight:750; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.col-due em { display:block; }
+
+.col-take {
+  height:40px; padding:0 20px; font:inherit; font-size:.8125rem; font-weight:700;
+  color:#F2FBF5; cursor:pointer; white-space:nowrap;
+  background:linear-gradient(180deg,var(--grn),var(--grn-2));
+  border:1px solid var(--grn-2); border-radius:9px;
+  box-shadow:0 1px 2px rgba(23,96,54,.22);
+  transition:transform .16s var(--ease), filter .16s;
+}
+.col-take:hover { transform:translateY(-1px); filter:brightness(1.08); }
+.col-take:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+
+/* ── Pager, empty, loading ───────────────────────────────────────────────── */
+.col-pager {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  margin-top:8px; padding:14px 18px; font-size:.75rem; color:var(--ink-3);
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+}
+.col-pager > div { display:flex; align-items:center; gap:12px; }
+.col-pager button {
+  height:32px; padding:0 14px; font:inherit; font-size:.75rem; font-weight:650;
+  color:var(--ink-2); background:var(--p-2); cursor:pointer;
+  border:1px solid var(--line); border-radius:7px;
+}
+.col-pager button:disabled { opacity:.4; cursor:not-allowed; }
+.col-pager em { font-style:normal; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+
+.col-btn {
+  height:40px; padding:0 20px; font:inherit; font-size:.8125rem; font-weight:650;
+  color:var(--ink-2); background:var(--card); cursor:pointer;
+  border:1px solid var(--line-2); border-radius:9px;
+}
+.col-btn:hover { background:var(--p-2); }
+
+.col-loading { display:flex; flex-direction:column; gap:6px; }
+.col-skel {
+  height:66px; border-radius:var(--r);
+  background:linear-gradient(90deg,var(--p-2) 25%,var(--p-3) 50%,var(--p-2) 75%);
+  background-size:200% 100%; animation:col-shim 1.4s ease-in-out infinite;
+}
+@keyframes col-shim { to { background-position:-200% 0 } }
+
+.col-empty {
+  padding:72px 24px; text-align:center;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+}
+.col-empty h2 { margin:0 0 6px; font-size:1.0625rem; font-weight:650; }
+.col-empty p { margin:0 0 20px; font-size:.8125rem; color:var(--ink-3); }
+
+.col-note {
+  margin:20px 0 0; padding:12px 15px; font-size:.6875rem; line-height:1.6;
+  color:var(--ink-2); background:var(--p-2);
+  border-left:2px solid var(--line-2); border-radius:0 8px 8px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .col-skel { animation:none; }
+  .col-line, .col-take { transition:none; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width:1400px) {
+  .col-line { grid-template-columns:14px minmax(170px,1.6fr) 140px 110px 140px auto; }
+  .col-gold { display:none; }
+}
+@media (max-width:1050px) {
+  .col-line {
+    grid-template-columns:6px 1fr 1fr; grid-template-areas:
+      "mark who who" "mark state due" "mark out take";
+    padding:14px 16px 14px 0; gap:10px 14px;
+  }
+  .col-mark { grid-area:mark; }
+  .col-who  { grid-area:who; }
+  .col-state{ grid-area:state; }
+  .col-due  { grid-area:due; text-align:right; }
+  .col-out  { grid-area:out; }
+  .col-take { grid-area:take; justify-self:end; }
+}
+@media (max-width:640px) {
+  .col { padding:16px; }
+  .col-day { padding:18px; }
+  .col-day-main strong { font-size:1.75rem; }
+  .col-day-side { gap:16px; }
+  .col-day-side > div { padding-left:16px; }
+  .col-search { flex:1 1 100%; }
+}

@@ -1,0 +1,463 @@
+/* ===========================================================================
+   BASE — applies only where the rewritten UI is used
+   ===========================================================================
+   Moved out of tokens.css. That file is imported globally so its variables
+   resolve everywhere, which means anything it styles would restyle the entire
+   existing application. These rules belong with the new screens only.
+   =========================================================================== */
+.ui-page, .ui-page * { box-sizing: border-box; }
+.ui-page {
+  font-family: var(--ui);
+  font-size: var(--t-md);
+  line-height: var(--lh-base);
+  color: var(--ink);
+}
+.ui-page h1, .ui-page h2, .ui-page h3, .ui-page h4 {
+  margin: 0; font-weight: 600; line-height: var(--lh-tight);
+}
+.ui-page p { margin: 0; }
+.ui-page button, .ui-page input, .ui-page select, .ui-page textarea {
+  font: inherit; color: inherit;
+}
+
+/* ===========================================================================
+   UI PRIMITIVES — styles
+   ===========================================================================
+   Every value resolves to a token. There are no hex literals in this file by
+   design: if a colour is needed that isn't in tokens.css, the token is
+   missing, not the rule.
+   =========================================================================== */
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.ui-page { max-width: 1240px; margin: 0 auto; padding: var(--s5) var(--s4) var(--s8); }
+
+.ui-masthead {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--s4); padding-bottom: var(--s3); margin-bottom: var(--s5);
+  border-bottom: 1px solid var(--rule);
+}
+.ui-masthead-title { font-size: var(--t-xl); letter-spacing: -.02em; }
+.ui-masthead-sub { color: var(--ink-3); font-size: var(--t-sm); margin-top: var(--s1); }
+.ui-masthead-actions { display: flex; gap: var(--s2); flex-shrink: 0; }
+
+.ui-panel {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.ui-panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: var(--s3) var(--s4); border-bottom: 1px solid var(--rule);
+}
+.ui-panel-title {
+  font-size: var(--t-xs); font-weight: 600; text-transform: uppercase;
+  letter-spacing: .09em; color: var(--ink-3);
+}
+.ui-panel-body { padding: var(--s4); }
+
+.ui-split { display: grid; grid-template-columns: 1fr 380px; gap: var(--s5); align-items: start; }
+@media (max-width: 1024px) { .ui-split { grid-template-columns: 1fr; } }
+
+.ui-grid { display: grid; gap: var(--s4); }
+.ui-grid[data-cols="2"] { grid-template-columns: repeat(2, 1fr); }
+.ui-grid[data-cols="3"] { grid-template-columns: repeat(3, 1fr); }
+.ui-grid[data-cols="4"] { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .ui-grid[data-cols] { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .ui-grid[data-cols] { grid-template-columns: 1fr; } }
+
+/* ── Money ──────────────────────────────────────────────────────────────── */
+.ui-money { font-weight: 500; white-space: nowrap; }
+.ui-money-sym { color: var(--ink-3); margin-right: 1px; }
+.ui-money-sm { font-size: var(--t-sm); }
+.ui-money-md { font-size: var(--t-md); }
+.ui-money-lg { font-size: var(--t-lg); }
+.ui-money-xl { font-size: var(--t-2xl); font-weight: 600; letter-spacing: -.02em; }
+.ui-money.is-debit  { color: var(--debit); }
+.ui-money.is-credit { color: var(--credit); }
+.ui-money.is-assay  { color: var(--assay); font-weight: 700; }
+
+.ui-unit { font-size: .8em; color: var(--ink-3); margin-left: 2px; }
+
+.ui-stat dt {
+  font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em;
+  color: var(--ink-3); font-weight: 500; margin-bottom: 2px;
+}
+.ui-stat dd { margin: 0; font-size: var(--t-lg); font-weight: 500; }
+.ui-stat.is-assay dd { color: var(--assay); font-weight: 700; }
+
+/* ── Button ─────────────────────────────────────────────────────────────── */
+.ui-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  padding: 0 var(--s4); height: var(--control-h);
+  font-family: var(--ui); font-size: var(--t-sm); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em;
+  border: 1px solid transparent; border-radius: var(--radius);
+  cursor: pointer; white-space: nowrap;
+  transition: background .12s ease, opacity .12s ease, border-color .12s ease;
+}
+.ui-btn-sm { height: var(--control-h-sm); padding: 0 var(--s3); font-size: var(--t-xs); }
+.ui-btn.is-block { width: 100%; }
+
+.ui-btn-primary   { background: var(--brand); color: var(--brand-ink); }
+.ui-btn-primary:hover:not(:disabled) { filter: brightness(1.35); }
+.ui-btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--rule-firm); }
+.ui-btn-secondary:hover:not(:disabled) { background: var(--sunk); }
+.ui-btn-ghost     { background: transparent; color: var(--ink-2); }
+.ui-btn-ghost:hover:not(:disabled) { background: var(--sunk); }
+.ui-btn-danger    { background: var(--debit); color: var(--surface); }
+.ui-btn-danger:hover:not(:disabled) { filter: brightness(1.15); }
+
+.ui-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.ui-spinner {
+  width: 13px; height: 13px; border: 2px solid currentColor;
+  border-top-color: transparent; border-radius: 50%;
+  animation: ui-spin .6s linear infinite; flex-shrink: 0;
+}
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+
+.ui-actions { display: flex; gap: var(--s2); margin-top: var(--s5); }
+.ui-actions.is-right { justify-content: flex-end; }
+.ui-actions.is-left  { justify-content: flex-start; }
+.ui-actions.is-between { justify-content: space-between; }
+
+/* ── Form ───────────────────────────────────────────────────────────────── */
+.ui-field { margin-bottom: var(--s4); }
+.ui-field > label {
+  display: block; font-size: var(--t-xs); font-weight: 600; color: var(--ink-2);
+  text-transform: uppercase; letter-spacing: .07em; margin-bottom: var(--s2);
+}
+.ui-req { color: var(--debit); }
+.ui-hint { font-size: var(--t-xs); color: var(--ink-3); margin-top: var(--s1); }
+.ui-err  { font-size: var(--t-xs); color: var(--debit); margin-top: var(--s1); font-weight: 500; }
+
+.ui-input {
+  width: 100%; height: var(--control-h); padding: 0 var(--s3);
+  font-family: var(--ui); font-size: var(--t-md); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--rule-firm);
+  border-radius: var(--radius); transition: border-color .12s ease;
+}
+.ui-input:hover:not(:disabled) { border-color: var(--ink-3); }
+.ui-input:disabled { background: var(--sunk); color: var(--ink-3); cursor: not-allowed; }
+.ui-input::placeholder { color: var(--ink-3); }
+.ui-input[aria-invalid="true"] { border-color: var(--debit); background: var(--debit-wash); }
+
+textarea.ui-input { height: auto; padding: var(--s3); line-height: var(--lh-base); }
+
+.ui-select { appearance: none; padding-right: var(--s6);
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%),
+                    linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+}
+
+.ui-money-input { position: relative; }
+.ui-money-input > span {
+  position: absolute; left: var(--s3); top: 50%; transform: translateY(-50%);
+  color: var(--ink-3); font-family: var(--data); pointer-events: none;
+}
+.ui-input.is-money { padding-left: 1.75rem; text-align: right; font-size: var(--t-lg); font-weight: 500; }
+
+.ui-seg {
+  display: flex; border: 1px solid var(--rule-firm);
+  border-radius: var(--radius); overflow: hidden;
+}
+.ui-seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.ui-seg label {
+  flex: 1; padding: 0 var(--s2); height: var(--control-h);
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--t-sm); font-weight: 500; color: var(--ink-2);
+  background: var(--surface); border-right: 1px solid var(--rule);
+  cursor: pointer; transition: background .12s ease; user-select: none;
+}
+.ui-seg label:last-of-type { border-right: none; }
+.ui-seg input:checked + label { background: var(--ink); color: var(--paper); }
+.ui-seg input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+/* ── Pill ───────────────────────────────────────────────────────────────── */
+.ui-pill {
+  display: inline-flex; align-items: center; gap: var(--s1);
+  padding: 2px var(--s2); border-radius: var(--radius-sm);
+  font-size: var(--t-xs); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em;
+  border: 1px solid; white-space: nowrap;
+}
+.ui-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.ui-pill.is-debit   { color: var(--debit);  background: var(--debit-wash);  border-color: var(--debit-line); }
+.ui-pill.is-credit  { color: var(--credit); background: var(--credit-wash); border-color: var(--credit-line); }
+.ui-pill.is-warn    { color: var(--warn);   background: var(--warn-wash);   border-color: var(--warn-line); }
+.ui-pill.is-info    { color: var(--info);   background: var(--info-wash);   border-color: var(--rule); }
+.ui-pill.is-neutral { color: var(--ink-2);  background: var(--sunk);        border-color: var(--rule); }
+
+/* ── Table ──────────────────────────────────────────────────────────────── */
+.ui-table-wrap { overflow-x: auto; }
+.ui-table { width: 100%; border-collapse: collapse; }
+.ui-table th {
+  text-align: left; padding: var(--s2) var(--s3);
+  font-size: var(--t-xs); font-weight: 600; color: var(--ink-3);
+  text-transform: uppercase; letter-spacing: .08em;
+  background: var(--sunk); border-bottom: 1px solid var(--rule);
+  white-space: nowrap; position: sticky; top: 0;
+}
+.ui-table td {
+  padding: var(--s3); font-size: var(--t-sm);
+  border-bottom: 1px solid var(--rule); vertical-align: middle;
+}
+.ui-table tr:last-child td { border-bottom: none; }
+.ui-table .is-right { text-align: right; }
+.ui-table tbody tr.is-clickable { cursor: pointer; }
+.ui-table tbody tr.is-clickable:hover { background: var(--sunk); }
+.ui-table tbody tr.is-clickable:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+.ui-empty {
+  padding: var(--s7) var(--s4); text-align: center; color: var(--ink-3);
+  display: flex; flex-direction: column; align-items: center; gap: var(--s4);
+}
+
+/* ── Modal ──────────────────────────────────────────────────────────────── */
+.ui-overlay {
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  background: rgba(28, 25, 23, .45);
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--s4);
+}
+.ui-modal {
+  width: 100%; background: var(--surface);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg);
+  max-height: 90vh; display: flex; flex-direction: column;
+}
+.ui-modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--s4); border-bottom: 1px solid var(--rule);
+}
+.ui-modal-head h2 { font-size: var(--t-lg); }
+.ui-modal-x {
+  background: none; border: none; cursor: pointer; line-height: 1;
+  font-size: var(--t-xl); color: var(--ink-3); padding: 0 var(--s2);
+}
+.ui-modal-x:hover { color: var(--ink); }
+.ui-modal-body { padding: var(--s4); overflow-y: auto; }
+.ui-modal-foot {
+  padding: var(--s3) var(--s4); border-top: 1px solid var(--rule);
+  background: var(--sunk); display: flex; justify-content: flex-end; gap: var(--s2);
+}
+
+/* ── Note ───────────────────────────────────────────────────────────────── */
+.ui-note {
+  display: flex; gap: var(--s3); padding: var(--s3);
+  font-size: var(--t-sm); line-height: 1.55; border-left: 2px solid;
+  border-radius: var(--radius-sm);
+}
+.ui-note strong { display: block; margin-bottom: 2px; }
+.ui-note.is-neutral { background: var(--sunk);        border-color: var(--rule-firm);  color: var(--ink-2); }
+.ui-note.is-debit   { background: var(--debit-wash);  border-color: var(--debit);      color: var(--ink); }
+.ui-note.is-credit  { background: var(--credit-wash); border-color: var(--credit);     color: var(--ink); }
+.ui-note.is-warn    { background: var(--warn-wash);   border-color: var(--warn);       color: var(--ink); }
+.ui-note.is-info    { background: var(--info-wash);   border-color: var(--info);       color: var(--ink); }
+
+/* ── Loading ────────────────────────────────────────────────────────────── */
+.ui-loading { padding: var(--s4); }
+.ui-skel {
+  height: 2.25rem; margin-bottom: var(--s2); border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--sunk) 25%, var(--rule) 50%, var(--sunk) 75%);
+  background-size: 200% 100%; animation: ui-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes ui-shimmer { to { background-position: -200% 0; } }
+
+/* ── Payment screen ─────────────────────────────────────────────────────── */
+.pay-total {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: var(--s3) var(--s3); background: var(--sunk);
+  border-top: 2px solid var(--rule-firm);
+  font-weight: 700; font-size: var(--t-md);
+}
+.pay-guard-note { text-align: center; margin-top: var(--s2); }
+
+.app-body { display: flex; align-items: flex-start; }
+.app-body > .ui-page { flex: 1; min-width: 0; }
+
+/* ── Approval screen ────────────────────────────────────────────────────── */
+.appr-summary {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: var(--s4); margin: 0 0 var(--s4);
+}
+.appr-row-current { font-weight: 700; }
+
+/* The acknowledgement is deliberately prominent. It gates approval of a loan
+   at the regulatory ceiling, so it must not read as fine print. */
+.appr-ack {
+  display: flex; gap: var(--s3); align-items: flex-start;
+  padding: var(--s3); margin-bottom: var(--s4);
+  background: var(--warn-wash); border: 1px solid var(--warn-line);
+  border-radius: var(--radius); font-size: var(--t-sm); cursor: pointer;
+}
+.appr-ack input { margin-top: 3px; flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--warn); }
+.appr-blocked { color: var(--debit); text-align: right; margin-top: var(--s2); }
+
+/* ── Renewal screen ─────────────────────────────────────────────────────── */
+.ren-tenure { display: grid; grid-template-columns: 1fr 110px; gap: var(--s2); }
+.ren-quote {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3);
+  padding: var(--s3); margin-bottom: var(--s4);
+  background: var(--sunk); border-radius: var(--radius);
+}
+.ren-quote .ui-stat dd { font-size: var(--t-md); }
+
+/* ── List screen ────────────────────────────────────────────────────────── */
+.list-tools { display: flex; gap: var(--s2); align-items: center; }
+.list-search { width: 240px; height: var(--control-h-sm); font-size: var(--t-sm); }
+@media (max-width: 640px) { .list-search { width: 140px; } }
+
+.list-pager {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s3); padding: var(--s3) var(--s4);
+  border-top: 1px solid var(--rule); background: var(--sunk);
+}
+.list-pager-controls { display: flex; align-items: center; gap: var(--s3); }
+
+/* ── Customer preview ───────────────────────────────────────────────────── */
+.cust-name { font-weight: 500; }
+.cust-preview {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); margin: 0 0 var(--s4);
+}
+.cust-preview .is-wide { grid-column: 1 / -1; }
+.cust-preview dt {
+  font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em;
+  color: var(--ink-3); font-weight: 500; margin-bottom: 2px;
+}
+.cust-preview dd { margin: 0; font-size: var(--t-md); }
+
+/* ── Register screens ───────────────────────────────────────────────────── */
+.loans-filter { margin-bottom: var(--s4); max-width: 520px; }
+.loan-ref { font-weight: 500; }
+
+/* ── Wizard ─────────────────────────────────────────────────────────────── */
+.wiz-steps { margin-bottom: var(--s5); }
+.wiz-steps ol { display: flex; gap: var(--s2); list-style: none; margin: 0; padding: 0; }
+.wiz-steps li { flex: 1; }
+.wiz-steps button {
+  width: 100%; display: flex; align-items: center; gap: var(--s2);
+  padding: var(--s3); background: var(--surface); cursor: pointer;
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  font-size: var(--t-sm); font-weight: 500; color: var(--ink-3); text-align: left;
+}
+.wiz-steps button:disabled { cursor: default; opacity: .6; }
+.wiz-num {
+  width: 22px; height: 22px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-size: var(--t-xs); font-weight: 700;
+  background: var(--sunk); color: var(--ink-3);
+}
+.wiz-steps .is-current button { border-color: var(--ink); color: var(--ink); }
+.wiz-steps .is-current .wiz-num { background: var(--ink); color: var(--paper); }
+.wiz-steps .is-done button { color: var(--ink-2); }
+.wiz-steps .is-done .wiz-num { background: var(--credit); color: var(--surface); }
+@media (max-width: 640px) { .wiz-steps button span:last-child { display: none; } }
+
+.gold-add {
+  display: grid; grid-template-columns: 2fr repeat(4, 1fr) .7fr auto;
+  gap: var(--s2); align-items: end;
+  padding: var(--s3) var(--s4); border-top: 1px solid var(--rule); background: var(--sunk);
+}
+.gold-add .ui-field { margin-bottom: 0; }
+@media (max-width: 1100px) { .gold-add { grid-template-columns: repeat(3, 1fr); } }
+
+.doc-list { list-style: none; margin: var(--s3) 0 var(--s4); padding: 0; }
+.doc-list li {
+  display: flex; justify-content: space-between; padding: var(--s2) var(--s3);
+  border: 1px solid var(--rule); border-radius: var(--radius); margin-bottom: var(--s1);
+  font-size: var(--t-sm);
+}
+
+/* ── Dashboard ──────────────────────────────────────────────────────────── */
+.dash-card {
+  display: flex; flex-direction: column; gap: var(--s1);
+  padding: var(--s4); text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: border-color .12s ease, transform .12s ease;
+}
+.dash-card:hover { border-color: var(--rule-firm); transform: translateY(-1px); }
+.dash-card.is-urgent { border-left: 3px solid var(--debit); }
+.dash-card-label {
+  font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em;
+  color: var(--ink-3); font-weight: 600;
+}
+.dash-card-value { font-size: var(--t-2xl); font-weight: 600; letter-spacing: -.02em; }
+.dash-card-value.is-debit { color: var(--debit); }
+.dash-card-value.is-credit { color: var(--credit); }
+.dash-card-value.is-warn { color: var(--warn); }
+.dash-card-hint { font-size: var(--t-xs); color: var(--ink-3); }
+
+.dash-lower {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--s4); margin-top: var(--s4);
+}
+@media (max-width: 900px) { .dash-lower { grid-template-columns: 1fr; } }
+
+.dash-trend svg { width: 100%; height: 90px; display: block; }
+.dash-trend-line { fill: none; stroke: var(--assay); stroke-width: 1.5px; }
+.dash-trend-fill { fill: var(--assay); opacity: .1; }
+.dash-trend-foot {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--rule);
+}
+
+/* ── Login ──────────────────────────────────────────────────────────────── */
+.login-page {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: var(--s4);
+  padding: var(--s4); background: var(--paper);
+}
+.login-card {
+  width: 100%; max-width: 380px; padding: var(--s6);
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.login-head { margin-bottom: var(--s5); }
+.login-head h1 { font-size: var(--t-xl); letter-spacing: -.02em; }
+.login-foot { text-align: center; }
+.ui-actions.is-center { justify-content: center; }
+
+/* ── Reports ────────────────────────────────────────────────────────────── */
+.rep-tabs {
+  display: flex; gap: var(--s1); flex-wrap: wrap; margin-bottom: var(--s4);
+  border-bottom: 1px solid var(--rule);
+}
+.rep-tabs button {
+  padding: var(--s2) var(--s3); background: none; border: none; cursor: pointer;
+  font-size: var(--t-sm); font-weight: 500; color: var(--ink-3);
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.rep-tabs button:hover { color: var(--ink); }
+.rep-tabs button.is-current { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+
+/* ── Voucher entry ──────────────────────────────────────────────────────── */
+.vch-lines { padding: 0 var(--s4) var(--s3); }
+.vch-head, .vch-line {
+  display: grid; grid-template-columns: 2fr 120px 1fr 1.5fr auto;
+  gap: var(--s2); align-items: center;
+}
+.vch-head {
+  padding: var(--s2) 0; font-size: var(--t-xs); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3);
+}
+.vch-line { padding: var(--s1) 0; }
+.vch-line .ui-seg label { height: var(--control-h); font-size: var(--t-xs); }
+@media (max-width: 900px) {
+  .vch-head { display: none; }
+  .vch-line {
+    grid-template-columns: 1fr; padding: var(--s3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+.vch-foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: var(--s3); padding: var(--s3) var(--s4);
+  border-top: 1px solid var(--rule); background: var(--sunk);
+}
+.vch-totals {
+  display: flex; gap: var(--s4); align-items: baseline;
+  font-size: var(--t-sm); font-weight: 600;
+}
+.vch-totals .is-balanced { color: var(--credit); }
+.vch-totals .is-unbalanced { color: var(--debit); }

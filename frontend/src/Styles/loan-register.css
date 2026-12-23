@@ -1,0 +1,376 @@
+/* ===========================================================================
+   LOAN REGISTER
+   ===========================================================================
+
+   WHY CARDS AND NOT ROWS
+
+     A loan here is a physical object — a sealed packet of gold in the vault
+     with a number written on it. A row flattens that into a spreadsheet line.
+     A card can carry the packet number as a header, the gold beneath it, and
+     the money owed as a filled bar.
+
+     The customer register is a dense row list because customers get compared
+     against each other. Loans get inspected one at a time. Different jobs,
+     so deliberately different layouts — this screen should not feel like the
+     same template with different columns.
+
+   THE PACKET METAPHOR
+
+     Each card has a torn-edge top rule and a stamped serial number, so it
+     reads as a docket rather than a database row. The status colour rides on
+     that top rule: findable while scanning, without a badge shouting on every
+     card.
+
+   COLOUR
+     Gold marks gold. Red marks late. Green marks settled. Nothing else is
+     coloured — on a grid of 24 cards, decorative colour makes the exceptions
+     invisible.
+
+   SCOPED
+     Everything under `.reg`. Borrows nothing, is borrowed from by nothing.
+   =========================================================================== */
+
+.reg {
+  --g-400:#CE9A3F; --g-500:#C9973D; --g-600:#A97826; --g-700:#8A611F;
+  --k-800:#161821; --k-900:#0F1115;
+  --p:#FDF8EE; --p-2:#F7EFDF; --p-3:#F1E7D3;
+  --card:#FFFFFF; --line:#EADFC6; --line-2:#DECFB0;
+  --ink:#1A1714; --ink-2:#5C5348; --ink-3:#787064;
+  --red:#B03A3E; --red-2:#8E2C30; --red-w:#FBEEEE;
+  --grn:#1E7A46; --grn-w:#EFF7F1;
+  --amb:#9A6B12; --amb-w:#FDF6E7;
+  --blu:#2A4FC4; --blu-w:#EFF2FD;
+  --vio:#5B3E9B; --vio-w:#F2EEFA;
+
+  --r:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+
+  padding:24px 28px 56px;
+  background:
+    radial-gradient(1000px 340px at 12% -6%, rgba(201,151,61,.06), transparent 62%),
+    var(--p);
+  min-height:100%;
+  color:var(--ink);
+
+  /* ⚠️ .reg is a flex ITEM: layout.css makes .Loan-Content a fixed-height
+     (100dvh) flex column. A flex item defaults to flex-shrink:1, so once the
+     page content is taller than the viewport the whole block gets compressed
+     rather than scrolling — and the toolbar, sitting between the summary band
+     and the card grid, is what visibly collapses to a few pixels.
+     The parent already has overflow-y:auto, so refusing to shrink is what
+     makes it scroll properly. */
+  flex-shrink:0;
+}
+.reg-shell { background:var(--p, #FDF8EE); }
+
+/* ── Summary band ────────────────────────────────────────────────────────── */
+.reg-summary {
+  flex-shrink:0;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  margin-bottom:18px; border-radius:var(--r); overflow:hidden;
+  background:rgba(222,184,100,.14);
+  box-shadow:0 18px 48px -20px rgba(15,17,21,.45);
+}
+.reg-summary > div {
+  padding:16px 20px;
+  background:linear-gradient(180deg,var(--k-800),var(--k-900));
+}
+.reg-summary span {
+  display:block; font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.12em; color:rgba(244,240,230,.45); margin-bottom:5px;
+}
+.reg-summary strong {
+  font-size:1.5rem; font-weight:650; letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums; color:rgba(244,240,230,.95);
+}
+.reg-summary .is-gold { color:var(--g-400); }
+.reg-summary .is-late { color:#E88A8D; }
+
+/* ── Toolbar ─────────────────────────────────────────────────────────────── */
+.reg-bar {
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  margin-bottom:18px;
+  /* Never compressible — see the note on .reg above. */
+  flex-shrink:0; min-height:44px;
+}
+.reg-bar > * { flex-shrink:0; }
+
+.reg-search { position:relative; flex:0 0 300px; min-height:44px; }
+.reg-search svg {
+  position:absolute; left:13px; top:50%; transform:translateY(-50%);
+  width:17px; height:17px; fill:none; stroke:var(--ink-3);
+  stroke-width:1.8; stroke-linecap:round; pointer-events:none;
+}
+.reg-search input {
+  width:100%; height:44px; padding:0 14px 0 40px; font:inherit; font-size:.875rem;
+  color:var(--ink); background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r); transition:border-color .18s, box-shadow .18s;
+}
+.reg-search input::placeholder { color:var(--ink-3); }
+.reg-search input:focus {
+  outline:none; border-color:var(--g-500); box-shadow:0 0 0 3px rgba(201,151,61,.14);
+}
+
+.reg-tabs { display:flex; gap:6px; flex-wrap:wrap; }
+.reg-tabs button {
+  height:36px; padding:0 14px; font:inherit; font-size:.75rem; font-weight:650;
+  color:var(--ink-2); background:transparent; cursor:pointer;
+  border:1px solid var(--line); border-radius:99px;
+  transition:background .16s, border-color .16s, color .16s;
+}
+.reg-tabs button:hover { background:var(--p-2); border-color:var(--line-2); }
+.reg-tabs button.is-on { background:var(--ink); color:var(--p); border-color:var(--ink); }
+.reg-tabs button:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+
+.reg-btn {
+  height:34px; padding:0 14px; font:inherit; font-size:.75rem; font-weight:650;
+  color:var(--ink-2); background:var(--card); cursor:pointer;
+  border:1px solid var(--line); border-radius:8px; white-space:nowrap;
+  transition:background .16s, border-color .16s, transform .16s;
+}
+.reg-btn:hover:not(:disabled) { background:var(--p-2); border-color:var(--line-2); }
+.reg-btn:disabled { opacity:.4; cursor:not-allowed; }
+.reg-btn:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+.reg-btn.is-primary {
+  background:linear-gradient(180deg,var(--g-500),var(--g-600));
+  color:#FFFDF7; border-color:var(--g-600); box-shadow:0 1px 2px rgba(138,97,31,.2);
+}
+.reg-btn.is-primary:hover:not(:disabled) {
+  background:linear-gradient(180deg,var(--g-400),var(--g-600)); transform:translateY(-1px);
+}
+.reg-btn.is-lg { height:44px; padding:0 22px; font-size:.8125rem; margin-left:auto; }
+
+/* ── The grid ────────────────────────────────────────────────────────────── */
+.reg-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px;
+}
+
+.reg-packet {
+  display:flex; flex-direction:column; overflow:hidden;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(26,23,20,.04), 0 12px 28px -16px rgba(26,23,20,.18);
+  transition:transform .24s var(--ease), box-shadow .24s var(--ease), border-color .18s;
+}
+.reg-packet:hover {
+  transform:translateY(-3px); border-color:var(--line-2);
+  box-shadow:0 3px 6px rgba(26,23,20,.05), 0 24px 48px -20px rgba(26,23,20,.3);
+}
+
+/* The status rule along the top — a docket stamp, not a badge on every card */
+.reg-packet-head {
+  position:relative; display:flex; align-items:center; justify-content:space-between;
+  gap:10px; padding:14px 18px 12px; background:var(--p-2);
+  border-bottom:1px solid var(--line);
+}
+.reg-packet-head::before { content:''; position:absolute; inset:0 0 auto 0; height:3px; }
+.reg-packet.is-pend .reg-packet-head::before { background:linear-gradient(90deg,var(--amb),#D9A845); }
+.reg-packet.is-live .reg-packet-head::before { background:linear-gradient(90deg,var(--grn),#3AA268); }
+.reg-packet.is-late .reg-packet-head::before,
+.reg-packet.is-late.is-late .reg-packet-head::before { background:linear-gradient(90deg,var(--red-2),var(--red)); }
+.reg-packet.is-info .reg-packet-head::before { background:linear-gradient(90deg,var(--vio),#7B5EC4); }
+.reg-packet.is-done .reg-packet-head::before { background:var(--line-2); }
+.reg-packet.is-gone .reg-packet-head::before { background:#B9AFA0; }
+
+.reg-packet-no {
+  font-size:.875rem; font-weight:750; letter-spacing:.02em;
+  font-variant-numeric:tabular-nums; color:var(--ink);
+}
+
+.reg-chip {
+  padding:3px 10px; font-size:.625rem; font-weight:700; border-radius:99px;
+  white-space:nowrap; letter-spacing:.02em; border:1px solid;
+}
+.reg-chip.is-pend { color:var(--amb); background:var(--amb-w); border-color:#EFDFB8; }
+.reg-chip.is-live { color:var(--grn); background:var(--grn-w); border-color:#CBE5D6; }
+.reg-chip.is-late { color:var(--red); background:var(--red-w); border-color:#EFD3D4; }
+.reg-chip.is-info { color:var(--vio); background:var(--vio-w); border-color:#DCD2F0; }
+.reg-chip.is-done { color:var(--ink-3); background:var(--p-3); border-color:var(--line-2); }
+.reg-chip.is-gone { color:var(--ink-3); background:var(--p-2); border-color:var(--line); }
+
+.reg-packet-body { flex:1; padding:16px 18px; }
+
+.reg-who {
+  display:flex; flex-direction:column; gap:2px; align-items:flex-start;
+  width:100%; padding:0; margin-bottom:14px; text-align:left;
+  background:none; border:none; cursor:pointer; font:inherit;
+}
+.reg-who strong { font-size:1rem; font-weight:650; letter-spacing:-.015em; color:var(--ink); }
+.reg-who span { font-size:.75rem; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+.reg-who:focus-visible { outline:2px solid var(--blu); outline-offset:3px; border-radius:6px; }
+
+/* ── Money ───────────────────────────────────────────────────────────────── */
+.reg-money {
+  padding:12px 14px; margin-bottom:14px;
+  background:var(--p); border:1px solid var(--line); border-radius:10px;
+}
+.reg-money-row {
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+}
+.reg-money-row span { font-size:.6875rem; color:var(--ink-3); font-weight:600; }
+.reg-money-row b { font-size:1.0625rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.reg-money-row.is-sub { margin-top:7px; }
+.reg-money-row.is-sub b { font-size:.8125rem; font-weight:650; }
+.reg-money-row .is-owed  { color:var(--red); }
+.reg-money-row .is-clear { color:var(--grn); }
+
+.reg-bar {
+  height:7px; margin-top:9px; border-radius:99px; overflow:hidden;
+  background:var(--p-3); border:1px solid var(--line);
+}
+.reg-bar > span {
+  display:block; height:100%; border-radius:99px;
+  background:linear-gradient(90deg,#3AA268,var(--grn));
+  transition:width .7s var(--ease);
+}
+
+/* ── Facts ───────────────────────────────────────────────────────────────── */
+.reg-facts { display:grid; grid-template-columns:1fr 1fr; gap:11px 14px; margin:0 0 12px; }
+.reg-facts dt {
+  font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.11em; color:var(--ink-3); margin-bottom:2px;
+}
+.reg-facts dd {
+  margin:0; font-size:.8125rem; font-weight:650; font-variant-numeric:tabular-nums;
+}
+.reg-facts dd em { font-style:normal; font-weight:500; color:var(--ink-3); font-size:.75rem; }
+.reg-facts .is-gold { color:var(--g-700); }
+.reg-facts .is-unknown, .reg-due .is-unknown { color:#B9AFA0; font-style:italic; font-weight:500; }
+
+.reg-due {
+  margin:0; padding:9px 12px; font-size:.75rem; border-radius:8px;
+  background:var(--p-2); color:var(--ink-2);
+}
+.reg-due strong { color:var(--ink); font-variant-numeric:tabular-nums; }
+.reg-due.is-late { background:var(--red-w); color:var(--red-2); }
+.reg-due.is-late strong { color:var(--red); }
+
+.reg-packet-foot {
+  display:flex; gap:7px; padding:12px 18px;
+  border-top:1px solid var(--line); background:var(--p-2);
+}
+.reg-packet-foot .reg-btn:last-child { margin-left:auto; }
+
+/* ── Pager ───────────────────────────────────────────────────────────────── */
+.reg-pager {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  margin-top:18px; padding:14px 18px; font-size:.75rem; color:var(--ink-3);
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+}
+.reg-pager > div { display:flex; align-items:center; gap:12px; }
+.reg-pager button {
+  height:32px; padding:0 14px; font:inherit; font-size:.75rem; font-weight:650;
+  color:var(--ink-2); background:var(--p-2); cursor:pointer;
+  border:1px solid var(--line); border-radius:7px;
+}
+.reg-pager button:disabled { opacity:.4; cursor:not-allowed; }
+.reg-pager em { font-style:normal; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+
+/* ── Drawer ──────────────────────────────────────────────────────────────── */
+.reg-scrim {
+  /* ⚠️ AN OVERLAY MUST CARRY ITS OWN PALETTE.
+     This is `position: fixed` — it renders over the whole viewport, outside
+     its container visually. Inheriting --p, --card and the rest from the page
+     wrapper means the drawer turns transparent the moment it is moved in the
+     tree, or the wrapper's variables fail to reach it. That is what produced a
+     see-through drawer with the cards showing through it.
+     These duplicate the page values deliberately. */
+  --g-500:#C9973D; --g-600:#A97826; --g-700:#8A611F;
+  --p:#FDF8EE; --p-2:#F7EFDF; --p-3:#F1E7D3;
+  --card:#FFFFFF; --line:#EADFC6; --line-2:#DECFB0;
+  --ink:#1A1714; --ink-2:#5C5348; --ink-3:#787064;
+  --red:#B03A3E; --red-2:#8E2C30; --red-w:#FBEEEE;
+  --grn:#1E7A46; --grn-2:#176036; --grn-w:#EFF7F1;
+  --amb:#9A6B12; --amb-w:#FDF6E7;
+  --blu:#2A4FC4;
+  --r:14px; --ease:cubic-bezier(.16,1,.3,1);
+  position:fixed; inset:0; z-index:120; background:rgba(15,17,21,.42);
+  display:flex; justify-content:flex-end; animation:reg-fade .18s ease both;
+}
+@keyframes reg-fade { from { opacity:0 } to { opacity:1 } }
+
+.reg-drawer {
+  width:min(460px,100%); height:100%; display:flex; flex-direction:column;
+  background:var(--p); box-shadow:-24px 0 60px rgba(15,17,21,.28);
+  animation:reg-slide .3s var(--ease) both;
+}
+@keyframes reg-slide { from { transform:translateX(28px); opacity:.6 } to { transform:none; opacity:1 } }
+
+.reg-drawer > header {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  padding:22px 24px 18px; background:var(--card); border-bottom:1px solid var(--line);
+}
+.reg-drawer h2 {
+  margin:0; font-size:1.125rem; font-weight:700; letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+.reg-drawer header p { margin:3px 0 0; font-size:.8125rem; color:var(--ink-3); }
+.reg-drawer header button {
+  width:30px; height:30px; font-size:1.35rem; line-height:1; cursor:pointer;
+  color:var(--ink-3); background:none; border:none; border-radius:7px;
+}
+.reg-drawer header button:hover { background:var(--p-2); color:var(--ink); }
+
+.reg-drawer-body { flex:1; overflow-y:auto; padding:20px 24px; }
+.reg-drawer-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:0;
+  background:var(--line); border:1px solid var(--line);
+  border-radius:10px; overflow:hidden;
+}
+.reg-drawer-grid > div { padding:13px 15px; background:var(--card); }
+.reg-drawer-grid dt {
+  font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.11em; color:var(--ink-3); margin-bottom:3px;
+}
+.reg-drawer-grid dd {
+  margin:0; font-size:.9375rem; font-weight:650; font-variant-numeric:tabular-nums;
+}
+.reg-drawer-grid .is-gold  { color:var(--g-700); }
+.reg-drawer-grid .is-owed  { color:var(--red); }
+.reg-drawer-grid .is-clear { color:var(--grn); }
+
+.reg-warn {
+  margin:14px 0 0; padding:12px 14px; font-size:.75rem; line-height:1.55;
+  background:var(--red-w); border-left:3px solid var(--red);
+  border-radius:9px; color:var(--ink);
+}
+
+.reg-drawer > footer {
+  display:flex; gap:8px; justify-content:flex-end;
+  padding:16px 24px; background:var(--card); border-top:1px solid var(--line);
+}
+.reg-drawer > footer .reg-btn { height:40px; padding:0 18px; font-size:.8125rem; }
+
+/* ── Loading / empty ─────────────────────────────────────────────────────── */
+.reg-skel {
+  height:300px; border-radius:var(--r);
+  background:linear-gradient(90deg,var(--p-2) 25%,var(--p-3) 50%,var(--p-2) 75%);
+  background-size:200% 100%; animation:reg-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes reg-shimmer { to { background-position:-200% 0 } }
+
+.reg-empty {
+  padding:72px 24px; text-align:center;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+}
+.reg-empty h2 { margin:0 0 6px; font-size:1.0625rem; font-weight:650; }
+.reg-empty p { margin:0 0 20px; font-size:.8125rem; color:var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reg-skel, .reg-scrim, .reg-drawer { animation:none; }
+  .reg-packet, .reg-btn, .reg-bar > span { transition:none; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width:1100px) {
+  .reg-summary {
+  flex-shrink:0; grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:640px) {
+  .reg { padding:16px; }
+  .reg-summary {
+  flex-shrink:0; grid-template-columns:1fr; }
+  .reg-grid { grid-template-columns:1fr; }
+  .reg-search { flex:1 1 100%; }
+  .reg-btn.is-lg { margin-left:0; flex:1 1 100%; }
+  .reg-drawer-grid { grid-template-columns:1fr; }
+}

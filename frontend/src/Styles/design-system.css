@@ -1,0 +1,872 @@
+/* ============================================================================
+   DESIGN SYSTEM — "Institutional Modern"
+   ----------------------------------------------------------------------------
+   Implements the approved mockup against the app's existing markup.
+
+   Loaded LAST (see index.jsx) so it wins the cascade over the older
+   "Royal Gold" layer without those rules having to be deleted — that layer
+   painted gradients onto every card, table header and button, which fights
+   this direction. Neutralised here rather than removed, so nothing breaks if
+   a page still depends on those class names.
+
+   Principles
+     - Neutral dominant. Gold is an accent, never a background wash.
+     - Colour carries meaning only: green verified, amber attention,
+       red blocking, blue informational.
+     - Data outranks chrome: labels recede, figures lead.
+     - Tabular numerals on every money value so columns align.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --ds-canvas:      #FAFAF9;
+  --ds-surface:     #FFFFFF;
+  --ds-subtle:      #F4F4F5;
+  --ds-line:        #E4E4E7;
+
+  /* Text */
+  --ds-ink:         #18181B;
+  --ds-muted:       #71717A;
+  --ds-faint:       #A1A1AA;
+
+  /* Accent */
+  --ds-accent:      #B45309;
+  --ds-accent-2:    #92400E;
+  --ds-accent-wash: #FEF3C7;
+
+  /* Semantic */
+  --ds-ok:          #15803D;  --ds-ok-wash:   #F0FDF4;  --ds-ok-line:   #BBF7D0;
+  --ds-bad:         #B91C1C;  --ds-bad-wash:  #FEF2F2;  --ds-bad-line:  #FECACA;
+  --ds-warn:        #B45309;  --ds-warn-wash: #FFFBEB;  --ds-warn-line: #FDE68A;
+  --ds-info:        #1D4ED8;  --ds-info-wash: #EFF6FF;  --ds-info-line: #BFDBFE;
+
+  --ds-r:    10px;
+  --ds-r-sm: 8px;
+  --ds-shadow: 0 1px 2px rgba(24,24,27,.04), 0 1px 3px rgba(24,24,27,.06);
+}
+
+/* ---------------------------------------------------------------------------
+   1. Reset the previous decorative layer
+   ------------------------------------------------------------------------- */
+body {
+  background: var(--ds-canvas) !important;
+  color: var(--ds-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cards: flat surface + hairline, not gradient + gold crown */
+div[class*="rounded-2xl"][class*="shadow"],
+div[class*="rounded-3xl"][class*="shadow"],
+section[class*="rounded-2xl"][class*="shadow"] {
+  background-image: none !important;
+  background-color: var(--ds-surface) !important;
+  box-shadow: var(--ds-shadow) !important;
+  border: 1px solid var(--ds-line) !important;
+}
+
+/* Table headers: quiet, not royal gradient */
+thead {
+  background-image: none !important;
+  background-color: var(--ds-subtle) !important;
+}
+thead th {
+  color: var(--ds-muted) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-color: var(--ds-line) !important;
+  padding: 9px 12px !important;
+}
+thead tr { border-bottom: 1px solid var(--ds-line) !important; }
+tbody tr:nth-child(even) { background-color: transparent !important; }
+tbody tr:hover { background-color: var(--ds-subtle) !important; }
+tbody td { border-color: var(--ds-line) !important; }
+
+/* Buttons: solid ink primary, gold reserved for the single key action */
+button[class*="bg-gold-"], a[class*="bg-gold-"] {
+  background-image: none !important;
+  background-color: var(--ds-accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  border-radius: var(--ds-r-sm) !important;
+  font-weight: 700 !important;
+}
+button[class*="bg-gold-"]:hover, a[class*="bg-gold-"]:hover {
+  background-color: var(--ds-accent-2) !important;
+  transform: none !important;
+}
+[class*="bg-ink-800"], [class*="bg-ink-900"]:not(aside) {
+  background-image: none !important;
+  background-color: var(--ds-ink) !important;
+}
+
+/* Page headings: ink, not maroon */
+h1[class*="font-display"], .step-head-label {
+  color: var(--ds-ink) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.02em;
+}
+
+/* Money and counts align in columns */
+.num, .loan-cal-val, .lt-input, input.money,
+[class*="tabular"] { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------------------
+   2. Forms
+   ------------------------------------------------------------------------- */
+label,
+.loan-tenure-section-label,
+.gold-details-form label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ds-muted) !important;
+  margin-bottom: 5px !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border: 1px solid var(--ds-line) !important;
+  border-radius: var(--ds-r-sm) !important;
+  background: var(--ds-surface) !important;
+  color: var(--ds-ink) !important;
+  padding: 8px 11px !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--ds-accent) !important;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, .15) !important;
+}
+
+/* Computed / read-only fields must not look editable */
+input[readonly], input:disabled, .ds-computed {
+  background: var(--ds-subtle) !important;
+  color: var(--ds-muted) !important;
+  font-weight: 600 !important;
+}
+
+/* Required marker */
+label > span:not([class]), .required-star { color: var(--ds-bad); }
+
+/* ---------------------------------------------------------------------------
+   3. Reusable components
+   ------------------------------------------------------------------------- */
+.ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-r);
+  overflow: hidden;
+  box-shadow: var(--ds-shadow);
+}
+.ds-card + .ds-card { margin-top: 12px; }
+.ds-card-head {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--ds-line);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.ds-card-title { font-size: 13px; font-weight: 700; letter-spacing: -.01em; color: var(--ds-ink); }
+.ds-card-body { padding: 16px; }
+
+.ds-section-title {
+  font-size: 11px; font-weight: 800; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--ds-muted); margin: 0 0 9px;
+}
+
+.ds-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700; padding: 2px 9px;
+  border-radius: 999px; border: 1px solid;
+}
+.ds-badge-ok   { background: var(--ds-ok-wash);   color: var(--ds-ok);   border-color: var(--ds-ok-line); }
+.ds-badge-warn { background: var(--ds-warn-wash); color: var(--ds-warn); border-color: var(--ds-warn-line); }
+.ds-badge-bad  { background: var(--ds-bad-wash);  color: var(--ds-bad);  border-color: var(--ds-bad-line); }
+.ds-badge-info { background: var(--ds-info-wash); color: var(--ds-info); border-color: var(--ds-info-line); }
+
+.ds-alert {
+  display: flex; gap: 8px; align-items: flex-start;
+  padding: 9px 11px; border-radius: var(--ds-r-sm);
+  font-size: 12.5px; font-weight: 600; border: 1px solid;
+}
+.ds-alert-ok   { background: var(--ds-ok-wash);   border-color: var(--ds-ok-line);   color: #166534; }
+.ds-alert-warn { background: var(--ds-warn-wash); border-color: var(--ds-warn-line); color: #92400E; }
+.ds-alert-bad  { background: var(--ds-bad-wash);  border-color: var(--ds-bad-line);  color: #991B1B; }
+
+/* Summary rows (label left, figure right) */
+.ds-row {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid var(--ds-line); font-size: 13px;
+}
+.ds-row:last-child { border-bottom: 0; }
+.ds-row .k { color: var(--ds-muted); }
+.ds-row .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.ds-row-total {
+  border-top: 2px solid var(--ds-ink); border-bottom: 0;
+  margin-top: 4px; padding-top: 9px;
+}
+.ds-row-total .k { color: var(--ds-ink); font-weight: 700; }
+.ds-row-total .v { font-size: 15px; }
+
+/* Headline figure block */
+.ds-headline {
+  background: var(--ds-ink); color: #fff;
+  border-radius: var(--ds-r-sm); padding: 13px 15px; margin-bottom: 12px;
+}
+.ds-headline .k {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .1em;
+  color: #A1A1AA; font-weight: 700;
+}
+.ds-headline .v {
+  font-size: 28px; font-weight: 800; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums; margin-top: 2px;
+}
+.ds-headline .s { font-size: 11px; color: #D4D4D8; margin-top: 3px; }
+
+/* Verification rows (declared vs uploaded) */
+.ds-verify { border: 1px solid var(--ds-line); border-radius: var(--ds-r); overflow: hidden; }
+.ds-verify-row {
+  display: grid; grid-template-columns: 150px 1fr auto;
+  gap: 12px; align-items: center; padding: 11px 13px;
+  border-bottom: 1px solid var(--ds-line);
+}
+.ds-verify-row:last-child { border-bottom: 0; }
+.ds-verify-row .lbl {
+  font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ds-muted);
+}
+.ds-verify-row .val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ds-mono { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; }
+
+/* Document tiles */
+.ds-doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.ds-doc { border: 1px solid var(--ds-line); border-radius: var(--ds-r); overflow: hidden; background: var(--ds-surface); }
+.ds-doc-head { padding: 9px 11px; border-bottom: 1px solid var(--ds-line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ds-doc-name { font-size: 12.5px; font-weight: 700; }
+.ds-doc-img { height: 132px; display: grid; place-items: center; background: var(--ds-subtle); overflow: hidden; }
+.ds-doc-img img { width: 100%; height: 100%; object-fit: cover; }
+.ds-doc-foot { padding: 9px 11px; border-top: 1px solid var(--ds-line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ds-upload {
+  border: 1.5px dashed var(--ds-line); border-radius: var(--ds-r);
+  padding: 22px 12px; text-align: center; color: var(--ds-muted);
+  font-size: 12.5px; cursor: pointer; background: var(--ds-canvas);
+}
+.ds-upload:hover { border-color: var(--ds-accent); color: var(--ds-accent); background: var(--ds-warn-wash); }
+
+/* Segmented control */
+.ds-seg { display: inline-flex; border: 1px solid var(--ds-line); border-radius: var(--ds-r-sm); overflow: hidden; }
+.ds-seg button {
+  border: 0; background: var(--ds-surface); padding: 8px 13px;
+  font-size: 12.5px; font-weight: 700; color: var(--ds-muted); cursor: pointer;
+}
+.ds-seg button.on { background: var(--ds-ink); color: #fff; }
+
+/* ---------------------------------------------------------------------------
+   4. Stepper — horizontal, one unit per step
+   ------------------------------------------------------------------------- */
+.ds-stepper {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--ds-surface);
+  border-bottom: 1px solid var(--ds-line);
+}
+.ds-step {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px; border-radius: 999px;
+  font-size: 13px; color: var(--ds-muted); white-space: nowrap;
+}
+.ds-step-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 700;
+  background: var(--ds-line); color: var(--ds-muted);
+}
+.ds-step.is-done { color: var(--ds-ok); }
+.ds-step.is-done .ds-step-num { background: var(--ds-ok); color: #fff; }
+.ds-step.is-active { background: var(--ds-accent-wash); color: var(--ds-accent); font-weight: 700; }
+.ds-step.is-active .ds-step-num { background: var(--ds-accent); color: #fff; }
+.ds-step-line { width: 36px; height: 1px; background: var(--ds-line); }
+
+/* The old left rail wrapper no longer needs to reserve a column */
+.Steps-Left {
+  width: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.Steps-Label-Head { padding: 12px 16px 0; }
+.Steps-Label {
+  font-size: 15px !important; font-weight: 800 !important;
+  color: var(--ds-ink) !important; margin: 0 !important;
+  letter-spacing: -.01em;
+}
+
+/* ---------------------------------------------------------------------------
+   5. Page shells
+   ------------------------------------------------------------------------- */
+.CustomerDetailsPage, .LoanDetailsPage, .UserDetailsPage, .add-company-page {
+  background: var(--ds-canvas) !important;
+  background-image: none !important;
+}
+header {
+  background-image: none !important;
+  background: var(--ds-surface) !important;
+  border-bottom: 1px solid var(--ds-line) !important;
+}
+
+/* Summary rail */
+.loan-tenure-cal-container {
+  background: var(--ds-surface) !important;
+  border-left: 1px solid var(--ds-line) !important;
+}
+.loan-tenure-cal-center-container .upload-doc-label {
+  color: var(--ds-ink) !important;
+  border-bottom: 1px solid var(--ds-line) !important;
+}
+.loan-cal-card { border-bottom: 1px solid var(--ds-line) !important; padding: 8px 0 !important; }
+.loan-cal-labels { color: var(--ds-muted) !important; font-weight: 600 !important; }
+.loan-cal-val { color: var(--ds-ink) !important; font-weight: 700 !important; }
+
+/* Loan terms panel from the previous pass, retoned to the new system */
+.lt-panel { border-color: var(--ds-line) !important; background: var(--ds-surface) !important; }
+.lt-panel-head { background: var(--ds-subtle) !important; border-bottom: 1px solid var(--ds-line); }
+.lt-panel-title { color: var(--ds-ink) !important; }
+.lt-scheme-chip { background: var(--ds-accent-wash) !important; color: var(--ds-accent) !important; }
+.lt-rate { color: var(--ds-ink) !important; }
+.lt-chip-on { background: var(--ds-ink) !important; border-color: var(--ds-ink) !important; color: #fff !important; }
+.lt-slab-on { border-color: var(--ds-accent) !important; background: var(--ds-accent-wash) !important; }
+.lt-slab-on .lt-slab-rate { color: var(--ds-accent) !important; }
+
+/* ---------------------------------------------------------------------------
+   6. Accessibility
+   ------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--ds-accent) !important;
+  outline-offset: 2px !important;
+}
+::selection { background: var(--ds-accent-wash); color: var(--ds-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   7. Responsive
+   ------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .ds-verify-row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 768px) {
+  .ds-card-body { padding: 12px; }
+  .ds-headline .v { font-size: 24px; }
+  .step-indicator-main { overflow-x: auto; }
+}
+
+/* ---------------------------------------------------------------------------
+   8. Retire the old decorative helper
+   .royal-surface was used inline on section headers; keep the class working
+   but render it as a quiet subtle bar instead of a purple/maroon gradient.
+   ------------------------------------------------------------------------- */
+.royal-surface, .royal-surface.royal-surface {
+  background-image: none !important;
+  background: var(--ds-subtle) !important;
+  border-bottom: 1px solid var(--ds-line) !important;
+}
+.royal-surface *, .royal-surface .text-gold-200, .royal-surface .text-gold-300 {
+  color: var(--ds-ink) !important;
+}
+.royal-surface .ds-badge, .royal-surface .lt-scheme-chip {
+  background: var(--ds-accent-wash) !important; color: var(--ds-accent) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   9. Page layout — wizard shell (conservative)
+   NOTE: an earlier version of this block overrode .form-panel with
+   `flex: 1 1 0; min-width: 0`, which let the main column collapse to a
+   sliver. The original percentage widths are left alone; only the dead
+   left column is reclaimed and the rail is stopped from wrapping.
+   ------------------------------------------------------------------------- */
+
+/* Stepper spans the full width on its own row, above the columns */
+.multi-step-form { flex-wrap: wrap; }
+.multi-step-form > .ds-stepper {
+  flex: 0 0 100%;
+  width: 100%;
+  order: -2;
+  margin-bottom: 10px;
+}
+.multi-step-form > .class-div { display: none; }
+
+/* The old 20% left rail no longer reserves space */
+.Steps-Left {
+  min-height: 0 !important;
+  height: auto !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+/* Give the main column the width the stepper released */
+.form-panel { width: 74% !important; }
+
+/* Rail: readable width, no wrapped labels */
+.loan-tenure-cal-container { min-width: 260px; }
+.loan-cal-card {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  gap: 12px;
+}
+.loan-cal-labels { flex: 1 1 auto; min-width: 0; }
+.loan-cal-val { flex: 0 0 auto; white-space: nowrap; }
+
+/* Neutral surfaces for the gold form (was tenant --tertiary-color blue) */
+.gold-details-main, .gold-details-form { background: transparent !important; }
+.gold-details-cards {
+  background: var(--ds-surface) !important;
+  border: 1px solid var(--ds-line) !important;
+  border-radius: var(--ds-r) !important;
+  box-shadow: var(--ds-shadow) !important;
+}
+
+/* Gold rate strip reads as information, not success */
+.gold-rate-banner {
+  background: var(--ds-info-wash) !important;
+  border: 1px solid var(--ds-info-line) !important;
+  border-left: 3px solid var(--ds-info) !important;
+  border-radius: var(--ds-r-sm) !important;
+  padding: 8px 12px !important;
+}
+.gold-rate-label { color: var(--ds-muted) !important; font-weight: 600 !important; }
+.gold-rate-value { color: var(--ds-info) !important; font-weight: 800 !important; }
+
+@media (max-width: 1200px) {
+  .form-panel { width: 100% !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   10. Retone leftover Tailwind tokens
+   bg-paper / shadow-hallmark are defined in tailwind.config.js and applied
+   across ~15 files. Rather than edit every file, retone them here so the
+   whole app matches without touching JSX.
+   ------------------------------------------------------------------------- */
+[class~="bg-paper"]        { background-color: var(--ds-canvas) !important; }
+[class~="bg-paper-muted"]  { background-color: var(--ds-subtle) !important; }
+[class*="shadow-hallmark"] {
+  box-shadow: var(--ds-shadow) !important;
+  border: 1px solid var(--ds-line);
+}
+[class*="shadow-vault"]    { box-shadow: 0 8px 24px -8px rgba(24,24,27,.18) !important; }
+
+/* Gold tints used as surfaces become neutral; gold stays for text/borders only */
+[class~="bg-gold-50"]  { background-color: var(--ds-subtle) !important; }
+[class~="bg-gold-100"] { background-color: var(--ds-accent-wash) !important; }
+[class~="text-gold-800"], [class~="text-gold-700"] { color: var(--ds-accent) !important; }
+[class~="border-gold-200"], [class~="border-gold-300"] { border-color: var(--ds-line) !important; }
+
+/* Display serif was part of the old identity — one type family now */
+[class*="font-display"] { font-family: Inter, system-ui, sans-serif !important; }
+
+/* ---------------------------------------------------------------------------
+   11. Action buttons in the gold entry card
+   Yellow / green / purple were three unrelated hues doing the work of a
+   button hierarchy. Restated as: primary (ink), secondary (outline),
+   and a quiet icon action.
+   ------------------------------------------------------------------------- */
+.done-gold-button {
+  background: var(--ds-ink) !important;
+  border: 1px solid var(--ds-ink) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.done-gold-button:hover { background: #27272A !important; }
+
+.refresh-gold-button {
+  background: var(--ds-surface) !important;
+  border: 1px solid var(--ds-line) !important;
+  color: var(--ds-muted) !important;
+  box-shadow: none !important;
+}
+.refresh-gold-button:hover { background: var(--ds-subtle) !important; color: var(--ds-ink) !important; }
+
+.add-gold-button {
+  background: var(--ds-accent) !important;
+  border: 1px solid var(--ds-accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.add-gold-button:hover { background: var(--ds-accent-2) !important; }
+
+/* Capture / Gallery / BIS-KDM: one visual family */
+/* BUTTONS ONLY. An earlier version targeted [class*="bg-green-"] without the
+   button qualifier, which also matched the Appraised Value readout
+   (bg-green-50) and painted it solid black. */
+.gold-details-form button.btn-success,
+.gold-details-form button[class*="bg-green-"] {
+  background: var(--ds-ink) !important;
+  border-color: var(--ds-ink) !important;
+  color: #fff !important;
+}
+.gold-details-form button[class*="bg-purple-"],
+.gold-details-form button[class*="bg-yellow-"],
+.gold-details-form button[class*="bg-amber-"] {
+  background: var(--ds-surface) !important;
+  border: 1px solid var(--ds-line) !important;
+  color: var(--ds-ink) !important;
+}
+
+/* Computed readouts stay light and clearly non-editable */
+.gold-details-form [class*="bg-green-50"],
+.gold-details-form [class*="bg-emerald-50"] {
+  background: #F6FBF7 !important;
+  border-color: #CFE9D6 !important;
+  color: #166534 !important;
+}
+
+/* Customer step: the two unlabelled search buttons read as a pair of controls */
+.customer-select-header button,
+.customer-select-field-grp button {
+  background: var(--ds-surface) !important;
+  border: 1px solid var(--ds-line) !important;
+  color: var(--ds-ink) !important;
+  border-radius: var(--ds-r-sm) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+.customer-select-header button:hover { border-color: var(--ds-accent) !important; color: var(--ds-accent) !important; }
+
+/* Customer right rail: neutral surface, not tenant blue */
+.CustomerDetailsRightSide {
+  background: var(--ds-surface) !important;
+  border-left: 1px solid var(--ds-line) !important;
+}
+
+
+/* ---------------------------------------------------------------------------
+   12. Page canvas — applied app-wide
+   A soft warm-neutral field with a faint highlight, so white cards read as
+   raised surfaces on every page rather than only inside the wizard.
+   ------------------------------------------------------------------------- */
+body {
+  background:
+    radial-gradient(1100px 380px at 12% -8%, #FFFDF7 0%, rgba(255,253,247,0) 62%),
+    linear-gradient(180deg, #FBFAF8 0%, #F5F4F1 100%) !important;
+  background-attachment: fixed !important;
+}
+
+.multi-step-form,
+.CustomerDetailsPage,
+.LoanDetailsPage,
+.UserDetailsPage,
+.add-company-page,
+.Customer-Content,
+.Loan-Content {
+  background: transparent !important;
+}
+
+/* Cards lift off the canvas consistently */
+.ds-card,
+div[class*="rounded-2xl"][class*="shadow"],
+div[class*="rounded-3xl"][class*="shadow"],
+.gold-details-cards {
+  background: #fff !important;
+  border: 1px solid #E7E5E1 !important;
+  box-shadow: 0 1px 2px rgba(24,24,27,.04), 0 2px 8px rgba(24,24,27,.05) !important;
+}
+
+/* Section header strips a shade off white so they read as headers */
+.ds-card-head,
+.royal-surface,
+.lt-panel-head {
+  background: #FCFBF9 !important;
+  border-bottom: 1px solid #EFEDE9 !important;
+}
+
+/* Summary rails sit on the canvas, not a hard white slab */
+.loan-tenure-cal-container,
+.DocDetailsRightSide,
+.CustomerDetailsRightSide {
+  background: transparent !important;
+}
+
+
+/* ---------------------------------------------------------------------------
+   13. Gradient buttons
+   Tailwind gradient utilities (from-/via-/to-) need the background-image to
+   survive. Cards elsewhere set background-image:none, so restate it here.
+   ------------------------------------------------------------------------- */
+button[class*="from-gold-"],
+button[class*="bg-gradient"] {
+  background-image: linear-gradient(to right, #DEB864, #C9973D, #A97826) !important;
+  background-color: transparent !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: 0 6px 16px -6px rgba(169,120,38,.6) !important;
+}
+button[class*="from-gold-"]:hover,
+button[class*="bg-gradient"]:hover { filter: brightness(1.06); }
+button[class*="from-gold-"]:disabled { filter: grayscale(.5) opacity(.6); }
+
+/* Login inputs: keep the leading icon clear of the placeholder */
+.font-poppins input[class*="pl-12"],
+.font-poppins input[class*="pl-10"] { padding-left: 2.75rem !important; }
+
+/* ---------------------------------------------------------------------------
+   14. Loan process canvas — consistent across all three steps
+   LoanDetailsStep already had the warm golden field; Customer and Documents
+   were on the neutral canvas, so the wizard changed character mid-flow.
+   ------------------------------------------------------------------------- */
+.multi-step-form {
+  background:
+    radial-gradient(1100px 380px at 12% -8%, #FFF8E6 0%, rgba(255,248,230,0) 62%),
+    linear-gradient(180deg, #FFFBF0 0%, #FBF4E2 100%) !important;
+  min-height: calc(100vh - 60px);
+}
+
+/* Cards on that canvas share one warm treatment */
+.cs-wrap .ds-card,
+.dc-wrap .ds-card,
+.ld-wrap .ds-card {
+  background: #FFFDF8 !important;
+  border: 1px solid #EADFC6 !important;
+  box-shadow: 0 1px 2px rgba(120, 92, 30, .05),
+              0 2px 10px rgba(120, 92, 30, .06) !important;
+}
+.cs-wrap .ds-card-head,
+.dc-wrap .ds-card-head,
+.ld-wrap .ds-card-head {
+  background: linear-gradient(180deg, #FDF6E5 0%, #FAF1DC 100%) !important;
+  border-bottom: 1px solid #EFE3C8 !important;
+}
+.cs-wrap .ds-card-title,
+.dc-wrap .ds-card-title,
+.ld-wrap .ds-card-title { color: #4A3B18 !important; }
+
+/* Inputs pick up the warm border so they sit on the canvas naturally */
+.cs-wrap input, .cs-wrap select, .cs-wrap textarea,
+.dc-wrap input, .dc-wrap select {
+  border-color: #E3D6B8 !important;
+}
+.cs-wrap input:focus, .cs-wrap select:focus, .cs-wrap textarea:focus,
+.dc-wrap input:focus, .dc-wrap select:focus {
+  border-color: #B45309 !important;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, .16) !important;
+}
+
+/* Stepper matches the canvas rather than sitting on a white slab */
+.ds-stepper {
+  background: linear-gradient(180deg, #FFFDF6 0%, #FEF9EC 100%) !important;
+  border-bottom: 1px solid #EFE3C8 !important;
+}
+
+/* Typeahead dropdown on the warm canvas */
+.cs-ta-list { border-color: #EADFC6 !important; }
+.cs-ta-input { border-color: #E3D6B8 !important; }
+
+/* ---------------------------------------------------------------------------
+   15. (removed) Top-nav page-shell overrides
+   The horizontal nav was reverted to the original sidebar, so the rules that
+   stacked the page shells and forced full-width content are gone. The pages
+   lay out beside the rail again, as they were built to.
+   ------------------------------------------------------------------------- */
+
+
+/* ============================================================================
+   16. GOLDEN THEME — application-wide
+   ----------------------------------------------------------------------------
+   A warm gold canvas with matched surfaces, borders, inputs and type.
+   Deliberately scoped away from the login page (which owns its own hero
+   layout) and away from the sidebar (which follows the tenant colour).
+   ========================================================================== */
+
+:root {
+  --g-canvas-1:   #FFFCF3;
+  --g-canvas-2:   #F8EED8;
+  --g-surface:    #FFFDF7;
+  --g-surface-2:  #FDF7E9;
+  --g-line:       #E9DCBE;
+  --g-line-soft:  #F2E8D2;
+  --g-ink:        #3A2F1B;   /* body text — warm dark brown, not black */
+  --g-ink-soft:   #6B5C3E;
+  --g-muted:      #9A8C6E;
+  --g-accent:     #A9741A;
+  --g-accent-2:   #C8971F;
+  --g-accent-wash:#FBF0D4;
+}
+
+/* ---------- canvas ---------- */
+body {
+  background:
+    radial-gradient(1200px 420px at 10% -10%, #FFF8E2 0%, rgba(255,248,226,0) 60%),
+    linear-gradient(180deg, var(--g-canvas-1) 0%, var(--g-canvas-2) 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--g-ink) !important;
+}
+
+/* Page shells inherit the canvas rather than painting their own */
+.CustomerDetailsPage, .LoanDetailsPage, .UserDetailsPage,
+.add-company-page, .Customer-Content, .Loan-Content, .User-Content,
+.multi-step-form, .form-panel {
+  background: transparent !important;
+}
+
+/* ---------- surfaces ---------- */
+.ds-card,
+div[class*="rounded-2xl"][class*="shadow"],
+div[class*="rounded-3xl"][class*="shadow"],
+.gold-details-cards,
+.MSContainerChild, .MSContainerChild1,
+.loan-cal-card-wrap {
+  background: var(--g-surface) !important;
+  border: 1px solid var(--g-line) !important;
+  box-shadow: 0 1px 2px rgba(120, 92, 30, .05),
+              0 3px 12px -4px rgba(120, 92, 30, .10) !important;
+}
+
+.ds-card-head, .lt-panel-head, .royal-surface {
+  background: linear-gradient(180deg, #FDF7E8 0%, #F9F0DC 100%) !important;
+  border-bottom: 1px solid var(--g-line) !important;
+  color: var(--g-ink) !important;
+}
+
+/* ---------- typography ---------- */
+h1, h2, h3, h4, .step-head-label, .ds-card-title {
+  color: #5A4413 !important;
+}
+p, span, div, td, li, label { color: inherit; }
+.text-gray-500, .text-gray-600, .text-slate-500, .text-slate-600,
+.ds-row .k, .lr-row .k, .hint, .ld-hint, .cs-hint, .dc-hint {
+  color: var(--g-muted) !important;
+}
+.text-gray-700, .text-gray-800, .text-gray-900,
+.text-slate-700, .text-slate-800, .text-slate-900 {
+  color: var(--g-ink) !important;
+}
+
+/* ---------- fields ---------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select, textarea, .rs-input, .rs-picker-toggle {
+  background: #FFFFFF !important;
+  border: 1px solid var(--g-line) !important;
+  color: var(--g-ink) !important;
+  border-radius: 9px !important;
+}
+input:focus, select:focus, textarea:focus,
+.rs-input:focus, .rs-picker-toggle:focus {
+  border-color: var(--g-accent) !important;
+  box-shadow: 0 0 0 3px rgba(169, 116, 26, .18) !important;
+  outline: none !important;
+}
+input::placeholder, textarea::placeholder { color: #BCAE8F !important; }
+
+/* read-only / computed values read as computed */
+input[readonly], input:disabled, .ld-computed, .ds-computed {
+  background: var(--g-surface-2) !important;
+  border-color: var(--g-line) !important;
+  color: var(--g-ink-soft) !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- tables ---------- */
+thead { background: linear-gradient(180deg, #FBF3E1 0%, #F7ECD5 100%) !important; }
+thead th { color: var(--g-ink-soft) !important; border-color: var(--g-line) !important; }
+tbody td { border-color: var(--g-line-soft) !important; color: var(--g-ink) !important; }
+tbody tr:hover { background: #FDF8EC !important; }
+
+/* ---------- buttons ---------- */
+button[class*="bg-gold-"], a[class*="bg-gold-"],
+.Add-Customer-Btn, .MSFormSubmitBtn {
+  background: linear-gradient(180deg, var(--g-accent-2) 0%, var(--g-accent) 100%) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-weight: 700 !important;
+}
+button[class*="bg-gold-"]:hover, .Add-Customer-Btn:hover, .MSFormSubmitBtn:hover {
+  filter: brightness(1.07);
+}
+
+/* Neutral/secondary buttons sit on the warm palette */
+.btn-secondary, button[class*="bg-white"], .ld-btn, .cs-btn, .dc-btn, .lr-btn {
+  background: #fff !important;
+  border: 1px solid var(--g-line) !important;
+  color: var(--g-ink) !important;
+}
+.ld-btn:hover, .cs-btn:hover, .dc-btn:hover, .lr-btn:hover { background: #FBF4E2 !important; }
+
+/* ---------- misc chrome ---------- */
+header { background: linear-gradient(180deg, #FFFDF6 0%, #FCF6E7 100%) !important; }
+hr, .divider { border-color: var(--g-line) !important; }
+::selection { background: rgba(200,151,31,.25); color: #3A2F1B; }
+*::-webkit-scrollbar-thumb { background: #DCC79A !important; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: #F7EEDC !important; }
+
+/* ---------- keep semantic colours intact ----------
+   Stated explicitly rather than with revert-layer, which has patchy support
+   and could blank these instead of preserving them. Status must never be
+   swallowed by the theme: red still means blocking, green still means done. */
+.ds-badge-ok, .ds-alert-ok, .lr-badge.ok { color: #15803D !important; }
+.ds-badge-bad, .ds-alert-bad, .lr-badge.bad,
+.ld-err, .cs-err, .dc-err, .lr-issue.bad { color: #B91C1C !important; }
+.ds-badge-warn, .ds-alert-warn, .ld-warn, .lr-issue.warn { color: #92400E !important; }
+.ds-badge-info { color: #1D4ED8 !important; }
+.ld-req, .cs-req, .dc-req, .required-star,
+label > span:not([class]) { color: #DC2626 !important; }
+.ds-headline, .ds-headline .v { color: #fff !important; }
+.lr-stat.accent .lr-stat-v { color: #fff !important; }
+
+/* ---------- the login page owns its own look ---------- */
+body:has(.font-poppins.bg-paper) { background: #FAFAF9 !important; }
+
+/* ---------------------------------------------------------------------------
+   EXTENDED PALETTE  (weak-point #28)
+   ---------------------------------------------------------------------------
+   The 38 non-token stylesheets contained 770 hardcoded hex values, so tenant
+   theming (tenant.tenant_app_themes) mostly could not apply — a tenant would
+   set their brand colour and most of the UI would ignore it.
+
+   210 of those mapped exactly onto the tokens already defined above. The
+   values below cover the frequent remainder: near-duplicates of existing
+   greys, a second warm-gold family, and the Bootstrap/Tailwind defaults that
+   leaked in from copy-pasted snippets.
+
+   They are declared as tokens rather than left inline so a theme change now
+   reaches them. Where two hexes were visually indistinguishable they were
+   collapsed onto one token deliberately.
+   --------------------------------------------------------------------------- */
+:root {
+  /* neutral ramp — slate/zinc mixtures that appeared throughout */
+  --ds-ink-2:      #1E293B;
+  --ds-ink-3:      #333333;
+  --ds-muted-2:    #4B5563;
+  --ds-muted-3:    #64748B;
+  --ds-faint-2:    #94A3B8;
+  --ds-faint-3:    #9CA3AF;
+  --ds-line-2:     #E2E8F0;
+  --ds-line-3:     #E5E7EB;
+  --ds-line-4:     #CBD5E1;
+  --ds-line-5:     #DDDDDD;
+  --ds-line-6:     #CCCCCC;
+  --ds-subtle-2:   #F8FAFC;
+  --ds-subtle-3:   #F9F9F9;
+
+  /* warm gold family — the app's actual brand range */
+  --g-line-2:      #E3D6B8;
+  --g-line-3:      #EADFC6;
+  --g-surface-3:   #FBF4E2;
+  --g-surface-4:   #E7E5E1;
+  --g-muted-2:     #8A7F6C;
+  --g-ink-2:       #1B1710;
+
+  /* status / link blues that came in from Bootstrap defaults */
+  --ds-link:       #007BFF;
+  --ds-info-2:     #3B82F6;
+  --ds-ok-2:       #2E7D32;
+}

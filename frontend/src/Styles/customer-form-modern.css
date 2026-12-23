@@ -1,0 +1,76 @@
+/* ============================================================================
+   Customer form — modern business redesign. Scoped under .cxf-root.
+   Sectioned card layout (Identity · Contact · KYC · Address), sticky action
+   bar, clean fields, no inline icons. Same warm brand language as the app.
+   ============================================================================ */
+.cxf-root{
+  --cxf-paper:#f5f4ef;--cxf-surface:#fff;--cxf-ink:#1c2029;--cxf-ink-2:#565d6e;--cxf-ink-3:#878d9c;
+  --cxf-line:#e6e4dc;--cxf-line-2:#d8d6cc;
+  --cxf-maroon:#6d1f3a;--cxf-maroon-2:#89294b;--cxf-gold:#a8792a;--cxf-gold-soft:#f6eeda;
+  --cxf-focus:#4f46c9;--cxf-cr:#0f7b4f;--cxf-dr:#b0343f;
+  --cxf-radius:12px;--cxf-radius-lg:16px;
+  --cxf-shadow:0 1px 2px rgba(28,32,41,.05),0 8px 26px rgba(28,32,41,.06);
+  background:var(--cxf-paper);min-height:100%;padding:24px 24px 96px;
+  color:var(--cxf-ink);font-size:14px;
+}
+.cxf-root *{box-sizing:border-box}
+.cxf-wrap{max-width:1080px;margin:0 auto}
+
+.cxf-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.cxf-head .avatar{
+  width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--cxf-gold-soft);
+  background:var(--cxf-gold-soft);display:grid;place-items:center;color:var(--cxf-gold);font-weight:800;font-size:1.4rem;flex-shrink:0
+}
+.cxf-head h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:0}
+.cxf-head .sub{font-size:.85rem;color:var(--cxf-ink-3);margin-top:3px}
+.cxf-head .mode{margin-left:auto;font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em;padding:6px 14px;border-radius:999px}
+.cxf-head .mode.add{background:var(--cxf-gold-soft);color:var(--cxf-gold)}
+.cxf-head .mode.edit{background:#eae5f7;color:var(--cxf-focus)}
+
+.cxf-card{background:var(--cxf-surface);border:1px solid var(--cxf-line);border-radius:var(--cxf-radius-lg);box-shadow:var(--cxf-shadow);overflow:hidden;margin-bottom:20px}
+.cxf-card-h{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--cxf-line)}
+.cxf-card-h .n{width:26px;height:26px;border-radius:8px;background:var(--cxf-maroon);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;flex-shrink:0}
+.cxf-card-h h2{font-size:1rem;font-weight:750;margin:0}
+.cxf-card-h .hint{font-size:.74rem;color:var(--cxf-ink-3);margin-left:auto}
+.cxf-card-b{padding:22px}
+
+.cxf-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+@media(max-width:720px){.cxf-grid{grid-template-columns:1fr}}
+.cxf-f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cxf-f.full{grid-column:1/-1}
+.cxf-f label{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cxf-ink-2)}
+.cxf-f label .req{color:var(--cxf-dr);margin-left:2px}
+.cxf-f label .count{float:right;color:var(--cxf-ink-3);font-weight:600;text-transform:none;letter-spacing:0}
+.cxf-f input,.cxf-f select,.cxf-f textarea{
+  height:46px;padding:0 14px !important;border:1.5px solid var(--cxf-line-2) !important;border-radius:10px !important;
+  font-size:.92rem;font-weight:500;color:var(--cxf-ink);background:var(--cxf-surface);outline:none;
+  transition:border-color .15s,box-shadow .15s;width:100%;font-family:inherit;
+}
+.cxf-f textarea{height:auto;min-height:84px;padding:12px 14px !important;resize:vertical}
+.cxf-f input::placeholder,.cxf-f textarea::placeholder{color:var(--cxf-ink-3);font-weight:400}
+.cxf-f input:focus,.cxf-f select:focus,.cxf-f textarea:focus{border-color:var(--cxf-focus) !important;box-shadow:0 0 0 3.5px rgba(79,70,201,.13)}
+.cxf-f input.err,.cxf-f select.err{border-color:var(--cxf-dr) !important;background:#fdf3f2}
+.cxf-err{font-size:.72rem;color:var(--cxf-dr);font-weight:500}
+
+/* segmented (gender / kyc verified) */
+.cxf-seg{display:inline-flex;background:#f0eff4;border-radius:10px;padding:3px;gap:3px;height:46px}
+.cxf-seg button{padding:0 20px;border:none;background:transparent;cursor:pointer;font-size:.86rem;font-weight:700;color:var(--cxf-ink-2);border-radius:8px;transition:all .14s}
+.cxf-seg button.on{background:#fff;color:var(--cxf-maroon);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* photo / upload */
+.cxf-photo{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cxf-photo .frame{width:120px;height:120px;border-radius:50%;border:3px solid var(--cxf-gold-soft);background:var(--cxf-gold-soft);overflow:hidden;display:grid;place-items:center}
+.cxf-photo .frame img{width:100%;height:100%;object-fit:cover}
+.cxf-upload{display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;border:1.5px dashed var(--cxf-line-2);border-radius:12px;background:var(--cxf-gold-soft);cursor:pointer;font-weight:600;color:var(--cxf-ink-2)}
+.cxf-upload:hover{border-color:var(--cxf-gold)}
+
+/* sticky action bar */
+.cxf-bar{position:fixed;left:0;right:0;bottom:0;background:var(--cxf-surface);border-top:1px solid var(--cxf-line);box-shadow:0 -6px 24px rgba(28,32,41,.06);padding:14px 24px;z-index:50}
+.cxf-bar-in{max-width:1080px;margin:0 auto;display:flex;justify-content:flex-end;gap:12px;align-items:center}
+.cxf-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 24px;border-radius:11px;font-size:.9rem;font-weight:700;cursor:pointer;border:1.5px solid transparent;transition:all .15s}
+.cxf-btn:disabled{opacity:.55;cursor:not-allowed}
+.cxf-btn.primary{background:linear-gradient(180deg,var(--cxf-maroon-2),var(--cxf-maroon));color:#fff;box-shadow:0 4px 14px rgba(109,31,58,.26)}
+.cxf-btn.primary:not(:disabled):hover{filter:brightness(1.07);transform:translateY(-1px)}
+.cxf-btn.ghost{background:var(--cxf-surface);color:var(--cxf-ink-2);border-color:var(--cxf-line-2)}
+.cxf-btn.ghost:hover{border-color:var(--cxf-gold);color:var(--cxf-ink)}
+.cxf-bar .status{margin-right:auto;font-size:.82rem;color:var(--cxf-ink-3)}

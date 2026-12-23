@@ -1,0 +1,110 @@
+/* ==========================================================================
+ * PRICING ADVISORIES
+ * Non-blocking findings shown beneath a loan quote (#19 effective APR, #21
+ * missing purity, #24 clamped rate, LTV caps).
+ * ========================================================================== */
+
+.pa {
+  margin: 12px 0;
+  border: 1px solid #f0d58a;
+  border-left: 3px solid #d99a1c;
+  border-radius: 8px;
+  background: #fffdf6;
+  padding: 12px 14px;
+}
+
+.pa-heading {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #8a6a12;
+}
+
+/* — Effective APR disclosure (#19) — */
+.pa-effective {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #fff6e6;
+  border: 1px solid #f0d58a;
+  border-radius: 6px;
+}
+
+.pa-effective-rates {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.pa-flat {
+  color: #6b6b6b;
+}
+
+.pa-arrow {
+  color: #d99a1c;
+  font-weight: 700;
+}
+
+.pa-eff strong {
+  color: #b4540a;
+}
+
+.pa-effective-note {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #6b5a2e;
+}
+
+/* — Advisory list — */
+.pa-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pa-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pa-badge {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #d99a1c;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.pa-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pa-field {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #a07a1a;
+}
+
+.pa-message {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #4a4a4a;
+}

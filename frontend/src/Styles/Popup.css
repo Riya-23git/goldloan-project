@@ -1,0 +1,176 @@
+/* Modal.css */
+
+/* Overlay styling */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Darker overlay for better contrast */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeInOverlay 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; /* Smooth easing */
+  }
+  
+  /* Modal content styling */
+  .modal-content {
+    background-color: white;
+    padding: 30px 0;
+    height: 200px;
+    width: 300px !important;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Softer shadow for depth */
+    text-align: center;
+    transform: scale(0.8); /* Start smaller */
+    opacity: 0; /* Start invisible */
+    animation: scaleUpContent 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; /* Default animation */
+  }
+  
+  /* Button styling */
+  .modal-actions {
+    margin-top: 60px !important;
+    display: flex;
+    justify-content: center;
+    gap: 40px !important;
+  }
+
+  .modal-actions1 {
+    margin-top: 35px !important;
+    display: flex;
+    justify-content: center;
+    gap: 40px !important;
+  }
+  
+  .modal-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 100px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out; /* Smooth hover effect */
+  }
+  
+  .modal-btn.cancel {
+    background-color: #ff5c5c; /* Soft red */
+    color: white;
+  }
+  
+  .modal-btn.ok {
+    background-color: #4caf50; /* Green */
+    color: white;
+  }
+  
+  .modal-btn.cancel:hover {
+    background-color: #e74c3c; /* Darker red on hover */
+  }
+  
+  .modal-btn.ok:hover {
+    background-color: #3e8e41; /* Darker green on hover */
+  }
+  
+  /* Keyframes for animations */
+  
+  /* Fade in the overlay */
+  @keyframes fadeInOverlay {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* Scale up the modal content */
+  @keyframes scaleUpContent {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+
+  
+  /* Zoom animation */
+  @keyframes zoomIn {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+
+  .modal-content.exit {
+    animation: scaleDownContent 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  
+
+/* ============================================================================
+   THEME-MATCHED CONFIRMATION DIALOG
+   The default red/green buttons clashed with the app's maroon/gold identity.
+   This restyles the confirmation modal to match: a maroon primary action and a
+   quiet outlined cancel, softer card, better spacing. Appended last to win.
+   ============================================================================ */
+.modal-content {
+  height: auto !important;
+  min-height: 0 !important;
+  width: 340px !important;
+  padding: 28px 28px 24px !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 50px rgba(72, 25, 81, 0.22) !important;
+}
+.modal-content h2 {
+  color: #7a5c12;
+  font-weight: 700;
+  margin: 0 0 6px;
+  font-size: 1.55rem;
+}
+.modal-content p {
+  color: #5c5348;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.modal-actions1 {
+  margin-top: 26px !important;
+  gap: 14px !important;
+}
+.modal-btn {
+  width: auto !important;
+  min-width: 118px;
+  padding: 11px 22px !important;
+  border-radius: 10px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.01em;
+}
+/* Quiet, secondary cancel — outlined, not alarming red */
+.modal-btn.cancel {
+  background: #ffffff !important;
+  color: #6b2b3a !important;
+  border: 1.5px solid #e3d6c4 !important;
+}
+.modal-btn.cancel:hover {
+  background: #faf5ec !important;
+  border-color: #caa64a !important;
+}
+/* Primary maroon OK to match the app's brand buttons */
+.modal-btn.ok {
+  background: linear-gradient(180deg, #6d1f37, #4c1327) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 6px 16px rgba(76, 19, 39, 0.28);
+}
+.modal-btn.ok:hover {
+  background: linear-gradient(180deg, #7d2540, #5a1730) !important;
+}

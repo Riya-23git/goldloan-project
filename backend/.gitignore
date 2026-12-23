@@ -1,0 +1,59 @@
+# ============================================================================
+# SECRETS — never commit these
+# ============================================================================
+# The repo previously tracked .env.production and .env.server with live
+# database passwords, JWT_SECRET, SESSION_SECRET and the Keycloak realm key.
+# Treat every value that was in those files as compromised and rotate it.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# ============================================================================
+# Dependencies & build
+# ============================================================================
+node_modules/
+dist/
+build/
+coverage/
+
+# ============================================================================
+# Runtime data — user uploads and generated files
+# ============================================================================
+uploads/
+Uploads/
+Data/
+QueryMaker/
+
+# ============================================================================
+# Logs — these contained request bodies and session identifiers
+# ============================================================================
+# Safe to ignore wholesale again: Logger.js moved to utils/Logger.js, so this
+# directory now contains ONLY log output. It used to hold source code, which
+# is why excluding it once broke the build.
+logs/
+*.log
+*.log.*
+npm-debug.log*
+
+# ============================================================================
+# Stray artefacts that were committed by accident
+# ============================================================================
+# A Windows absolute path got committed as a literal directory tree.
+D__/
+*.onetoc2
+
+# ============================================================================
+# OS / editor
+# ============================================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

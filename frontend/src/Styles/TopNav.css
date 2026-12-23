@@ -1,0 +1,171 @@
+/* ============================================================================
+   TopNav — 2026-style application bar
+   ----------------------------------------------------------------------------
+   Design notes
+     - Single row that never wraps: the link strip scrolls, and the dropdowns
+       are portaled visually by rendering outside the scroll context.
+     - Frosted dark surface with a fine gold rule, generous hit areas,
+       and a pill for the active route.
+     - Nothing here leaks outside `.tn`.
+   ========================================================================== */
+
+.tn {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  width: 100%;
+  background: rgba(20, 17, 12, .92);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid rgba(180, 83, 9, .55);
+}
+
+.tn-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 58px;
+}
+
+/* ---------- brand ---------- */
+.tn-brand { display: flex; align-items: center; gap: 10px; flex: none; }
+.tn-logo {
+  width: 32px; height: 32px; border-radius: 9px; object-fit: cover;
+  background: var(--ds-surface); border: 1px solid rgba(255,255,255,.16);
+}
+.tn-logo[src=""], .tn-logo:not([src]) { visibility: hidden; }
+.tn-name {
+  font-weight: 700; font-size: 0.875rem; color: #F3EADA;
+  letter-spacing: -.01em; white-space: nowrap;
+}
+
+/* ---------- link strip ---------- */
+.tn-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+}
+
+.tn-item { position: relative; flex: none; height: 100%; display: flex; align-items: center; }
+
+.tn-link {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 36px; padding: 0 12px;
+  border: 0; border-radius: 9px; background: transparent; cursor: pointer;
+  font: inherit; font-size: 0.8125rem; font-weight: 500;
+  color: #B8AF9E; white-space: nowrap; text-decoration: none;
+  transition: color .15s ease, background .15s ease;
+}
+.tn-link:hover { color: var(--ds-surface); background: rgba(255,255,255,.06); text-decoration: none; }
+.tn-ico { font-size: 0.75rem; opacity: .55; }
+.tn-link:hover .tn-ico { opacity: .85; }
+
+/* Active route: gold pill */
+.tn-item.is-active > .tn-link,
+.tn-link.is-active {
+  color: #1A1509;
+  background: linear-gradient(180deg, #E9B949 0%, #C88A16 100%);
+  font-weight: 700;
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset,
+              0 3px 10px -3px rgba(200,138,22,.7);
+}
+.tn-item.is-active > .tn-link .tn-ico,
+.tn-link.is-active .tn-ico { opacity: 1; }
+
+.tn-caret { font-size: 0.5625rem; opacity: .55; margin-left: 1px; }
+
+/* ---------- dropdown ---------- */
+.tn-sub {
+  position: absolute; top: calc(100% - 8px); left: 0;
+  min-width: 220px; padding: 6px;
+  background: #1C1811;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px -14px rgba(0,0,0,.8);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s;
+  z-index: 200;
+}
+.tn-item.has-sub:hover .tn-sub,
+.tn-item.has-sub.is-open .tn-sub {
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+.tn-sub-link {
+  display: block; padding: 9px 11px; border-radius: 8px;
+  font-size: 0.8125rem; color: #B8AF9E; text-decoration: none; white-space: nowrap;
+}
+.tn-sub-link:hover { background: rgba(255,255,255,.07); color: var(--ds-surface); text-decoration: none; }
+.tn-sub-link.is-active { background: rgba(233,185,73,.14); color: #E9B949; font-weight: 600; }
+
+/* ---------- account ---------- */
+.tn-user {
+  display: flex; align-items: center; gap: 8px; flex: none;
+  padding-left: 14px; border-left: 1px solid rgba(255,255,255,.10);
+}
+.tn-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(180deg, #E9B949, #C88A16);
+  color: #1A1509; font-weight: 800; font-size: 0.75rem;
+}
+.tn-meta { display: none; }
+.tn-out {
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+  border-radius: 9px; width: 32px; height: 32px;
+  cursor: pointer; color: #B8AF9E;
+  transition: all .15s ease;
+}
+.tn-out:hover { background: #7F1D1D; border-color: #991B1B; color: var(--ds-surface); }
+
+/* ---------- burger ---------- */
+.tn-burger {
+  display: none; flex-direction: column; gap: 4px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+  border-radius: 9px; width: 38px; height: 34px;
+  align-items: center; justify-content: center; cursor: pointer; flex: none;
+}
+.tn-burger span { width: 16px; height: 2px; background: #E7E0D2; border-radius: 2px; }
+
+/* The old sidebar is gone */
+aside[class*="w-[18%]"] { display: none !important; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1500px) {
+  .tn-link { padding: 0 10px; font-size: 0.7812rem; }
+  .tn-ico { display: none; }
+}
+@media (max-width: 1150px) {
+  .tn-burger { display: flex; order: 3; }
+  .tn-nav {
+    position: absolute; top: 58px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 2px; height: auto;
+    background: #1C1811; border-bottom: 1px solid rgba(255,255,255,.10);
+    padding: 8px; max-height: 0; overflow: hidden;
+    box-shadow: 0 18px 32px -16px rgba(0,0,0,.8);
+    transition: max-height .2s ease;
+  }
+  .tn-nav.is-open { max-height: 72vh; overflow-y: auto; }
+  .tn-item { width: 100%; height: auto; }
+  .tn-link { width: 100%; height: 40px; }
+  .tn-sub {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    background: transparent; border: 0; box-shadow: none;
+    border-left: 2px solid rgba(233,185,73,.35); border-radius: 0;
+    margin: 2px 0 4px 18px; padding: 0 0 0 8px;
+    max-height: 0; overflow: hidden; transition: max-height .18s ease;
+  }
+  .tn-item.has-sub.is-open .tn-sub { max-height: 420px; }
+}
+@media (max-width: 560px) {
+  .tn-name { display: none; }
+  .tn-inner { gap: 10px; padding: 0 12px; }
+}

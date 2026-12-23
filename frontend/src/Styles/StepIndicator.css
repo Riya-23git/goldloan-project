@@ -1,0 +1,153 @@
+/* General Styling */
+.step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 30px 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  color: var(--primary-color);
+  font-weight: 600;
+  border:2px solid var(--primary-color);
+  border-radius: 50%;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+
+.step.completed .step-number {
+  background: var(--lsuccess);
+  color: var(--success);
+  font-weight: 600;
+  border:2px solid var(--success);
+}
+
+.step.active .step-number {
+  background: var(--primary-color);
+  transform: scale(1.2); /* Slightly enlarge the active step */
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.8); /* Glow effect for active step */
+  animation: pulse 1.5s infinite; /* Pulsating glow animation */
+  color: var(--white);
+  font-weight: 600;
+}
+
+.step-line {
+  width: 2px;
+  height: 30px;
+  background-color: var(--ds-line-6); /* Default gray color for lines */
+  margin-top: 5px;
+  transition: all 0.3s ease;
+}
+
+.step.completed + .step .step-line {
+  background-color: #d4af37; /* Gold color for completed lines */
+}
+
+/* Pulse Animation for Active Step */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.6);
+  }
+}
+
+/* Hover Effect (Optional) */
+.step-number:hover {
+  transform: scale(1.1); /* Slightly enlarge on hover */
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.6); /* Glow effect on hover */
+}
+.Steps-Left{
+  height: auto;
+  min-height: 100vh;
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.Steps-Label-Head{
+  padding: 30px 0;
+}
+
+.Steps-Label-Head >p {
+  margin: 0;
+  font-weight: 700;
+  padding: 5px 0;
+}
+.Steps-Label-sm{
+  text-align: center;
+}
+.Steps-Label{
+  color: var(--secondary-color);
+  font-size: var(--xxlfont);
+}
+.step-indicator-main{
+  display: flex;
+}
+
+.step-indicator-1{
+  display: flex;
+  flex-direction: column;
+  padding: 13px 20px;
+  justify-content: space-between;
+  height:85%;
+  /* margin: 30px 0 ; */
+  margin-top: 40px;
+} 
+
+
+  
+
+.steps{
+  color: var(--lwhite);
+  font-weight: 600;
+}
+
+.steps.active {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.steps.completed {
+color: var(--success);
+font-weight: 600;
+}
+  
+.step-line {
+  width: 2px;
+  height: 50px;
+  background: var(--lwhite);
+  margin: 0 5px;
+  transition: all 0.3s ease;
+}
+  
+.step.completed .step-line {
+  background:  var(--success);
+}
+.stepwithlabel{
+  display: flex;
+}

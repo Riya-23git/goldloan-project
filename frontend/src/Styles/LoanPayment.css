@@ -1,0 +1,772 @@
+/* === Base Layout === */
+
+.customer-select-grps {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: -15px;
+  flex-wrap: wrap;
+}
+
+/* Search input */
+.search-customer {
+  flex: 1;
+  min-width: 240px;
+}
+
+.customer-search-box {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ds-line-2);
+  background: var(--ds-subtle-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.customer-search-box:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+
+/* Phone & Aadhaar buttons */
+.customer-select-grp {
+  min-width: 160px;
+}
+
+.customer-select {
+  height: 42px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--ds-subtle-2);
+  border: 1px solid var(--ds-line-2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.customer-select:hover {
+  background: #eef2ff;
+  border-color: #6366f1;
+}
+
+.phone-number-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .customer-select-grps {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .customer-select-grp,
+  .search-customer {
+    width: 100%;
+  }
+}
+
+
+/* ===== MODAL OVERLAY ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55); /* dark background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* ===== MODAL BOX ===== */
+.modal-content-large {
+  background: var(--ds-surface);
+  width: 92%;
+  max-width: 1100px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 16px;
+  position: relative;
+  animation: modalFadeIn 0.25s ease-in-out;
+}
+
+/* ===== CLOSE BUTTON ===== */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: #e11d48; /* red */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.125rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  background: #be123c;
+}
+
+/* ===== OPTIONAL: LOAN DETAILS CONTAINER ===== */
+.LoanDetailsRight {
+  width: 100%;
+}
+
+.LoanDetailsRight-Group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .modal-content-large {
+    width: 96%;
+    padding: 12px;
+    max-height: 92vh;
+  }
+}
+
+.LoanDetailsPage {
+  display: flex;
+  height: 100vh;
+}
+
+.Loan-Content {
+  width: 83%;
+}
+
+.LoanDetailsMain {
+  width: 100%;
+  height: 83vh;
+  display: flex;
+  justify-content: space-around;
+}
+
+.divider {
+  background-color: var(--lwhite);
+  width: 99.9%;
+  height: 1px;
+  border: 1px solid var(--lwhite);
+}
+
+/* === Left Panel (Loan List) === */
+.LoanDetails-Left {
+  /* border: 6px solid blue; */
+  border: 1px solid var(--lwhite);
+  border-radius: 20px;
+  width: 85% !important;
+  height: 104% !important;
+  margin: 7px 0;
+}
+
+.LoanDetails-Left-Header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0px;
+}
+
+.Loan-SearchMain {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.Loan-SearchBox {
+  width: 200px;
+  height: 40px;
+  border: 2px solid var(--lwhite);
+  padding: 0 6px;
+  border-radius: 10px;
+  box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+  outline: none;
+  font-size: var(--mfont);
+  font-weight: 500;
+  color: var(--primary-color);
+  background-color: var(--tertiary-color);
+}
+
+.Loan-SearchIcon {
+  width: 40px;
+  height: 42px;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 15px;
+  margin: 0 5px;
+}
+
+.Add-Loan-Btn {
+  height: 40px;
+  width: auto;
+  padding: 3px 10px;
+  background-color: var(--primary-color);
+  border-radius: 10px;
+  font-size: var(--mfont);
+  font-weight: 600;
+  border: none;
+  color: var(--white);
+  margin: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.Add-Loan-Btn:hover {
+  background-color: var(--white);
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  transform: translateY(-3px);
+}
+
+.bi-search {
+  font-size: 0.9375rem;
+  color: var(--white);
+}
+
+.bi-plus {
+  font-size: 1.5625rem;
+  padding-left: 10px;
+}
+
+.LoanDetails-Group {
+  margin: 0 10px;
+  height: 85%;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background-color: var(--tertiary-color);
+  border: none;
+  border-radius: 10px;
+}
+
+/* Loan List Item */
+.Loan-List {
+  display: flex;
+  width: 100%;
+  background-color: var(--white);
+  border: none;
+  border-radius: 5px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+  margin: 3px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.Loan-List:hover {
+  transform: translateY(-2px);
+  border: 2px solid var(--tertiary-color);
+  background-color: #f8f9fa;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.List-Id {
+  width: 10%;
+  padding: 0 10px;
+  margin: 10px auto;
+}
+
+.List-name {
+  font-size: var(--mfont);
+  color: var(--secondary-color);
+  font-weight: 600;
+  width: 20% !important;
+}
+
+.List-approveddate {
+  width: 20%;
+}
+
+.List-pending {
+  font-size: var(--mfont);
+  color: var(--primary-color);
+  font-weight: 500;
+  margin: 0 20px;
+  width: 20%;
+  text-align: start;
+}
+
+.List-Buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.List-Buttons .badge {
+  font-size: 0.82rem;
+}
+
+.Loan-List-PayIcon {
+  width: 50px;
+  height: 30px;
+  font-size: 0.9375rem;
+  background-color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  color: var(--white);
+  margin: 0 5px;
+  outline: none;
+}
+
+.Loan-List-CloseIcon {
+  width: 150px;
+  height: 30px;
+  font-size: 0.9375rem;
+  background-color: var(--secondary-color);
+  border: 1px solid var(--white);
+  border-radius: 8px;
+  color: var(--white);
+  margin: 0 5px;
+  outline: none;
+}
+
+.Loan-List-CloseBtns {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  left: 80px;
+}
+
+/* === Right Panel (Loan Details) === */
+.LoanDetailsRight {
+  width: 25%;
+  height: 95%;
+  display: flex;
+  overflow-y: scroll;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid var(--primary-color);
+  border-radius: 20px;
+  margin: 10px;
+}
+
+.LoanDetailsRight-Group {
+  height: auto;
+}
+
+.LoanDetailsRight-Header {
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin: 20px 0;
+}
+
+.Loan-Name-Label {
+  font-size: var(--lgfont);
+  font-weight: 700;
+  margin: 0;
+}
+
+.LoanDetailsRight-Info {
+  margin: 30px 10px;
+}
+
+.Loan-Info-Label {
+  font-size: var(--mfont);
+  font-weight: 600;
+  color: var(--secondary-color);
+  margin: 0;
+  padding: 10px;
+}
+
+.Details-Group {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.Details-Label {
+  font-size: var(--mfont);
+  margin: 0;
+  font-weight: 500;
+  color: black;
+  opacity: 0.5;
+  max-width: 125px;
+}
+
+.Details-Info {
+  font-size: var(--mfont);
+  margin: 0;
+  font-weight: 600;
+  color: black;
+  padding-left: px;
+}
+
+.LoanDetailsRight-Footer {
+  padding: 10px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.Loan-Pay {
+  padding: 10px 20px;
+  background-color: var(--lwarning);
+  border: 2px solid var(--warning);
+  border-radius: 20px;
+  color: var(--warning);
+  font-size: var(--mfont);
+  font-weight: 600;
+  width: 40%;
+}
+
+.Loan-Close {
+  padding: 10px 20px;
+  background-color: var(--lfailed);
+  border: 2px solid var(--failed);
+  border-radius: 20px;
+  color: var(--failed);
+  font-size: var(--mfont);
+  font-weight: 600;
+  width: 40%;
+}
+
+/* Loan History */
+.Loan-History {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background-color: white;
+  padding: 10px 0;
+}
+
+.Loan-History-list {
+  width: 45%;
+  padding: 5px 10px;
+  font-size: var(--mfont);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.Loan-History-li-p {
+  padding: 5px;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.Loan-History-li-i-e {
+  color: var(--warning);
+  margin: 5px 10px;
+}
+
+.Loan-History-li-i-d {
+  color: var(--failed);
+  margin: 5px 10px;
+}
+
+/* === Payment Form === */
+.LoanPaymentFormDiv1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.payment-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.payment-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.payment-inputs {
+  width: 45%;
+  height: 35px;
+  border-radius: 10px;
+  border: 1px solid var(--primary-color);
+  margin: 5px 0;
+  background-color: var(--tertiary-color);
+  outline: none;
+  font-size: var(--mfont);
+}
+
+.principal-input {
+  border: 1.5px solid #d4a017;
+  background-color: #fffaf0;
+}
+
+.LoanPaymentLabel,
+.PaymentHistoryLabel {
+  font-weight: 600;
+  margin: 0;
+}
+
+.LoanPaymentPayBtn {
+  padding: 5px 15px;
+  background-color: var(--success);
+  border: 2px solid var(--success);
+  border-radius: 20px;
+  color: var(--white);
+  font-size: var(--mfont);
+  font-weight: 600;
+  margin: 5px 40%;
+}
+
+/* Approval Status */
+.Loan-aprove-status {
+  color: var(--warning);
+  background-color: var(--lwarning);
+  padding: 5px 10px;
+  border: none;
+  font-size: var(--smfont);
+  margin: 0 10px;
+  border-radius: 8px;
+}
+
+.approval-inputs {
+  width: 100%;
+  height: 55px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--primary-color);
+  margin: 5px 0;
+  background-color: var(--tertiary-color);
+  outline: none;
+  font-size: var(--mfont) !important;
+}
+
+.pay-list {
+  font-size: var(--mfont);
+}
+
+/* === Utility & Misc === */
+.NullLoans {
+  text-align: center;
+  font-size: var(--lgfont);
+  font-weight: 600;
+}
+
+.ELink {
+  color: var(--warning);
+}
+
+.DLink {
+  color: var(--failed);
+}
+
+.showmore,
+.showmore-icon {
+  opacity: 0.5;
+  padding: 5px;
+  margin: 0;
+}
+
+/* === Modal === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content,
+.modal-content1 {
+  background-color: var(--ds-line-5);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  position: relative;
+}
+
+.modal-content1 {
+  width: 450px !important;
+  height: 270px !important;
+}
+
+.modal-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.close-btn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 4px 10px;
+  font-size: 1.125rem;
+  cursor: pointer;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+
+/* === Customer Search Dropdown === */
+.search-customer {
+  margin-bottom: 10px;
+}
+
+.customer-search-box {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d4cbcb;
+  border-radius: 15px;
+}
+
+.customer-number {
+  list-style: none;
+  padding: 0;
+}
+
+.customer-number-each {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #241e1e4f;
+}
+
+.customer-number-each:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* === Animations === */
+@keyframes pulseExpand {
+  0% {
+    width: 0;
+    opacity: 0.7;
+  }
+  70% {
+    width: 60px;
+    opacity: 1;
+  }
+  100% {
+    width: 50px;
+    opacity: 1;
+  }
+}
+
+.animate-pulse-expand {
+  animation: pulseExpand 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+/* === Responsive Design === */
+@media only screen and (max-width: 1300px) {
+  .Loan-Content {
+    width: 100%;
+  }
+}
+
+@media only screen and (max-width: 1100px) {
+  .List-name {
+    display: none;
+  }
+  .LoanDetails-Left {
+    width: 65%;
+  }
+  .LoanDetailsRight {
+    width: 30%;
+  }
+}
+
+@media only screen and (max-width: 950px) {
+  .List-approveddate {
+    display: none;
+  }
+  .LoanDetails-Left {
+    width: 60%;
+  }
+  .LoanDetailsRight {
+    width: 35%;
+  }
+}
+
+@media only screen and (max-width: 750px) {
+  .LoanDetailsMain {
+    flex-wrap: wrap;
+  }
+  .LoanDetails-Left {
+    width: 100%;
+    height: 300px;
+  }
+  .LoanDetailsRight {
+    width: 100%;
+  }
+  .LoanDetails-Group {
+    margin: 0 5px;
+    height: 75%;
+  }
+}
+
+@media only screen and (max-width: 450px) {
+  .List-Id,
+  .List-name,
+  .List-approveddate,
+  .List-pending {
+    font-size: var(--smfont);
+    width: 20%;
+  }
+  .Loan-List-PayIcon,
+  .closure-list {
+    font-size: var(--smfont);
+  }
+  .Loan-List-PayIcon {
+    display: none;
+  }
+}
+
+.payment-total-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  padding: 10px 12px;
+  background-color: #f7f9fc;
+  border: 1px solid #dce1eb;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.payment-total-label {
+  color: #555;
+}
+
+.payment-total-value {
+  color: #1a7f37;
+  font-size: 1rem;
+}

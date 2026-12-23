@@ -1,0 +1,10 @@
+{
+    "1": [
+      {"name":"Theni","address":"123 Main Street","city":"Theni","state":"Tamil Nadu","pincode":"625531"},
+      {"name":"Madurai","address":"456 MG Road","city":"Madurai","state":"Tamil Nadu","pincode":"634531"}
+    ],
+    "2": [
+      {"name":"Chennai","address":"789 Anna Salai","city":"Chennai","state":"Tamil Nadu","pincode":"600001"}
+    ]
+  }
+  

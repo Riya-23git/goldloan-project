@@ -1,0 +1,461 @@
+/* ===========================================================================
+   LOAN RENEWAL
+   ===========================================================================
+
+   A COMPARISON, NOT A FORM
+
+     A renewal is a decision between two states: the loan as it stands, and the
+     loan as it will be. Laying it out as one long form hid that entirely — the
+     old screen asked for the customer's name and Aadhaar on a renewal of a
+     loan the system already held both for, and never showed what the renewal
+     would cost or change.
+
+     Left is read from the server and cannot be edited. Right is the only part
+     that is a decision. The arrow between them is doing real work: it says
+     which way the change runs.
+
+   THE TOTAL IS THE POINT
+
+     "To collect today" sits inside the new-term column, broken into its parts,
+     because a clerk has to explain that figure to someone standing in front of
+     them. A total with no breakdown gets argued with.
+
+   SCOPED
+     Everything under `.rn`.
+   =========================================================================== */
+
+.rn {
+  --g-500:#C9973D; --g-600:#A97826; --g-700:#8A611F; --g-w:#FBF3DE;
+  --maroon:#5E1224;
+  --page:#F7F6F3; --card:#FFFFFF;
+  --line:#E9E5DC; --line-2:#DBD5C8;
+  --ink:#1A1714; --ink-2:#5C5348; --ink-3:#787064;
+  --red:#B03A3E; --red-2:#8E2C30; --red-w:#FBEEEE;
+  --grn:#1E7A46; --grn-2:#176036; --grn-w:#EFF7F1;
+  --amb:#9A6B12; --amb-w:#FDF6E7;
+  --blu:#2A4FC4;
+  --ease:cubic-bezier(.16,1,.3,1);
+
+  padding:26px 30px 64px; min-height:100%;
+  background:var(--page); color:var(--ink);
+  flex-shrink:0;   /* .Loan-Content is a fixed-height flex column — layout.css */
+}
+.rn-shell { background:var(--page, #F7F6F3); }
+.rn-wrap { max-width:1120px; margin:0 auto; }
+
+.rn-eyebrow {
+  display:block; font-size:.5625rem; font-weight:800; letter-spacing:.14em;
+  text-transform:uppercase; margin-bottom:5px;
+}
+
+/* ── Head ────────────────────────────────────────────────────────────────── */
+.rn-head { display:flex; align-items:flex-start; gap:16px; margin-bottom:18px; }
+.rn-back {
+  height:36px; padding:0 14px; font:inherit; font-size:.75rem; font-weight:650;
+  color:var(--ink-2); background:var(--card); cursor:pointer;
+  border:1px solid var(--line-2); border-radius:9px; flex-shrink:0;
+}
+.rn-back:hover { background:var(--page); }
+.rn-head h1 { margin:0 0 4px; font-size:1.375rem; font-weight:700; letter-spacing:-.025em; }
+.rn-head p { margin:0; font-size:.8125rem; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+
+.rn-note {
+  margin:0 0 16px; padding:13px 15px; font-size:.8125rem; line-height:1.6;
+  border-radius:10px; border-left:3px solid;
+}
+.rn-note strong { display:block; margin-bottom:3px; }
+.rn-note.is-warn { background:var(--amb-w); border-color:var(--amb); }
+.rn-note.is-bad  { background:var(--red-w); border-color:var(--red); }
+
+/* ── The comparison ──────────────────────────────────────────────────────── */
+.rn-compare {
+  display:grid; grid-template-columns:1fr 44px 1.25fr;
+  align-items:start; gap:0;
+}
+.rn-arrow {
+  align-self:center; text-align:center; font-size:1.5rem;
+  color:var(--line-2); user-select:none;
+}
+
+.rn-col {
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 1px 2px rgba(26,23,20,.03), 0 12px 28px -20px rgba(26,23,20,.14);
+  overflow:hidden;
+}
+.rn-col > header { padding:16px 20px 14px; border-bottom:1px solid var(--line); }
+.rn-col h2 { margin:0; font-size:.9375rem; font-weight:700; letter-spacing:-.015em; }
+
+/* The old term is visibly settled — muted, and clearly not editable. */
+.rn-col.is-old { background:#FBFAF7; }
+.rn-col.is-old > header { background:var(--page); }
+.rn-col.is-old .rn-eyebrow { color:var(--ink-3); }
+.rn-col.is-old h2 { color:var(--ink-2); }
+
+.rn-col.is-new > header {
+  background:linear-gradient(180deg,var(--g-w),#FFFDF8);
+  border-bottom-color:var(--line-2);
+}
+.rn-col.is-new .rn-eyebrow { color:var(--g-700); }
+
+.rn-col dl { margin:0; padding:16px 20px; display:grid; gap:13px; }
+.rn-col dt {
+  font-size:.5625rem; font-weight:800; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:2px;
+}
+.rn-col dd {
+  margin:0; font-size:.9375rem; font-weight:650;
+  font-variant-numeric:tabular-nums;
+}
+.rn-col dd.is-key { font-size:1.25rem; font-weight:750; color:var(--ink); }
+.rn-col dd.is-bad { color:var(--red); }
+.rn-col dd em {
+  font-style:normal; font-size:.6875rem; font-weight:500; color:var(--ink-3);
+}
+
+.rn-src {
+  margin:0; padding:11px 20px; font-size:.625rem; color:var(--ink-3);
+  background:var(--page); border-top:1px solid var(--line);
+}
+
+/* ── The editable side ───────────────────────────────────────────────────── */
+.rn-col.is-new form { padding:18px 20px 20px; }
+.rn-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin-bottom:16px; }
+.rn-field { display:flex; flex-direction:column; }
+.rn-field label {
+  font-size:.5625rem; font-weight:800; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:6px;
+}
+.rn-input {
+  width:100%; height:44px; padding:0 13px; font:inherit; font-size:.9375rem;
+  color:var(--ink); background:var(--page);
+  border:1px solid var(--line-2); border-radius:9px;
+  font-variant-numeric:tabular-nums;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.rn-input:focus {
+  outline:none; background:var(--card); border-color:var(--g-500);
+  box-shadow:0 0 0 3px rgba(201,151,61,.14);
+}
+
+.rn-check {
+  display:flex; gap:11px; align-items:flex-start; cursor:pointer;
+  padding:12px 14px; margin-bottom:16px;
+  background:var(--page); border:1px solid var(--line); border-radius:10px;
+}
+.rn-check input { margin-top:2px; width:16px; height:16px; flex-shrink:0; accent-color:var(--g-600); }
+.rn-check b { display:block; font-size:.8125rem; font-weight:650; }
+.rn-check em {
+  display:block; margin-top:2px; font-style:normal;
+  font-size:.6875rem; line-height:1.5; color:var(--ink-3);
+}
+
+.rn-derived {
+  display:grid !important; grid-template-columns:1fr 1fr; gap:13px;
+  padding:14px 15px !important; margin-bottom:16px !important;
+  background:var(--page); border-radius:10px;
+}
+
+/* ── The total ───────────────────────────────────────────────────────────── */
+.rn-total {
+  padding:18px 20px; margin-bottom:16px; border-radius:12px;
+  background:linear-gradient(165deg,#1E212A,#0F1115);
+  color:rgba(244,240,230,.95);
+}
+.rn-total .rn-eyebrow { color:rgba(244,240,230,.45); }
+.rn-total > strong {
+  display:block; font-size:2rem; font-weight:700; letter-spacing:-.03em;
+  line-height:1; color:#5FCB8E; font-variant-numeric:tabular-nums;
+}
+.rn-total ul {
+  list-style:none; margin:16px 0 0; padding:14px 0 0;
+  border-top:1px solid rgba(244,240,230,.1); display:grid; gap:8px;
+}
+.rn-total li {
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-size:.75rem; color:rgba(244,240,230,.62);
+}
+.rn-total li b { font-weight:650; color:rgba(244,240,230,.94); font-variant-numeric:tabular-nums; }
+.rn-total li.is-late b { color:#E88A8D; }
+.rn-carry {
+  margin:14px 0 0; padding-top:12px; font-size:.6875rem;
+  color:rgba(244,240,230,.5); border-top:1px solid rgba(244,240,230,.1);
+  font-variant-numeric:tabular-nums;
+}
+
+.rn-submit {
+  width:100%; height:52px; font:inherit; font-size:.9375rem; font-weight:700;
+  color:#FFFDF7; cursor:pointer;
+  background:linear-gradient(180deg,var(--g-500),var(--g-600));
+  border:1px solid var(--g-700); border-radius:11px;
+  box-shadow:0 2px 10px -3px rgba(138,97,31,.45);
+  transition:transform .16s var(--ease), filter .16s, opacity .16s;
+}
+.rn-submit:hover:not(:disabled) { transform:translateY(-1px); filter:brightness(1.07); }
+.rn-submit:disabled { opacity:.45; cursor:not-allowed; }
+.rn-submit:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+.rn-guard {
+  margin:10px 0 0; font-size:.625rem; line-height:1.6;
+  color:var(--ink-3); text-align:center;
+}
+
+/* ── Loading / empty ─────────────────────────────────────────────────────── */
+.rn-skel-page { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.rn-skel {
+  height:340px; border-radius:14px;
+  background:linear-gradient(90deg,#F0EDE6 25%,#E7E2D8 50%,#F0EDE6 75%);
+  background-size:200% 100%; animation:rn-shim 1.4s ease-in-out infinite;
+}
+@keyframes rn-shim { to { background-position:-200% 0 } }
+
+.rn-empty {
+  padding:72px 24px; text-align:center; max-width:520px; margin:0 auto;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+}
+.rn-empty h2 { margin:0 0 6px; font-size:1.0625rem; font-weight:650; }
+.rn-empty p { margin:0 0 20px; font-size:.8125rem; color:var(--ink-3); }
+.rn-btn {
+  height:42px; padding:0 20px; font:inherit; font-size:.8125rem; font-weight:650;
+  color:var(--ink-2); background:var(--card); cursor:pointer;
+  border:1px solid var(--line-2); border-radius:9px;
+}
+.rn-btn:hover { background:var(--page); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rn-skel { animation:none; }
+  .rn-submit, .rn-input { transition:none; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width:1000px) {
+  .rn-compare { grid-template-columns:1fr; gap:14px; }
+  /* The arrow turns downward when the columns stack. */
+  .rn-arrow { transform:rotate(90deg); }
+  .rn-skel-page { grid-template-columns:1fr; }
+}
+@media (max-width:640px) {
+  .rn { padding:16px; }
+  .rn-grid, .rn-derived { grid-template-columns:1fr; }
+  .rn-head { flex-wrap:wrap; }
+  .rn-total > strong { font-size:1.625rem; }
+}
+
+/* ── Pledged gold, with release toggles ─────────────────────────────────────
+   Releasing a piece takes its value out of the security, so the LTV above
+   recalculates as soon as one is toggled. A released row is struck through
+   rather than removed — the clerk needs to see what is going back. */
+.rn-gold { padding:0 20px 16px; }
+.rn-gold .rn-eyebrow { color:var(--ink-3); margin-bottom:9px; }
+.rn-gold ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.rn-gold li {
+  display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:10px;
+  padding:9px 11px; background:var(--card);
+  border:1px solid var(--line); border-radius:9px;
+}
+.rn-gold li b { font-size:.8125rem; font-weight:650; display:block; }
+.rn-gold li em {
+  font-style:normal; font-size:.625rem; color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.rn-gold-v { font-size:.8125rem; font-variant-numeric:tabular-nums; color:var(--g-700); }
+.rn-gold li.is-out { opacity:.5; }
+.rn-gold li.is-out b:first-child, .rn-gold li.is-out .rn-gold-v { text-decoration:line-through; }
+.rn-gold-none { margin:0; font-size:.75rem; color:var(--red); }
+
+.rn-rel {
+  height:28px; padding:0 11px; font:inherit; font-size:.6875rem; font-weight:650;
+  color:var(--ink-3); background:transparent; cursor:pointer;
+  border:1px solid var(--line-2); border-radius:7px; white-space:nowrap;
+}
+.rn-rel:hover { background:var(--page); color:var(--ink); }
+.rn-rel.is-on { color:var(--grn); border-color:#CBE5D6; background:var(--grn-w); }
+
+/* ── Additional gold ─────────────────────────────────────────────────────── */
+.rn-add {
+  padding:13px 14px; margin-bottom:16px;
+  background:var(--page); border:1px solid var(--line); border-radius:10px;
+}
+.rn-add-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.rn-add-row {
+  display:grid; grid-template-columns:1.4fr .8fr 1fr 34px; gap:7px; margin-top:9px;
+}
+.rn-add-row .rn-input { height:38px; font-size:.8125rem; }
+
+.rn-btn.is-sm { height:30px; padding:0 12px; font-size:.6875rem; }
+.rn-btn.is-danger { color:var(--red); border-color:#E8C4C5; }
+.rn-btn.is-danger:hover { background:var(--red-w); }
+
+/* Money going OUT rather than in — a top-up is the bank paying the customer. */
+.rn-total > strong.is-out { color:#E4B95C; }
+.rn-total li.is-out b { color:#E4B95C; }
+
+/* ── Scheme detail ──────────────────────────────────────────────────────────
+   A scheme name alone tells a clerk nothing. Choosing one decides what the
+   customer pays for a year, so the bands are shown at the moment of choosing
+   and the applicable row is marked — it is the only one that will be charged. */
+.rn-scheme {
+  margin-top:11px; padding:12px 13px;
+  background:var(--page); border:1px solid var(--line); border-radius:10px;
+}
+.rn-scheme-head { display:flex; align-items:baseline; gap:9px; margin-bottom:9px; }
+.rn-scheme-head b { font-size:.8125rem; font-weight:700; }
+.rn-scheme-head em { font-style:normal; font-size:.625rem; color:var(--ink-3); }
+.rn-scheme table { width:100%; border-collapse:collapse; }
+.rn-scheme th {
+  text-align:left; padding:0 8px 6px; font-size:.5625rem; font-weight:800;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3);
+  border-bottom:1px solid var(--line);
+}
+.rn-scheme td {
+  padding:7px 8px; font-size:.75rem; border-bottom:1px solid #F2EFE9;
+  font-variant-numeric:tabular-nums;
+}
+.rn-scheme .r { text-align:right; }
+.rn-scheme tr:last-child td { border-bottom:none; }
+.rn-scheme tr.is-on td { background:var(--g-w); font-weight:650; }
+.rn-tag {
+  padding:1px 7px; font-size:.5625rem; font-weight:700; border-radius:99px;
+  color:var(--g-700); background:var(--card); border:1px solid var(--g-500);
+}
+.rn-scheme-note {
+  margin:10px 0 0; padding-top:9px; font-size:.6875rem; line-height:1.55;
+  color:var(--ink-2); border-top:1px solid var(--line);
+}
+.rn-scheme-warn {
+  margin:10px 0 0; padding:9px 11px; font-size:.6875rem; line-height:1.5;
+  color:var(--ink); background:var(--red-w);
+  border-left:3px solid var(--red); border-radius:8px;
+}
+
+/* ── A pledged piece, entered in full ───────────────────────────────────── */
+.rn-add-none { margin:10px 0 0; font-size:.6875rem; color:var(--ink-3); }
+.rn-piece {
+  margin-top:11px; padding:13px; background:var(--card);
+  border:1px solid var(--line-2); border-radius:10px;
+}
+.rn-piece-head {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:11px;
+}
+.rn-piece-head b { font-size:.75rem; font-weight:700; color:var(--ink-2); }
+.rn-piece-body { display:flex; gap:13px; align-items:flex-start; }
+
+/* The photograph is evidence, so it gets real estate rather than a file input
+   tucked at the end of a row. */
+.rn-photo {
+  position:relative; width:96px; height:96px; flex-shrink:0; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+  background:var(--page); border:2px dashed var(--line-2); border-radius:10px;
+  transition:border-color .15s, background .15s;
+}
+.rn-photo:hover { border-color:var(--g-500); background:var(--g-w); }
+.rn-photo img { width:100%; height:100%; object-fit:cover; }
+.rn-photo input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.rn-photo > span {
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  font-size:.625rem; font-weight:650; color:var(--ink-3);
+}
+.rn-photo > span b { font-size:1.25rem; font-weight:400; line-height:1; }
+
+.rn-piece-fields {
+  flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:9px; min-width:0;
+}
+.rn-piece-fields .rn-input { height:38px; font-size:.8125rem; }
+.rn-piece-fields label { font-size:.5rem; }
+
+.rn-piece-calc {
+  display:flex; gap:16px; align-items:baseline; flex-wrap:wrap;
+  margin-top:11px; padding:10px 12px;
+  background:var(--page); border-radius:8px;
+}
+.rn-piece-calc span { font-size:.6875rem; color:var(--ink-3); }
+.rn-piece-calc b { font-size:.8125rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+.rn-piece-calc em { display:block; font-style:normal; font-size:.5625rem; margin-top:1px; }
+.rn-piece-val { margin-left:auto; text-align:right; }
+.rn-piece-val b { color:var(--g-700); font-size:.9375rem; }
+.rn-piece-warn {
+  margin:9px 0 0; padding:8px 11px; font-size:.625rem;
+  color:var(--amb); background:var(--amb-w);
+  border-left:3px solid var(--amb); border-radius:7px;
+}
+
+/* ── Customer copy ──────────────────────────────────────────────────────── */
+.rn-copy-wrap { max-width:640px; margin:0 auto; }
+.rn-copy {
+  padding:28px 30px; background:var(--card);
+  border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 1px 2px rgba(26,23,20,.03), 0 16px 40px -24px rgba(26,23,20,.2);
+}
+.rn-copy > header {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+  padding-bottom:16px; margin-bottom:16px; border-bottom:2px solid var(--ink);
+}
+.rn-copy header b { display:block; font-size:1.125rem; font-weight:700; letter-spacing:-.02em; }
+.rn-copy header span { font-size:.8125rem; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+.rn-copy-date { font-size:.75rem !important; }
+.rn-copy-who { margin:0 0 20px; }
+.rn-copy-who b { font-size:1rem; font-weight:650; }
+.rn-copy-who em { font-style:normal; margin-left:10px; font-size:.8125rem; color:var(--ink-3); }
+
+.rn-copy-cols { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:20px; }
+.rn-copy-cols dl { display:grid; gap:9px; margin:9px 0 0; }
+.rn-copy-cols dt { font-size:.625rem; color:var(--ink-3); }
+.rn-copy-cols dd { margin:0; font-size:.875rem; font-variant-numeric:tabular-nums; }
+
+.rn-copy-money {
+  padding:16px 18px; margin-bottom:20px;
+  background:var(--page); border-radius:10px;
+}
+.rn-copy-money strong {
+  display:block; font-size:1.625rem; font-weight:750; letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+}
+.rn-copy-money ul {
+  list-style:none; margin:12px 0 0; padding:11px 0 0; display:grid; gap:6px;
+  border-top:1px solid var(--line);
+}
+.rn-copy-money li { display:flex; justify-content:space-between; font-size:.75rem; color:var(--ink-2); }
+.rn-copy-money li b { font-variant-numeric:tabular-nums; }
+
+.rn-copy-gold ul {
+  list-style:none; margin:9px 0 0; padding:0; display:grid; gap:6px;
+}
+.rn-copy-gold li {
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding:9px 11px; font-size:.8125rem;
+  background:var(--page); border-radius:8px;
+}
+.rn-copy-gold li b { font-variant-numeric:tabular-nums; }
+.rn-copy-gold li em { font-style:normal; font-size:.625rem; color:var(--g-700); margin-left:7px; }
+.rn-copy-gold ul.is-returned li { background:var(--grn-w); }
+
+.rn-copy-sign {
+  display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:44px;
+}
+.rn-copy-sign span {
+  padding-top:9px; font-size:.6875rem; color:var(--ink-3);
+  border-top:1px solid var(--ink-3);
+}
+.rn-copy-foot {
+  margin:22px 0 0; padding-top:14px; font-size:.6875rem; line-height:1.6;
+  color:var(--ink-3); border-top:1px solid var(--line);
+}
+.rn-copy-acts { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
+
+/* Print only the advice — the chrome around it is not part of the document. */
+@media print {
+  body * { visibility:hidden !important; }
+  #rn-print, #rn-print * { visibility:visible !important; }
+  #rn-print {
+    position:absolute; left:0; top:0; width:100%;
+    border:none !important; box-shadow:none !important; padding:0 !important;
+  }
+  .rn-copy-acts { display:none !important; }
+}
+
+@media (max-width:640px) {
+  .rn-piece-body { flex-direction:column; }
+  .rn-photo { width:100%; height:140px; }
+  .rn-piece-fields { grid-template-columns:1fr 1fr; }
+  .rn-copy-cols { grid-template-columns:1fr; gap:16px; }
+  .rn-copy { padding:20px 18px; }
+}

@@ -1,0 +1,134 @@
+/* Base styles */
+.loan-repayment-container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  min-height: 60px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover,
+.card.selected {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Selected card highlight (optional visual cue) */
+.card.selected::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: white;
+  opacity: 0.7;
+}
+
+/* Typography */
+.card-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 8px;
+}
+
+/* Gradient Backgrounds */
+.purple {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+}
+
+.blue {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+.red {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.orange {
+  background: linear-gradient(135deg, #ff9a9e, #fbc2eb);
+}
+
+/* Responsive: Mobile (default) */
+.cardrow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Small phones (portrait) */
+@media (max-width: 576px) {
+  .cardrow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 8px;
+    margin: 0 -8px !important;
+    justify-content: flex-start;
+  }
+
+  .cardrow > .col-12 {
+    flex: 0 0 auto;
+    width: 180px;
+  }
+
+  .card {
+    min-height: 50px;
+    margin: 8px 0;
+  }
+
+  .card-text {
+    font-size: 1rem;
+    padding: 0 6px;
+  }
+}
+
+/* Medium screens and up */
+@media (min-width: 577px) {
+  .cardrow {
+    padding: 0;
+  }
+
+  .card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Extra small tweak for very narrow screens */
+@media (max-width: 360px) {
+  .cardrow > .col-12 {
+    width: 160px;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* Hide scrollbar but keep functionality (optional) */
+.cardrow::-webkit-scrollbar {
+  display: none;
+}
+.cardrow {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

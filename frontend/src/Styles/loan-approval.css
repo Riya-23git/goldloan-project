@@ -1,0 +1,352 @@
+/* ===========================================================================
+   LOAN APPROVAL
+   ===========================================================================
+
+   A WORKSTATION, NOT A LIST
+
+     Approval is a queue task: work through a stack, decide each, move on. So
+     the layout is a fixed narrow queue on the left and the dossier on the
+     right — deliberately unlike the loan register (a browsing grid) and the
+     customer list (a comparison table). Three screens, three shapes, because
+     they are three different jobs.
+
+     The queue is `position:sticky` so it stays put while the dossier scrolls.
+     A manager clearing fifteen approvals should never lose their place.
+
+   THE HERO BAND
+
+     Two numbers decide this screen: what is being lent, and what the gold is
+     worth. They sit side by side on dark, with the ratio between them called
+     out — because the decision IS that ratio. The old screen showed neither.
+
+   COLOUR
+     Gold for the appraisal. Red for a breach or an overdue borrower. Amber for
+     something to check. Green only on the approve button, which is the one
+     genuinely affirmative action on the page.
+
+   THE GOLD BLOCK BUG THIS REPLACES
+     The old page had a container whose gold background filled the whole empty
+     area below the two rows — a coloured wrapper with no height constraint and
+     nothing in it. Nothing here can do that: the queue and dossier are grid
+     tracks with their own backgrounds, and the page background is paper.
+
+   SCOPED
+     Everything under `.apr`.
+   =========================================================================== */
+
+.apr {
+  --g-400:#CE9A3F; --g-500:#C9973D; --g-600:#A97826; --g-700:#8A611F;
+  --k-800:#161821; --k-900:#0F1115;
+  --p:#FDF8EE; --p-2:#F7EFDF; --p-3:#F1E7D3;
+  --card:#FFFFFF; --line:#EADFC6; --line-2:#DECFB0;
+  --ink:#1A1714; --ink-2:#5C5348; --ink-3:#787064;
+  --red:#B03A3E; --red-2:#8E2C30; --red-w:#FBEEEE;
+  --grn:#1E7A46; --grn-2:#176036; --grn-w:#EFF7F1;
+  --amb:#9A6B12; --amb-w:#FDF6E7;
+  --blu:#2A4FC4;
+  --r:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+
+  display:grid; grid-template-columns:290px 1fr; gap:18px; align-items:start;
+  padding:22px 26px 56px; min-height:100%;
+  background:
+    radial-gradient(900px 300px at 60% -8%, rgba(201,151,61,.06), transparent 62%),
+    var(--p);
+  color:var(--ink);
+  flex-shrink:0;   /* .Loan-Content is a fixed-height flex column — see layout.css */
+}
+.apr-shell { background:var(--p, #FDF8EE); }
+
+.apr-eyebrow {
+  display:block; font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.13em; margin-bottom:5px;
+}
+
+/* ── Queue ───────────────────────────────────────────────────────────────── */
+.apr-queue {
+  position:sticky; top:16px;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(26,23,20,.04), 0 12px 28px -18px rgba(26,23,20,.18);
+  overflow:hidden;
+}
+.apr-queue > header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px; background:linear-gradient(180deg,var(--k-800),var(--k-900));
+}
+.apr-queue > header span {
+  font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.13em; color:rgba(244,240,230,.5);
+}
+.apr-queue > header b {
+  font-size:1.25rem; font-weight:700; color:var(--g-400);
+  font-variant-numeric:tabular-nums;
+}
+
+.apr-queue-list { list-style:none; margin:0; padding:6px; max-height:calc(100dvh - 190px); overflow-y:auto; }
+.apr-queue-list li + li { margin-top:3px; }
+.apr-queue-list button {
+  display:flex; align-items:center; gap:10px; width:100%;
+  padding:10px 11px; text-align:left; font:inherit; cursor:pointer;
+  background:transparent; border:1px solid transparent; border-radius:9px;
+  transition:background .15s, border-color .15s;
+}
+.apr-queue-list button:hover { background:var(--p-2); }
+.apr-queue-list button.is-on {
+  background:var(--p-2); border-color:var(--g-500);
+  box-shadow:inset 3px 0 0 var(--g-500);
+}
+.apr-queue-list button:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+
+.apr-q-n {
+  width:22px; height:22px; flex-shrink:0; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.625rem; font-weight:700; color:var(--ink-3);
+  background:var(--p-3); font-variant-numeric:tabular-nums;
+}
+.apr .is-on .apr-q-n { background:var(--g-500); color:#FFFDF7; }
+.apr-q-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.apr-q-body strong {
+  font-size:.8125rem; font-weight:650;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.apr-q-body em {
+  font-style:normal; font-size:.625rem; color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.apr-q-amt {
+  font-size:.75rem; font-weight:700; flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+}
+
+.apr-queue-clear { margin:0; padding:26px 18px; text-align:center; font-size:.75rem; color:var(--ink-3); }
+.apr-queue-clear strong { display:block; color:var(--grn); margin-bottom:4px; font-size:.8125rem; }
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+.apr-main { min-width:0; }
+
+.apr-hero {
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  flex-wrap:wrap; padding:22px 26px; margin-bottom:14px;
+  border-radius:var(--r); color:rgba(244,240,230,.95);
+  background:
+    radial-gradient(500px 180px at 12% 0%, rgba(201,151,61,.12), transparent 70%),
+    linear-gradient(180deg,var(--k-800),var(--k-900));
+  box-shadow:0 20px 54px -22px rgba(15,17,21,.5);
+}
+.apr-hero .apr-eyebrow { color:rgba(244,240,230,.45); }
+.apr-hero-amt {
+  display:block; font-size:2.5rem; font-weight:650; letter-spacing:-.035em;
+  line-height:1; font-variant-numeric:tabular-nums;
+}
+.apr-hero-sub { display:block; margin-top:9px; font-size:.8125rem; color:rgba(244,240,230,.55); }
+
+.apr-hero-r { display:flex; gap:26px; align-items:flex-start; }
+.apr-hero-r strong {
+  font-size:1.375rem; font-weight:650; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.apr-hero-r .is-gold { color:var(--g-400); }
+
+.apr-ltv { padding-left:26px; border-left:1px solid rgba(222,184,100,.2); }
+.apr-ltv em {
+  display:block; font-style:normal; font-size:.625rem;
+  color:rgba(244,240,230,.4); margin-top:3px; font-variant-numeric:tabular-nums;
+}
+.apr-ltv.is-ok   strong { color:#5FCB8E; }
+.apr-ltv.is-warn strong { color:#E4B95C; }
+.apr-ltv.is-bad  strong { color:#E88A8D; }
+
+/* ── Alerts ──────────────────────────────────────────────────────────────── */
+.apr-alert {
+  margin:0 0 10px; padding:12px 15px; font-size:.8125rem; line-height:1.55;
+  border-radius:10px; border-left:3px solid;
+}
+.apr-alert strong { font-weight:700; }
+.apr-alert.is-bad  { background:var(--red-w); border-color:var(--red); color:var(--ink); }
+.apr-alert.is-warn { background:var(--amb-w); border-color:var(--amb); color:var(--ink); }
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.apr-cols { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; margin:14px 0; }
+
+.apr-card {
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(26,23,20,.03), 0 10px 24px -16px rgba(26,23,20,.14);
+  overflow:hidden;
+}
+.apr-card > header {
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  padding:14px 18px; background:var(--p-2); border-bottom:1px solid var(--line);
+}
+.apr-card > header.is-mid { border-top:1px solid var(--line); }
+.apr-card h2 { margin:0; font-size:.8125rem; font-weight:700; letter-spacing:-.005em; }
+.apr-card > header span { font-size:.6875rem; color:var(--ink-3); font-weight:600; }
+
+.apr-items { width:100%; border-collapse:collapse; }
+.apr-items th {
+  text-align:left; padding:9px 14px; font-size:.5625rem; font-weight:800;
+  text-transform:uppercase; letter-spacing:.11em; color:var(--ink-3);
+  border-bottom:1px solid var(--line);
+}
+.apr-items td { padding:11px 14px; font-size:.8125rem; border-bottom:1px solid var(--p-3); }
+.apr-items .r { text-align:right; font-variant-numeric:tabular-nums; }
+.apr-items tbody tr:last-child td { border-bottom:none; }
+.apr-items .is-gold { color:var(--g-700); font-weight:650; }
+.apr-items tfoot td {
+  padding:11px 14px; font-size:.8125rem; font-weight:700;
+  background:var(--p-2); border-top:2px solid var(--line-2);
+  font-variant-numeric:tabular-nums;
+}
+.apr-hm {
+  display:inline-block; margin-left:7px; padding:1px 6px; font-style:normal;
+  font-size:.5625rem; font-weight:700; color:var(--g-700);
+  background:var(--p-2); border:1px solid var(--line); border-radius:4px;
+}
+.apr-none { padding:22px !important; text-align:center; color:var(--red); font-size:.75rem; }
+
+.apr-dl { display:grid; grid-template-columns:1fr 1fr; gap:13px 16px; margin:0; padding:16px 18px; }
+.apr-dl .is-wide { grid-column:1 / -1; }
+.apr-dl dt {
+  font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.11em; color:var(--ink-3); margin-bottom:3px;
+}
+.apr-dl dd { margin:0; font-size:.875rem; font-weight:650; font-variant-numeric:tabular-nums; }
+.apr-dl dd.is-ok   { color:var(--grn); }
+.apr-dl dd.is-warn { color:var(--amb); }
+
+/* ── Decision ────────────────────────────────────────────────────────────── */
+.apr-decide {
+  padding:18px 20px; background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(26,23,20,.03), 0 10px 24px -16px rgba(26,23,20,.14);
+}
+/* Deliberately prominent — it gates approval of a loan at the ceiling and
+   must not read as fine print. */
+.apr-ack {
+  display:flex; gap:11px; align-items:flex-start; cursor:pointer;
+  padding:12px 14px; margin-bottom:14px; font-size:.8125rem; line-height:1.5;
+  background:var(--amb-w); border:1px solid #EFDFB8; border-radius:10px;
+}
+.apr-ack input { margin-top:2px; width:16px; height:16px; flex-shrink:0; accent-color:var(--amb); }
+
+.apr-decide-row { display:flex; gap:10px; justify-content:flex-end; }
+
+.apr-btn {
+  height:44px; padding:0 22px; font:inherit; font-size:.8125rem; font-weight:700;
+  color:var(--ink-2); background:var(--card); cursor:pointer;
+  border:1px solid var(--line); border-radius:10px; white-space:nowrap;
+  transition:background .15s, border-color .15s, transform .15s, opacity .15s;
+}
+.apr-btn:hover:not(:disabled) { background:var(--p-2); border-color:var(--line-2); }
+.apr-btn:disabled { opacity:.42; cursor:not-allowed; }
+.apr-btn:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+
+.apr-btn.is-approve {
+  background:linear-gradient(180deg,var(--grn),var(--grn-2));
+  color:#F2FBF5; border-color:var(--grn-2); min-width:210px;
+  box-shadow:0 1px 2px rgba(23,96,54,.24);
+}
+.apr-btn.is-approve:hover:not(:disabled) { transform:translateY(-1px); filter:brightness(1.08); }
+
+.apr-btn.is-reject { color:var(--red); border-color:#E8C4C5; background:var(--red-w); }
+.apr-btn.is-reject:hover:not(:disabled) { background:#F6DDDE; border-color:var(--red); }
+
+.apr-blocked { margin:10px 0 0; font-size:.75rem; color:var(--red); text-align:right; font-weight:600; }
+
+/* ── Reject modal ────────────────────────────────────────────────────────── */
+.apr-scrim {
+  /* ⚠️ AN OVERLAY MUST CARRY ITS OWN PALETTE.
+     This is `position: fixed` — it renders over the whole viewport, outside
+     its container visually. Inheriting --p, --card and the rest from the page
+     wrapper means the drawer turns transparent the moment it is moved in the
+     tree, or the wrapper's variables fail to reach it. That is what produced a
+     see-through drawer with the cards showing through it.
+     These duplicate the page values deliberately. */
+  --g-500:#C9973D; --g-600:#A97826; --g-700:#8A611F;
+  --p:#FDF8EE; --p-2:#F7EFDF; --p-3:#F1E7D3;
+  --card:#FFFFFF; --line:#EADFC6; --line-2:#DECFB0;
+  --ink:#1A1714; --ink-2:#5C5348; --ink-3:#787064;
+  --red:#B03A3E; --red-2:#8E2C30; --red-w:#FBEEEE;
+  --grn:#1E7A46; --grn-2:#176036; --grn-w:#EFF7F1;
+  --amb:#9A6B12; --amb-w:#FDF6E7;
+  --blu:#2A4FC4;
+  --r:14px; --ease:cubic-bezier(.16,1,.3,1);
+  position:fixed; inset:0; z-index:130; background:rgba(15,17,21,.45);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  animation:apr-fade .16s ease both;
+}
+@keyframes apr-fade { from { opacity:0 } to { opacity:1 } }
+.apr-modal {
+  width:min(460px,100%); padding:24px; background:var(--card);
+  border-radius:var(--r); box-shadow:0 30px 70px rgba(15,17,21,.35);
+}
+.apr-modal h2 { margin:0 0 8px; font-size:1.0625rem; font-weight:700; }
+.apr-modal-note { margin:0 0 16px; font-size:.75rem; color:var(--ink-3); line-height:1.55; }
+.apr-modal label {
+  display:block; font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.11em; color:var(--ink-3); margin-bottom:6px;
+}
+.apr-modal textarea {
+  width:100%; padding:11px 13px; font:inherit; font-size:.875rem; color:var(--ink);
+  background:var(--p); border:1px solid var(--line-2); border-radius:9px; resize:vertical;
+}
+.apr-modal textarea:focus {
+  outline:none; border-color:var(--g-500); box-shadow:0 0 0 3px rgba(201,151,61,.14);
+}
+.apr-modal-row { display:flex; gap:10px; justify-content:flex-end; margin-top:16px; }
+
+/* ── Loading / empty ─────────────────────────────────────────────────────── */
+.apr-skel-page { display:grid; gap:14px; }
+.apr-skel, .apr-qskel {
+  border-radius:var(--r);
+  background:linear-gradient(90deg,var(--p-2) 25%,var(--p-3) 50%,var(--p-2) 75%);
+  background-size:200% 100%; animation:apr-shim 1.4s ease-in-out infinite;
+}
+.apr-skel { height:150px; }
+.apr-qskel { height:46px; margin:3px 0; }
+@keyframes apr-shim { to { background-position:-200% 0 } }
+
+.apr-done {
+  padding:80px 24px; text-align:center; background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r);
+}
+.apr-done h2 { margin:0 0 6px; font-size:1.0625rem; font-weight:650; }
+.apr-done p { margin:0 0 20px; font-size:.8125rem; color:var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .apr-skel, .apr-qskel, .apr-scrim { animation:none; }
+  .apr-btn, .apr-queue-list button { transition:none; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width:1250px) {
+  .apr-cols { grid-template-columns:1fr; }
+}
+@media (max-width:1000px) {
+  .apr { grid-template-columns:1fr; }
+  .apr-queue { position:static; }
+  .apr-queue-list { max-height:260px; }
+}
+@media (max-width:640px) {
+  .apr { padding:14px; }
+  .apr-hero { padding:18px; }
+  .apr-hero-amt { font-size:2rem; }
+  .apr-hero-r { gap:16px; }
+  .apr-ltv { padding-left:16px; }
+  .apr-dl { grid-template-columns:1fr; }
+  .apr-decide-row { flex-direction:column-reverse; }
+  .apr-btn { width:100%; }
+}
+
+/* ── Documents ───────────────────────────────────────────────────────────── */
+.apr-docs { list-style:none; margin:0; padding:14px 18px; display:grid; gap:7px; }
+.apr-docs li {
+  display:flex; align-items:center; gap:9px; padding:8px 11px;
+  font-size:.75rem; background:var(--p-2);
+  border:1px solid var(--line); border-radius:8px;
+}
+.apr-doc-i { flex-shrink:0; opacity:.6; }
+.apr-doc-n { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.apr-nodocs {
+  margin:0; padding:16px 18px; font-size:.75rem; color:var(--amb);
+  background:var(--amb-w); border-bottom:1px solid var(--line);
+}

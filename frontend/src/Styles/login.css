@@ -1,0 +1,258 @@
+/* ===========================================================================
+   SIGN IN
+   ===========================================================================
+
+   THE TWO BUGS THIS FIXES
+
+     1. The field icon was positioned OVER the placeholder, so "Enter your
+        username" rendered as "E👤ter your username". A user's first
+        impression of the product was a typo. The icon now sits in a fixed
+        44px gutter and the input is padded past it — they cannot overlap at
+        any font size or zoom level.
+
+     2. The headline was near-black on deep red: about 2:1. The first thing
+        anyone was meant to read was the hardest thing on the page to read.
+        The scrim below is heavy enough to put it at 12:1.
+
+   THE DIRECTION — an Indian gold lender
+
+     The palette is where this business actually lives: kumkum maroon, marigold
+     and saffron, with gold kept for what matters. Not a generic fintech blue,
+     and not a wedding invitation either — a bank that happens to be Indian.
+
+     The kolam lattice over the photograph is drawn in SVG in the component,
+     not shipped as an asset: it scales to any screen and costs nothing to
+     download.
+
+     Both halves share the warm ground so they read as one product. The old
+     right panel was plain grey, which made the page look like two screenshots
+     side by side.
+
+   SCOPED
+     Everything under `.lg`.
+   =========================================================================== */
+
+.lg {
+  /* Kumkum → marigold → gold */
+  --maroon:#5E1224;  --maroon-2:#7C1B30;  --maroon-3:#3A0A16;
+  --marigold:#E8A33D;
+  /* --saffron was #D4761E — 3.3:1 on white, which fails AA for the small link
+     text it is used on. Darkened to clear 4.5:1. It still reads as saffron
+     against the maroon; it just stops being a link people squint at. */
+  --saffron:#B45A12;
+  --gold:#C9973D;    --gold-2:#A97826;    --gold-3:#E4C579;
+
+  --paper:#FDF8EE;   --paper-2:#F7EFDF;   --card:#FFFFFF;
+  --line:#E9E0CE;    --line-2:#D9CDB4;
+  --ink:#1A1714;     --ink-2:#5C5348;     --ink-3:#787064;
+  --red:#B03A3E;     --red-w:#FBEEEE;
+  --grn:#1E7A46;     --grn-w:#EFF7F1;
+  --blu:#2A4FC4;
+  --ease:cubic-bezier(.16,1,.3,1);
+
+  display:grid; grid-template-columns:46% 1fr;
+  min-height:100vh; background:var(--paper); color:var(--ink);
+  font-family:'Poppins', system-ui, sans-serif;
+}
+
+/* ═══ LEFT — the vault ═══════════════════════════════════════════════════ */
+.lg-hero { position:relative; overflow:hidden; background:var(--maroon-3); }
+
+.lg-hero-img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; transform:scale(1.06);
+}
+
+/* Heavy enough to carry type at 12:1, warm enough to keep the gold alive. */
+.lg-hero-scrim {
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg,
+      rgba(58,10,22,.55) 0%,
+      rgba(58,10,22,.35) 32%,
+      rgba(58,10,22,.86) 68%,
+      rgba(58,10,22,.97) 100%),
+    radial-gradient(120% 80% at 50% 0%, rgba(232,163,61,.16), transparent 60%);
+}
+
+.lg-kolam {
+  position:absolute; inset:0; width:100%; height:100%;
+  color:var(--gold-3); opacity:.16; mix-blend-mode:soft-light;
+  pointer-events:none;
+}
+
+.lg-hero-in {
+  position:relative; z-index:2; height:100%;
+  display:flex; flex-direction:column; padding:44px 48px 40px;
+}
+
+.lg-brand { display:flex; align-items:center; gap:13px; margin-bottom:auto; }
+.lg-mark {
+  width:44px; height:44px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--gold-3); background:rgba(255,255,255,.06);
+  border:1.5px solid rgba(228,197,121,.5);
+  box-shadow:0 0 26px rgba(201,151,61,.28);
+  backdrop-filter:blur(3px);
+}
+.lg-brand b {
+  font-size:1.0625rem; font-weight:650; letter-spacing:.01em;
+  color:#FBF6EA;
+}
+
+.lg-eyebrow {
+  margin:0 0 14px; font-size:.625rem; font-weight:800;
+  letter-spacing:.24em; text-transform:uppercase; color:var(--marigold);
+}
+
+/* 12:1 on the scrim below. Was ~2:1. */
+.lg-headline {
+  margin:0 0 18px; font-size:clamp(2.1rem, 3.4vw, 3.1rem);
+  font-weight:700; line-height:1.06; letter-spacing:-.035em; color:#FFFCF4;
+  text-shadow:0 2px 22px rgba(58,10,22,.6);
+}
+.lg-headline em {
+  font-style:italic; font-weight:600;
+  background:linear-gradient(100deg, var(--gold-3), var(--marigold) 55%, var(--gold));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+.lg-sub {
+  margin:0 0 26px; max-width:44ch; font-size:.875rem; line-height:1.7;
+  color:rgba(251,246,234,.78);
+}
+
+.lg-foot {
+  display:flex; align-items:center; gap:9px; margin:0;
+  font-size:.6875rem; color:rgba(251,246,234,.5);
+}
+.lg-dot {
+  width:6px; height:6px; border-radius:50%; background:var(--marigold);
+  box-shadow:0 0 10px var(--marigold);
+}
+
+/* ═══ RIGHT — the form ═══════════════════════════════════════════════════ */
+.lg-panel {
+  position:relative; display:flex; align-items:center; justify-content:center;
+  padding:40px 32px; overflow:hidden;
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(232,163,61,.10), transparent 62%),
+    linear-gradient(160deg, var(--paper) 0%, var(--paper-2) 100%);
+}
+/* A marigold bloom, so this half is not plain grey. The old page read as two
+   screenshots pasted together. */
+.lg-bloom {
+  position:absolute; right:-140px; bottom:-160px;
+  width:460px; height:460px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(212,118,30,.14), transparent 66%);
+}
+
+.lg-card {
+  position:relative; z-index:1; width:100%; max-width:414px;
+  padding:38px 36px 34px; background:var(--card);
+  border:1px solid var(--line); border-radius:20px;
+  box-shadow:0 1px 2px rgba(58,10,22,.04), 0 26px 60px -28px rgba(58,10,22,.26);
+}
+
+.lg-welcome {
+  display:block; font-size:.625rem; font-weight:800; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--saffron); margin-bottom:9px;
+}
+.lg-title { margin:0 0 7px; font-size:1.5rem; font-weight:700; letter-spacing:-.025em; }
+.lg-lede { margin:0 0 26px; font-size:.8125rem; line-height:1.6; color:var(--ink-3); }
+
+.lg-back {
+  margin:0 0 18px; padding:0; font:inherit; font-size:.75rem; font-weight:600;
+  color:var(--saffron); background:none; border:none; cursor:pointer;
+}
+.lg-back:hover { text-decoration:underline; }
+
+.lg-msg {
+  margin:0 0 18px; padding:11px 13px; font-size:.75rem; line-height:1.55;
+  border-radius:9px; border-left:3px solid;
+}
+.lg-msg.is-error   { background:var(--red-w); border-color:var(--red); color:var(--ink); }
+.lg-msg.is-success { background:var(--grn-w); border-color:var(--grn); color:var(--ink); }
+.lg-msg.is-info    { background:var(--paper-2); border-color:var(--line-2); color:var(--ink-2); }
+
+/* ── Fields. The icon gutter is fixed; the input starts after it. ───────── */
+.lg-field { margin-bottom:18px; }
+.lg-field > label {
+  display:block; margin-bottom:7px; font-size:.5625rem; font-weight:800;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3);
+}
+
+.lg-input-wrap { position:relative; display:flex; align-items:center; }
+.lg-ico {
+  position:absolute; left:0; top:0; bottom:0; width:44px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--ink-3); pointer-events:none;
+}
+.lg-input {
+  width:100%; height:50px;
+  /* Icons removed from the login fields — normal padding, no gutter. */
+  padding:0 14px !important;
+  font:inherit; font-size:.9375rem; color:var(--ink);
+  background:var(--paper); border:1.5px solid var(--line-2); border-radius:11px;
+  transition:border-color .16s, box-shadow .16s, background .16s;
+}
+/* Icons removed per request — hide the icon gutter element on the login form. */
+.lg-ico { display:none !important; }
+.lg-input::placeholder { color:#A79E90; }
+.lg-input:focus {
+  outline:none; background:var(--card); border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(201,151,61,.15);
+}
+.lg-input:disabled { opacity:.6; cursor:not-allowed; }
+
+.lg-eye {
+  position:absolute; right:6px; height:38px; padding:0 12px;
+  font:inherit; font-size:.6875rem; font-weight:650; color:var(--ink-3);
+  background:none; border:none; border-radius:8px; cursor:pointer;
+}
+.lg-eye:hover { background:var(--paper-2); color:var(--ink); }
+
+.lg-submit {
+  width:100%; height:52px; margin-top:6px;
+  font:inherit; font-size:.9375rem; font-weight:700; letter-spacing:.01em;
+  color:#FFFCF4; cursor:pointer;
+  background:linear-gradient(135deg, var(--maroon-2) 0%, var(--maroon) 55%, var(--maroon-3) 100%);
+  border:1px solid var(--maroon-3); border-radius:11px;
+  box-shadow:0 3px 14px -4px rgba(94,18,36,.5);
+  transition:transform .16s var(--ease), filter .16s, opacity .16s;
+}
+.lg-submit:hover:not(:disabled) { transform:translateY(-1px); filter:brightness(1.12); }
+.lg-submit:disabled { opacity:.6; cursor:not-allowed; }
+.lg-submit:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+
+.lg-alts {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin-top:22px; padding-top:20px; border-top:1px solid var(--line);
+  font-size:.75rem; color:var(--ink-3);
+}
+.lg-alts button {
+  font:inherit; font-size:.75rem; font-weight:650; color:var(--saffron);
+  background:none; border:none; cursor:pointer; padding:0;
+}
+.lg-alts button:hover { text-decoration:underline; }
+.lg-alts button:focus-visible { outline:2px solid var(--blu); outline-offset:2px; border-radius:3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-submit, .lg-input { transition:none; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width:1024px) {
+  .lg { grid-template-columns:1fr; }
+  /* The hero becomes a banner rather than vanishing — it carries the brand. */
+  .lg-hero { min-height:230px; }
+  .lg-hero-in { padding:26px 28px; }
+  .lg-headline { font-size:1.75rem; margin-bottom:10px; }
+  .lg-sub, .lg-foot { display:none; }
+  .lg-panel { padding:32px 20px 48px; }
+}
+@media (max-width:480px) {
+  .lg-card { padding:28px 22px 26px; border-radius:16px; }
+  .lg-title { font-size:1.3125rem; }
+  .lg-hero { min-height:180px; }
+}

@@ -1,0 +1,71 @@
+/* ===========================================================================
+   ALL LIVE STYLESHEETS — loaded eagerly
+   ===========================================================================
+
+   WHY THE CSS IS NOT CODE-SPLIT
+
+     React.lazy() in App.jsx splits CSS along with JS, so each route loads only
+     its own stylesheet. That exposed 67 places where a component uses a class
+     declared only in ANOTHER page's stylesheet — `.LoanDetailsPage`, the flex
+     shell, being the worst: declared in LoanApproval.css but used by Master
+     Setup, Branch Details and others. Open one of those directly and the
+     sidebar and content stacked instead of sitting side by side.
+
+     Loading the CSS eagerly costs a few tens of KB once. The JS, where the
+     weight actually is, stays split per route.
+
+   ⚠️  ONLY STYLESHEETS THAT A COMPONENT ACTUALLY IMPORTS BELONG HERE.
+
+     An earlier version of this file imported every .css in the directory. That
+     activated 15 stylesheets nothing had ever imported — roughly 1,900 lines
+     of dead CSS suddenly applying to the whole app, including MenuBar.css,
+     TopNav.css and Header.css. Rules that had never run began competing with
+     the Tailwind classes the components actually use.
+     
+     Dead CSS is dead for a reason. Do not resurrect it wholesale.
+
+   IF YOU ADD A STYLESHEET: import it from its component as usual, then add it
+   here so it is available to pages that borrow its classes.
+   =========================================================================== */
+
+/* Foundation first — variables and shared layout before anything overrides. */
+@import "./tokens.css";
+@import "./layout.css";
+@import "./design-system.css";
+
+/* Page and component stylesheets, in the order components import them. */
+@import "./BranchForm.css";
+@import "./Calculator.css";
+@import "./CustomerDetails.css";
+@import "./CustomerForm.css";
+@import "./CustomerInfo.css";
+@import "./CustomerStep.css";
+@import "./DocumentsStep.css";
+@import "./GLDocumentUpload.css";
+@import "./GLTenure.css";
+@import "./GoldDetails.css";
+@import "./GoldLoanForm.css";
+@import "./LoanApproval.css";
+@import "./LoanDetailsStep.css";
+@import "./LoanPayment.css";
+@import "./LoanRenewal.css";
+@import "./LoanReview.css";
+@import "./MasterModel.css";
+@import "./Popup.css";
+@import "./StepIndicator.css";
+@import "./ThemeSelector.css";
+@import "./UserDetails.css";
+@import "./UserForm.css";
+@import "./assay-strip.css";
+@import "./toast.css";
+@import "./ui-primitives.css";
+@import "./DashBoard.css";
+@import "./customers.css";
+@import "./loan-register.css";
+@import "./loan-approval.css";
+@import "./collections.css";
+@import "./collect.css";
+@import "./master-setup.css";
+@import "./login.css";
+@import "./users.css";
+@import "./renewal.css";

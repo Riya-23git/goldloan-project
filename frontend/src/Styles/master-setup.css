@@ -1,0 +1,281 @@
+/* ===========================================================================
+   MASTER SETUP
+   ===========================================================================
+
+   THE PATTERN
+
+     A page title with a sentence saying what the screen is for, a row of pill
+     tabs, one primary action on the right, and flat rows on white with
+     generous spacing. No panel chrome, no nested cards, no borders drawn where
+     whitespace will do the same job.
+
+     The "Add" button names what it will create — "Add gold type", not "New".
+     A button that says what it makes is the difference between confident
+     clicking and hesitation.
+
+   WHY THIS FILE ALSO STYLES THE PANELS
+
+     The ten panels (GoldType, LedgerDetails, SchemeSetup…) each carry their
+     own MS* classes and their own idea of spacing, borders and button colour.
+     Restyling the shell alone would leave the shell looking like the reference
+     and the content looking like the old screen — worse than leaving both
+     alone.
+
+     They share a consistent vocabulary — MSForm, MSCTiles, MSCTHeads — so the
+     rules below normalise all ten from one place, without touching 4,382 lines
+     of panel code.
+
+   ON COLOUR
+
+     The reference uses sky blue. This keeps the app's gold accent, because the
+     sidebar is deep indigo and the other five screens are gold — a third
+     accent introduced here would read as a different product. Say the word and
+     it becomes blue in one variable.
+
+   SCOPED
+     Everything under `.ms`.
+   =========================================================================== */
+
+.ms {
+  --accent:#A97826;  --accent-2:#8A611F;  --accent-w:#FBF3DE;
+  --page:#F7F6F3;    --card:#FFFFFF;
+  --line:#E9E5DC;    --line-2:#DBD5C8;
+  --ink:#1A1714;     --ink-2:#5C5348;     --ink-3:#787064;
+  --red:#B03A3E;     --red-w:#FBEEEE;
+  --amb:#9A6B12;     --amb-w:#FDF6E7;
+  --grn:#1E7A46;
+  --blu:#2A4FC4;
+  --ease:cubic-bezier(.16,1,.3,1);
+
+  padding:28px 32px 64px; min-height:100%;
+  background:var(--page); color:var(--ink);
+  flex-shrink:0;   /* .Loan-Content is a fixed-height flex column — layout.css */
+}
+.ms-wrap { max-width:1180px; margin:0 auto; }
+
+/* ── Head ────────────────────────────────────────────────────────────────── */
+.ms-head {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  gap:20px; flex-wrap:wrap; margin-bottom:22px;
+}
+.ms-head h1 { margin:0 0 5px; font-size:1.5rem; font-weight:700; letter-spacing:-.025em; }
+.ms-head p { margin:0; max-width:62ch; font-size:.8125rem; line-height:1.6; color:var(--ink-3); }
+
+.ms-add {
+  display:inline-flex; align-items:center; gap:8px; flex-shrink:0;
+  height:42px; padding:0 20px; font:inherit; font-size:.8125rem; font-weight:650;
+  color:#FFFDF7; cursor:pointer; white-space:nowrap;
+  background:var(--accent); border:1px solid var(--accent-2); border-radius:9px;
+  transition:background .16s, transform .16s var(--ease);
+}
+.ms-add span { font-size:1.0625rem; line-height:1; }
+.ms-add:hover { background:var(--accent-2); transform:translateY(-1px); }
+.ms-add:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+
+/* ── Pill tabs ───────────────────────────────────────────────────────────── */
+.ms-tabs {
+  display:flex; gap:7px; flex-wrap:wrap; margin-bottom:20px;
+  padding-bottom:2px;
+}
+.ms-tabs button {
+  height:36px; padding:0 16px; font:inherit; font-size:.8125rem; font-weight:600;
+  color:var(--ink-2); background:var(--card); cursor:pointer;
+  border:1px solid var(--line); border-radius:99px;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.ms-tabs button:hover { border-color:var(--line-2); background:#FCFBF8; }
+.ms-tabs button.is-on {
+  background:var(--accent); color:#FFFDF7; border-color:var(--accent-2); font-weight:650;
+}
+.ms-tabs button:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+
+/* ── Body ────────────────────────────────────────────────────────────────── */
+.ms-body {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:24px;
+}
+
+.ms-warn {
+  margin:0 0 20px; padding:13px 15px; font-size:.75rem; line-height:1.6;
+  background:var(--amb-w); border-left:3px solid var(--amb); border-radius:9px;
+}
+.ms-warn strong { display:block; margin-bottom:3px; }
+
+/* ═══ PANEL NORMALISATION ═══════════════════════════════════════════════════
+   Everything below re-dresses the existing MS* markup so the panels match the
+   shell. No panel JSX is touched.
+   ========================================================================== */
+
+.ms .MSContainer,
+.ms .MSContainerChild,
+.ms .MSContainerChild1 {
+  background:transparent; border:none; box-shadow:none; padding:0; margin:0;
+  width:100%; max-width:none;
+}
+.ms .MSContainer { display:grid; grid-template-columns:minmax(280px,360px) 1fr; gap:32px; align-items:start; }
+
+/* The add/edit form */
+.ms .MSForm { display:grid; gap:14px; margin:0; padding:0; background:transparent; border:none; }
+.ms .MSCHead {
+  /* A <p>, not a fieldset legend. The panel stylesheet positioned it so it
+     straddled the container border and the first letter was clipped —
+     "GOLD TYPE" rendered as "OLD TYPE". Reset the positioning entirely. */
+  position:static; transform:none; float:none; top:auto; left:auto;
+  display:block; width:auto; margin:0 0 14px; padding:0;
+  font-size:.6875rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.12em; color:var(--ink-3);
+  background:transparent; border:none; line-height:1.4;
+}
+.ms .MSFormInputs, .ms .MSFormInput1 { display:grid; gap:12px; margin:0; padding:0; }
+
+.ms .MSForm input,
+.ms .MSForm select,
+.ms .MSForm textarea,
+.ms .ms-input {
+  width:100%; height:42px; padding:0 13px; font:inherit; font-size:.875rem;
+  color:var(--ink); background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.ms .MSForm textarea { height:auto; padding:11px 13px; min-height:84px; resize:vertical; }
+.ms .MSForm input:focus,
+.ms .MSForm select:focus,
+.ms .MSForm textarea:focus,
+.ms .ms-input:focus {
+  outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(169,120,38,.13);
+}
+.ms .MSForm input::placeholder, .ms .MSForm textarea::placeholder { color:#A79E90; }
+
+.ms .MSForm button,
+.ms .MSForm input[type="submit"] {
+  justify-self:start; height:42px; padding:0 22px; width:auto;
+  font:inherit; font-size:.8125rem; font-weight:650; color:#FFFDF7; cursor:pointer;
+  background:var(--accent); border:1px solid var(--accent-2); border-radius:9px;
+  transition:background .16s, transform .16s;
+}
+.ms .MSForm button:hover, .ms .MSForm input[type="submit"]:hover {
+  background:var(--accent-2); transform:translateY(-1px);
+}
+
+/* The list. Flat rows, separated by a hairline — no card per row. */
+.ms .MSCTHeads {
+  display:grid; grid-template-columns:1fr 1fr auto; gap:14px; align-items:center;
+  padding:0 4px 10px; margin:0;
+  background:transparent; border:none; border-bottom:1px solid var(--line);
+}
+.ms .MSCTHLabels {
+  font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.12em; color:var(--ink-3); background:transparent;
+}
+.ms .MSCTiles {
+  display:grid; grid-template-columns:1fr 1fr auto; gap:14px; align-items:center;
+  padding:13px 4px; margin:0;
+  background:transparent; border:none; border-bottom:1px solid #F2EFE9;
+  border-radius:0; box-shadow:none;
+  transition:background .14s;
+}
+.ms .MSCTiles:hover { background:#FBFAF7; }
+.ms .MSCTiles:last-child { border-bottom:none; }
+.ms .MSCTLabels { font-size:.875rem; color:var(--ink); background:transparent; }
+
+.ms .MSCTBtns { display:flex; gap:6px; justify-content:flex-end; align-items:center; }
+
+/* ⚠️ These classes are on the <svg> ITSELF.
+   FontAwesomeIcon passes className straight to the svg element, so
+   `<FontAwesomeIcon className="MSCTEditIcon" />` is an icon, not a button
+   wrapping one. Setting width/height/border here therefore SIZES THE GLYPH —
+   which is why the icons rendered oversized and boxy.
+
+   The fix is `box-sizing: content-box` with a fixed glyph size and padding
+   around it: the svg stays 15px, the tap target becomes 32px, and the border
+   sits where a button's border would. */
+.ms .MSCTEditIcon,
+.ms .MSCTDeleteIcon {
+  box-sizing:content-box;
+  width:15px; height:15px; padding:8px;
+  cursor:pointer; border-radius:8px;
+  border:1px solid transparent; background:transparent;
+  transition:background .14s, border-color .14s, color .14s;
+}
+.ms .MSCTEditIcon { color:var(--ink-3); }
+.ms .MSCTEditIcon:hover {
+  background:var(--accent-w); border-color:var(--accent); color:var(--accent-2);
+}
+.ms .MSCTDeleteIcon { color:#B9AFA0; }
+.ms .MSCTDeleteIcon:hover {
+  background:var(--red-w); border-color:#E8C4C5; color:var(--red);
+}
+
+/* Any table a panel renders instead of tiles */
+.ms table { width:100%; border-collapse:collapse; }
+.ms th {
+  text-align:left; padding:0 12px 10px; font-size:.5625rem; font-weight:800;
+  text-transform:uppercase; letter-spacing:.12em; color:var(--ink-3);
+  background:transparent; border-bottom:1px solid var(--line);
+}
+.ms td { padding:13px 12px; font-size:.875rem; border-bottom:1px solid #F2EFE9; }
+.ms tbody tr:hover { background:#FBFAF7; }
+.ms tbody tr:last-child td { border-bottom:none; }
+
+/* ── Appearance form ─────────────────────────────────────────────────────── */
+.ms-brand { max-width:620px; }
+.ms-field { margin-bottom:24px; }
+.ms-field > label {
+  display:block; font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.12em; color:var(--ink-3); margin-bottom:8px;
+}
+.ms-hint { display:block; margin-top:7px; font-size:.6875rem; color:var(--ink-3); }
+input[type="file"].ms-input { padding:10px 13px; height:auto; }
+
+.ms-logo { display:flex; gap:14px; align-items:center; }
+.ms-logo-prev {
+  width:64px; height:64px; flex-shrink:0; border-radius:12px; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--page); border:1px solid var(--line-2);
+}
+.ms-logo-prev img { width:100%; height:100%; object-fit:cover; }
+.ms-logo-prev em { font-style:normal; font-size:.625rem; color:var(--ink-3); }
+
+.ms-fonts { display:flex; gap:8px; flex-wrap:wrap; }
+.ms-fonts button {
+  height:40px; padding:0 16px; font-size:.875rem; cursor:pointer;
+  color:var(--ink-2); background:var(--card);
+  border:1px solid var(--line-2); border-radius:9px;
+}
+.ms-fonts button:hover { background:#FCFBF8; }
+.ms-fonts button.is-on {
+  border-color:var(--accent); background:var(--accent-w);
+  color:var(--accent-2); font-weight:650;
+}
+
+.ms-colors { display:grid; grid-template-columns:repeat(auto-fit,minmax(126px,1fr)); gap:11px; }
+.ms-swatch {
+  display:flex; flex-direction:column; gap:5px; padding:11px; cursor:pointer;
+  background:var(--page); border:1px solid var(--line); border-radius:10px;
+}
+.ms-swatch input[type="color"] {
+  width:100%; height:36px; padding:0; cursor:pointer;
+  border:1px solid var(--line-2); border-radius:7px; background:none;
+}
+.ms-swatch span { font-size:.6875rem; font-weight:650; }
+.ms-swatch em {
+  font-style:normal; font-size:.625rem; color:var(--ink-3);
+  font-variant-numeric:tabular-nums; text-transform:uppercase;
+}
+.ms-actions { display:flex; justify-content:flex-start; padding-top:4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-add, .ms-tabs button, .ms .MSCTiles, .ms .MSForm button { transition:none; }
+}
+
+@media (max-width:1000px) {
+  .ms .MSContainer { grid-template-columns:1fr; gap:26px; }
+}
+@media (max-width:640px) {
+  .ms { padding:18px 16px 48px; }
+  .ms-head { flex-direction:column; }
+  .ms-add { width:100%; justify-content:center; }
+  .ms-body { padding:16px; }
+  .ms .MSCTHeads { display:none; }
+  .ms .MSCTiles { grid-template-columns:1fr auto; gap:8px; }
+}

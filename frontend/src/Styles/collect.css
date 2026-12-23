@@ -1,0 +1,296 @@
+/* ===========================================================================
+   COLLECT A PAYMENT
+   ===========================================================================
+   Two panes: what is owed on the left, taking the money on the right. Receipt
+   history underneath, because it is reference rather than the task.
+
+   The amount field is the largest input in the product. It is the number a
+   cashier types with a customer waiting and cash on the counter, and a
+   mistyped digit here is real money.
+   =========================================================================== */
+
+.pay {
+  --g-500:#C9973D; --g-600:#A97826; --g-700:#8A611F;
+  --k-800:#161821; --k-900:#0F1115;
+  --p:#FDF8EE; --p-2:#F7EFDF; --p-3:#F1E7D3;
+  --card:#FFFFFF; --line:#EADFC6; --line-2:#DECFB0;
+  --ink:#1A1714; --ink-2:#5C5348; --ink-3:#787064;
+  --red:#B03A3E; --red-2:#8E2C30; --red-w:#FBEEEE;
+  --grn:#1E7A46; --grn-2:#176036; --grn-w:#EFF7F1;
+  --amb:#9A6B12; --amb-w:#FDF6E7;
+  --blu:#2A4FC4;
+  --r:14px; --ease:cubic-bezier(.16,1,.3,1);
+
+  padding:22px 26px 56px; min-height:100%; color:var(--ink);
+  background:
+    radial-gradient(800px 280px at 75% -8%, rgba(30,122,70,.06), transparent 62%),
+    var(--p);
+  flex-shrink:0;
+}
+.pay-shell { background:var(--p, #FDF8EE); }
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.pay-head {
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px;
+}
+.pay-back {
+  height:36px; padding:0 14px; font:inherit; font-size:.75rem; font-weight:650;
+  color:var(--ink-2); background:var(--card); cursor:pointer;
+  border:1px solid var(--line); border-radius:9px;
+}
+.pay-back:hover { background:var(--p-2); }
+.pay-head-who strong {
+  display:block; font-size:1.25rem; font-weight:700; letter-spacing:-.02em;
+}
+.pay-head-who em {
+  font-style:normal; font-size:.75rem; color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.pay-late {
+  margin-left:auto; padding:6px 13px; font-size:.75rem; font-weight:700;
+  color:var(--red); background:var(--red-w);
+  border:1px solid #EFD3D4; border-radius:99px;
+}
+
+.pay-cols { display:grid; grid-template-columns:1fr 1.25fr; gap:16px; margin-bottom:16px; }
+
+.pay-card {
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:0 1px 2px rgba(26,23,20,.03), 0 12px 28px -18px rgba(26,23,20,.16);
+  overflow:hidden; margin-bottom:16px;
+}
+.pay-card > header {
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  padding:14px 18px; background:var(--p-2); border-bottom:1px solid var(--line);
+}
+.pay-card h2 { margin:0; font-size:.8125rem; font-weight:750; }
+.pay-card > header span { font-size:.6875rem; color:var(--ink-3); font-weight:600; }
+
+/* ── Owed ────────────────────────────────────────────────────────────────── */
+.pay-owed-t { width:100%; border-collapse:collapse; }
+.pay-owed-t th {
+  text-align:left; padding:13px 18px; font-size:.8125rem; font-weight:600;
+  color:var(--ink-2); border-bottom:1px solid var(--p-3);
+}
+.pay-owed-t th em {
+  display:block; font-style:normal; font-size:.625rem; color:var(--ink-3);
+  margin-top:2px; font-variant-numeric:tabular-nums;
+}
+.pay-owed-t td {
+  text-align:right; padding:13px 18px; font-size:.9375rem; font-weight:650;
+  border-bottom:1px solid var(--p-3); font-variant-numeric:tabular-nums;
+}
+.pay-owed-t .is-late th, .pay-owed-t .is-late td { color:var(--red); }
+.pay-owed-t tfoot th, .pay-owed-t tfoot td {
+  background:var(--p-2); border-top:2px solid var(--line-2); border-bottom:none;
+  font-size:1.0625rem; font-weight:750; color:var(--ink);
+}
+
+/* ── Modes ───────────────────────────────────────────────────────────────── */
+.pay-take form { padding:18px; }
+.pay-modes { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:18px; }
+.pay-mode {
+  display:flex; flex-direction:column; gap:3px; align-items:flex-start;
+  padding:12px 13px; text-align:left; font:inherit; cursor:pointer;
+  background:var(--card); border:1px solid var(--line); border-radius:10px;
+  transition:border-color .16s, background .16s, transform .16s;
+}
+.pay-mode:hover { background:var(--p-2); border-color:var(--line-2); }
+.pay-mode.is-on {
+  border-color:var(--grn); background:var(--grn-w);
+  box-shadow:inset 0 0 0 1px var(--grn);
+}
+.pay-mode b { font-size:.8125rem; font-weight:700; }
+.pay-mode span {
+  font-size:1.0625rem; font-weight:750; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.pay-mode.is-on span { color:var(--grn-2); }
+.pay-mode em { font-style:normal; font-size:.625rem; color:var(--ink-3); line-height:1.35; }
+.pay-mode:focus-visible { outline:2px solid var(--blu); outline-offset:2px; }
+
+/* ── The amount. The largest input in the product, deliberately. ─────────── */
+.pay-label {
+  display:block; font-size:.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.12em; color:var(--ink-3); margin-bottom:6px;
+}
+.pay-amt { position:relative; margin-bottom:14px; }
+.pay-amt span {
+  position:absolute; left:16px; top:50%; transform:translateY(-50%);
+  font-size:1.5rem; color:var(--ink-3); pointer-events:none;
+}
+.pay-amt input {
+  width:100%; height:64px; padding:0 18px 0 44px; font:inherit;
+  font-size:1.875rem; font-weight:700; text-align:right; letter-spacing:-.02em;
+  color:var(--ink); background:var(--p); border:2px solid var(--line-2);
+  border-radius:11px; font-variant-numeric:tabular-nums;
+  transition:border-color .16s, box-shadow .16s;
+}
+.pay-amt input:focus {
+  outline:none; border-color:var(--grn); box-shadow:0 0 0 4px rgba(30,122,70,.12);
+}
+
+/* ── Allocation ──────────────────────────────────────────────────────────── */
+.pay-alloc {
+  list-style:none; margin:0 0 14px; padding:12px 14px;
+  background:var(--p-2); border-radius:10px; display:grid; gap:7px;
+}
+.pay-alloc li {
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-size:.75rem; color:var(--ink-2);
+}
+.pay-alloc b { font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); }
+.pay-alloc .is-principal b { color:var(--grn); }
+.pay-alloc .is-excess { color:var(--amb); }
+.pay-alloc .is-excess b { color:var(--amb); }
+
+.pay-row { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; margin-bottom:14px; }
+.pay-input {
+  width:100%; height:42px; padding:0 12px; font:inherit; font-size:.875rem;
+  color:var(--ink); background:var(--card); border:1px solid var(--line-2);
+  border-radius:9px;
+}
+.pay-input:focus { outline:none; border-color:var(--g-500); box-shadow:0 0 0 3px rgba(201,151,61,.14); }
+
+.pay-note {
+  margin:0 0 14px; padding:11px 13px; font-size:.75rem; line-height:1.55;
+  border-radius:9px; border-left:3px solid var(--line-2); background:var(--p-2);
+}
+.pay-note strong { display:block; margin-bottom:2px; }
+.pay-note.is-ok   { background:var(--grn-w); border-color:var(--grn); }
+.pay-note.is-bad  { background:var(--red-w); border-color:var(--red); color:var(--ink); }
+.pay-note.is-warn { background:var(--amb-w); border-color:var(--amb); }
+
+.pay-submit {
+  width:100%; height:52px; font:inherit; font-size:.9375rem; font-weight:750;
+  color:#F2FBF5; cursor:pointer; letter-spacing:.01em;
+  background:linear-gradient(180deg,var(--grn),var(--grn-2));
+  border:1px solid var(--grn-2); border-radius:11px;
+  box-shadow:0 2px 4px rgba(23,96,54,.24);
+  transition:transform .16s var(--ease), filter .16s, opacity .16s;
+}
+.pay-submit:hover:not(:disabled) { transform:translateY(-1px); filter:brightness(1.08); }
+.pay-submit:disabled { opacity:.5; cursor:not-allowed; }
+.pay-guard { margin:9px 0 0; font-size:.625rem; color:var(--ink-3); text-align:center; }
+
+/* ── History ─────────────────────────────────────────────────────────────── */
+.pay-hist { width:100%; border-collapse:collapse; }
+.pay-hist th {
+  text-align:left; padding:9px 14px; font-size:.5625rem; font-weight:800;
+  text-transform:uppercase; letter-spacing:.11em; color:var(--ink-3);
+  border-bottom:1px solid var(--line);
+}
+.pay-hist td {
+  padding:12px 14px; font-size:.8125rem; border-bottom:1px solid var(--p-3);
+  font-variant-numeric:tabular-nums;
+}
+.pay-hist .r { text-align:right; }
+.pay-hist tbody tr:hover { background:var(--p); }
+.pay-hist tbody tr:last-child td { border-bottom:none; }
+.pay-tag {
+  display:inline-block; margin-left:7px; padding:1px 6px; font-style:normal;
+  font-size:.5625rem; font-weight:700; color:var(--grn);
+  background:var(--grn-w); border:1px solid #CBE5D6; border-radius:4px;
+}
+.pay-acts { white-space:nowrap; }
+.pay-mini {
+  height:28px; padding:0 10px; margin-left:5px; font:inherit; font-size:.6875rem;
+  font-weight:650; color:var(--ink-2); background:var(--card); cursor:pointer;
+  border:1px solid var(--line-2); border-radius:7px;
+}
+.pay-mini:hover { background:var(--p-2); }
+.pay-mini.is-danger { color:var(--red); border-color:#E8C4C5; }
+.pay-mini.is-danger:hover { background:var(--red-w); }
+
+.pay-none { margin:0; padding:26px; text-align:center; font-size:.8125rem; color:var(--ink-3); }
+.pay-audit {
+  margin:0; padding:11px 18px; font-size:.625rem; color:var(--ink-3);
+  background:var(--p-2); border-top:1px solid var(--line);
+}
+
+/* ── Modals ──────────────────────────────────────────────────────────────── */
+.pay-scrim {
+  /* ⚠️ AN OVERLAY MUST CARRY ITS OWN PALETTE.
+     This is `position: fixed` — it renders over the whole viewport, outside
+     its container visually. Inheriting --p, --card and the rest from the page
+     wrapper means the drawer turns transparent the moment it is moved in the
+     tree, or the wrapper's variables fail to reach it. That is what produced a
+     see-through drawer with the cards showing through it.
+     These duplicate the page values deliberately. */
+  --g-500:#C9973D; --g-600:#A97826; --g-700:#8A611F;
+  --p:#FDF8EE; --p-2:#F7EFDF; --p-3:#F1E7D3;
+  --card:#FFFFFF; --line:#EADFC6; --line-2:#DECFB0;
+  --ink:#1A1714; --ink-2:#5C5348; --ink-3:#787064;
+  --red:#B03A3E; --red-2:#8E2C30; --red-w:#FBEEEE;
+  --grn:#1E7A46; --grn-2:#176036; --grn-w:#EFF7F1;
+  --amb:#9A6B12; --amb-w:#FDF6E7;
+  --blu:#2A4FC4;
+  --r:14px; --ease:cubic-bezier(.16,1,.3,1);
+  position:fixed; inset:0; z-index:130; background:rgba(15,17,21,.45);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  animation:pay-fade .16s ease both;
+}
+@keyframes pay-fade { from { opacity:0 } to { opacity:1 } }
+.pay-modal {
+  width:min(560px,100%); max-height:90vh; overflow-y:auto; padding:24px;
+  background:var(--card); border-radius:var(--r);
+  box-shadow:0 30px 70px rgba(15,17,21,.35);
+}
+.pay-modal h2 { margin:0 0 14px; font-size:1.0625rem; font-weight:700; }
+.pay-modal-row { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
+
+.pay-btn {
+  height:42px; padding:0 20px; font:inherit; font-size:.8125rem; font-weight:650;
+  color:var(--ink-2); background:var(--card); cursor:pointer;
+  border:1px solid var(--line-2); border-radius:9px;
+}
+.pay-btn:hover:not(:disabled) { background:var(--p-2); }
+.pay-btn:disabled { opacity:.5; cursor:not-allowed; }
+.pay-btn.is-primary {
+  background:linear-gradient(180deg,var(--grn),var(--grn-2));
+  color:#F2FBF5; border-color:var(--grn-2);
+}
+.pay-btn.is-danger {
+  background:linear-gradient(180deg,var(--red),var(--red-2));
+  color:#FDF2F2; border-color:var(--red-2);
+}
+
+/* ── Loading / empty ─────────────────────────────────────────────────────── */
+.pay-skel-page { display:grid; gap:16px; }
+.pay-skel {
+  height:170px; border-radius:var(--r);
+  background:linear-gradient(90deg,var(--p-2) 25%,var(--p-3) 50%,var(--p-2) 75%);
+  background-size:200% 100%; animation:pay-shim 1.4s ease-in-out infinite;
+}
+@keyframes pay-shim { to { background-position:-200% 0 } }
+.pay-empty {
+  padding:72px 24px; text-align:center; background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r);
+}
+.pay-empty h2 { margin:0 0 6px; font-size:1.0625rem; font-weight:650; }
+.pay-empty p { margin:0 0 20px; font-size:.8125rem; color:var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pay-skel, .pay-scrim { animation:none; }
+  .pay-mode, .pay-submit { transition:none; }
+}
+
+@media (max-width:1150px) { .pay-cols { grid-template-columns:1fr; } }
+@media (max-width:640px) {
+  .pay { padding:16px; }
+  .pay-modes { grid-template-columns:1fr; }
+  .pay-row { grid-template-columns:1fr; }
+  .pay-amt input { height:56px; font-size:1.5rem; }
+  .pay-hist { font-size:.75rem; }
+}
+
+/* The "accrued − collected" line under a due amount. Showing only the net
+   figure made a ₹202 charge look identical whether it had been paid before or
+   not — which is how seven identical receipts got taken. */
+.pay-net {
+  display:block; margin-top:2px; font-style:normal;
+  font-size:.625rem; font-weight:500; color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.pay-mode:disabled { opacity:.45; cursor:not-allowed; }
+.pay-mode:disabled:hover { background:var(--card); border-color:var(--line); }

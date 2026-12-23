@@ -1,0 +1,78 @@
+/* ===========================================================================
+   ASSAY STRIP
+   ===========================================================================
+   The signature element. Gold appears here because this is the one place it
+   carries meaning — appraised value and purity. See the gold rule in
+   tokens.css.
+   =========================================================================== */
+
+.assay {
+  background: linear-gradient(180deg, var(--assay-wash), var(--surface) 70%);
+  border: 1px solid var(--rule-firm);
+  border-radius: var(--radius);
+  padding: var(--s4);
+}
+
+.assay-row {
+  display: flex; flex-wrap: wrap; gap: var(--s5);
+  margin: 0 0 var(--s4);
+}
+.assay-row:last-child { margin-bottom: 0; }
+
+.assay-cell { min-width: 82px; }
+.assay-cell dt {
+  font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em;
+  color: var(--ink-3); font-weight: 500; margin-bottom: 2px;
+}
+.assay-cell dd { margin: 0; font-size: var(--t-lg); font-weight: 500; }
+.assay-cell.is-assay dd { color: var(--assay); font-weight: 700; }
+
+/* ── The bar ────────────────────────────────────────────────────────────── */
+.assay-ltv { position: relative; padding-top: var(--s5); }
+
+.assay-track {
+  position: relative; height: 22px;
+  background: var(--sunk); border: 1px solid var(--rule-firm);
+  border-radius: var(--radius-sm); overflow: visible;
+}
+
+.assay-fill {
+  height: 100%; background: var(--assay); opacity: .88;
+  display: flex; align-items: center; padding-left: var(--s2);
+  border-radius: 1px 0 0 1px; overflow: hidden;
+  transition: width .25s ease;
+}
+.assay-fill.is-over { background: var(--debit); opacity: 1; }
+.assay-fill span {
+  font-family: var(--data); font-size: var(--t-xs); font-weight: 700;
+  color: var(--surface); white-space: nowrap;
+}
+.assay-fill .ui-money-sym { color: inherit; opacity: .8; }
+.assay-fill .ui-money { color: inherit; font-weight: 700; }
+
+/* The regulatory ceiling. Deliberately drawn in debit red: crossing it is not
+   a style choice, it is a compliance breach. */
+.assay-ceiling {
+  position: absolute; top: -4px; bottom: -4px; width: 2px;
+  background: var(--debit); pointer-events: none;
+}
+.assay-ceiling::after {
+  content: attr(data-label);
+  position: absolute; top: -17px; left: 50%; transform: translateX(-50%);
+  font-family: var(--data); font-size: var(--t-xs); font-weight: 700;
+  color: var(--debit); white-space: nowrap;
+}
+
+.assay-legend {
+  display: flex; justify-content: space-between; gap: var(--s3);
+  margin-top: var(--s2); font-size: var(--t-xs); color: var(--ink-3);
+  flex-wrap: wrap;
+}
+.assay-legend .is-over-text { color: var(--debit); }
+.assay-capped { color: var(--ink-3); }
+
+@media (max-width: 560px) {
+  .assay-row { gap: var(--s4); }
+  .assay-cell { min-width: 68px; }
+  .assay-cell dd { font-size: var(--t-md); }
+}

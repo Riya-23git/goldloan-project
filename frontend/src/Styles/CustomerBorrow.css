@@ -1,0 +1,54 @@
+.upcoming-closure-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.borrowBorder {
+  border: 2px solid #836fff;
+  padding: 1rem;
+  border-radius: 1rem;
+  flex: 1;
+  min-height: 200px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.borrowHeading {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--secondary-color);
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.tableData {
+  cursor: pointer;
+}
+
+/* Responsive table */
+.table {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .borrowHeading {
+    font-size: 1rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.5rem !important;
+    font-size: 0.85rem;
+  }
+}
+
+/* Ensure container respects parent height */
+.upcoming-closure-container {
+  height: 100%;
+}
+
+/* Optional: Add subtle hover effect */
+.upComingEmiTable:hover {
+  background-color: rgba(131, 111, 255, 0.05);
+}

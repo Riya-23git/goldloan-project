@@ -1,0 +1,146 @@
+/* ============================================================================
+   DocumentsStep — self-contained styles
+   Every selector is prefixed `dc-` and scoped inside .dc-wrap so it cannot
+   collide with legacy layout rules.
+   ========================================================================== */
+
+.dc-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 4px 0 20px;
+}
+.dc-main { min-width: 0; }
+.dc-rail { position: sticky; top: 16px; }
+
+.dc-page-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 10px; flex-wrap: wrap;
+}
+.dc-page-head h2 {
+  font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em;
+  margin: 0; color: var(--ds-ink, var(--ds-ink));
+}
+.dc-hint { font-size: 0.75rem; color: var(--ds-muted, var(--ds-muted)); }
+.dc-strong { font-weight: 700; margin-top: 3px; }
+.dc-mt { margin-top: 12px; }
+.dc-plus { font-size: 1.25rem; line-height: 1; }
+.dc-ph { color: var(--ds-faint); font-size: 0.75rem; font-weight: 700; }
+
+/* Canvas so cards read as raised surfaces */
+.multi-step-form:has(.dc-wrap),
+.form-panel:has(.dc-wrap) {
+  width: 100% !important;
+  background:
+    radial-gradient(1200px 400px at 15% -10%, var(--g-surface) 0%, rgba(255,253,247,0) 60%),
+    linear-gradient(180deg, #FBFAF8 0%, #F6F5F2 100%);
+}
+.dc-wrap .ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--g-surface-4);
+  box-shadow: 0 1px 2px rgba(24,24,27,.04), 0 2px 8px rgba(24,24,27,.05);
+}
+.dc-wrap .ds-card-head { background: #FCFBF9; border-bottom: 1px solid #EFEDE9; }
+.dc-wrap .ds-card + .ds-card { margin-top: 12px; }
+
+/* ---------- verification ---------- */
+.dc-verify-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dc-check {
+  display: flex; gap: 8px; align-items: flex-start;
+  margin-top: 11px; font-size: 0.8125rem; font-weight: 600;
+  color: var(--ds-ink, var(--ds-ink)); cursor: pointer;
+}
+.dc-check input { width: auto; margin-top: 2px; }
+.dc-check input:disabled + span { color: var(--ds-muted, var(--ds-muted)); }
+
+/* ---------- documents ---------- */
+.dc-wrap .ds-doc-img { cursor: zoom-in; }
+.dc-wrap .ds-doc-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.dc-checklist {
+  list-style: none; margin: 14px 0 0; padding: 12px 0 0;
+  border-top: 1px solid var(--ds-line, var(--ds-line));
+  display: flex; flex-direction: column; gap: 7px;
+}
+.dc-checklist li {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.8125rem; color: var(--ds-ink, var(--ds-ink));
+}
+
+/* ---------- form fields ---------- */
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.dc-field { display: flex; flex-direction: column; min-width: 0; }
+.dc-field > label {
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--ds-muted, var(--ds-muted));
+  margin-bottom: 5px;
+}
+.dc-req { color: var(--ds-bad, var(--ds-bad)); }
+.dc-field input,
+.dc-field select {
+  width: 100%; padding: 8px 11px;
+  border: 1px solid var(--ds-line, var(--ds-line));
+  border-radius: 8px; font: inherit; font-size: 0.875rem; background: var(--ds-surface);
+}
+.dc-field input:focus,
+.dc-field select:focus {
+  outline: none; border-color: var(--ds-accent, var(--ds-accent));
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, .15);
+}
+.dc-invalid { border-color: var(--ds-bad, var(--ds-bad)) !important; }
+.dc-err { color: var(--ds-bad, var(--ds-bad)); font-size: 0.75rem; font-weight: 600; margin: 5px 0 0; }
+
+/* ---------- buttons ---------- */
+.dc-btn {
+  padding: 8px 15px; border-radius: 8px;
+  border: 1px solid var(--ds-line, var(--ds-line));
+  background: var(--ds-surface); color: var(--ds-ink, var(--ds-ink));
+  font: inherit; font-size: 0.8125rem; font-weight: 700; cursor: pointer;
+}
+.dc-btn:hover { background: var(--ds-subtle, var(--ds-subtle)); }
+.dc-btn-sm { padding: 5px 10px; font-size: 0.75rem; }
+.dc-danger { color: var(--ds-bad, var(--ds-bad)); }
+.dc-danger:hover { background: var(--ds-bad-wash); border-color: var(--ds-bad-line); }
+
+/* ---------- lightbox ---------- */
+.dc-lightbox {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(24, 24, 27, .82);
+  display: grid; place-items: center; padding: 24px; cursor: zoom-out;
+}
+.dc-lightbox img {
+  max-width: 92vw; max-height: 84vh;
+  border-radius: 10px; background: var(--ds-surface);
+  box-shadow: 0 20px 60px -12px rgba(0,0,0,.5);
+}
+.dc-close {
+  position: absolute; top: 18px; right: 18px;
+  padding: 8px 15px; border-radius: 8px; border: 0;
+  background: var(--ds-surface); font: inherit; font-weight: 700; cursor: pointer;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1200px) {
+  .dc-wrap { grid-template-columns: 1fr; }
+  .dc-rail { position: static; }
+}
+@media (max-width: 900px) {
+  .dc-verify-grid { grid-template-columns: 1fr; }
+  .dc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .dc-grid { grid-template-columns: 1fr; }
+}

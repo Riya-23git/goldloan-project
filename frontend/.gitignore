@@ -1,0 +1,27 @@
+# ============================================================================
+# SECRETS
+# ============================================================================
+# NOTE: anything prefixed VITE_ is INLINED INTO THE PUBLIC BUNDLE by Vite.
+# Never put a real secret in a VITE_ variable — it is not a secret, it is a
+# published constant. Use VITE_ only for public configuration such as API
+# base URLs. (VITE_SECRET_KEY has been removed for exactly this reason.)
+.env
+.env.*
+!.env.example
+
+# ============================================================================
+# Dependencies & build
+# ============================================================================
+node_modules/
+dist/
+build/
+.vite/
+
+# ============================================================================
+# OS / editor
+# ============================================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

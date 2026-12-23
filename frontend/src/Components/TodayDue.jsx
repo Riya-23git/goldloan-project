@@ -1,0 +1,152 @@
+import React, { useContext, useEffect, useState } from "react";
+import Api from "../api/api";
+import UserContext from "../Context/UserContext";
+import { User, IndianRupee, Calendar, ArrowUpRight } from "lucide-react";
+
+// 1. Destructure startDate and endDate from props
+const TodayDue = ({ selectedBranchId, startDate, endDate }) => {
+  const { user } = useContext(UserContext);
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Helper to format date for API (YYYY-MM-DD)
+  const formatApiDate = (date) => {
+    if (!date) return null;
+    const d = new Date(date);
+    return d.toISOString().split('T')[0];
+  };
+
+  const formatDate = (dateInput) => {
+    try {
+      const date = new Date(dateInput);
+      if (isNaN(date)) return "Invalid Date";
+      return new Intl.DateTimeFormat("en-GB", {
+        day: "2-digit",
+        month: "short",
+      }).format(date);
+    } catch {
+      return "—";
+    }
+  };
+
+  const fetchEmiData = async () => {
+    setLoading(true);
+    try {
+      const headers = {
+        "x-client-id": sessionStorage.getItem("client_id"),
+      };
+
+      const url = selectedBranchId
+        ? `/dashboard/getUpcomingEMIs/${user?.tenant_id}/${selectedBranchId}`
+        : `/dashboard/getUpcomingEMIs/${user?.tenant_id}`;
+
+      // 2. Pass dates as query parameters in the API call
+      const response = await Api.get(url, { 
+        headers,
+        query: {
+          start_date: formatApiDate(startDate),
+          end_date: formatApiDate(endDate)
+        }
+      });
+      
+      setData(response.data?.data || []);
+    } catch (error) {
+      console.error("Failed to fetch EMI data:", error);
+      setData([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 3. Add startDate and endDate to the dependency array
+  useEffect(() => {
+    if (user?.tenant_id) fetchEmiData();
+  }, [selectedBranchId, user?.tenant_id, startDate, endDate]);
+
+  return (
+    <div className="w-full animate-in fade-in duration-500">
+      <div className="flex items-center justify-between mb-5 px-1">
+        <div>
+          <h3 className="text-base font-bold text-slate-800">Upcoming Payments</h3>
+          <p className="text-[11px] text-slate-400 font-bold uppercase tracking-tighter">
+            Scheduled for the selected period
+          </p>
+        </div>
+        <div className="flex items-center gap-2 bg-slate-100 px-3 py-1 rounded-full">
+          <span className="w-2 h-2 rounded-full bg-ink-700 animate-pulse"></span>
+          <span className="text-[10px] font-black text-slate-500 uppercase">Live Queue</span>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        {loading ? (
+          <div className="p-6 space-y-4">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="flex items-center justify-between animate-pulse">
+                <div className="h-10 w-10 bg-slate-100 rounded-full"></div>
+                <div className="h-4 w-32 bg-slate-100 rounded"></div>
+                <div className="h-4 w-20 bg-slate-100 rounded"></div>
+              </div>
+            ))}
+          </div>
+        ) : data.length === 0 ? (
+          <div className="py-16 flex flex-col items-center justify-center text-center">
+            <div className="p-4 bg-slate-50 rounded-full mb-3">
+              <Calendar size={24} className="text-slate-300" />
+            </div>
+            <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">
+              No payments due for this range
+            </p>
+          </div>
+        ) : (
+         <div className="overflow-x-auto max-h-[400px] overflow-y-auto">
+            <table className="min-w-full">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-100">
+                  <th className="px-6 py-4 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Customer</th>
+                  <th className="px-6 py-4 text-center text-[10px] font-black text-slate-400 uppercase tracking-widest">EMI Amount</th>
+                  <th className="px-6 py-4 text-right text-[10px] font-black text-slate-400 uppercase tracking-widest">Due Date</th>
+                </tr>
+              </thead>
+
+              <tbody className="divide-y divide-slate-50">
+                {data.map((item, index) => (
+                  <tr key={index} className="group hover:bg-slate-50/50 transition-colors">
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform">
+                          <User size={14} />
+                        </div>
+                        <span className="text-sm font-bold text-slate-700">{item.customer_name || "Guest Customer"}</span>
+                      </div>
+                    </td>
+
+                    <td className="px-6 py-4 text-center">
+                      <div className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-600 font-black text-xs">
+                        <IndianRupee size={12} />
+                        {Number(item.monthly_due).toLocaleString("en-IN")}
+                      </div>
+                    </td>
+
+                    <td className="px-6 py-4 text-right">
+                      <div className="flex flex-col items-end">
+                        <span className="text-sm font-black text-slate-800">
+                          {formatDate(item.next_due_date)}
+                        </span>
+                        <span className="text-[9px] font-bold text-indigo-500 uppercase tracking-tighter flex items-center gap-1">
+                          Collection <ArrowUpRight size={10} />
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default TodayDue;

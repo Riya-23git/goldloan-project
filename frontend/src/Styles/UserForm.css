@@ -1,0 +1,34 @@
+.upload-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    cursor: pointer;
+  }
+  
+  .upload-text {
+    color: var(--primary);
+    font-size: var(--mfont);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+  }
+  
+  .Photo-Logo {
+    width: 25px;
+    height: 25px;
+    margin-left: auto;
+  }
+  
+  .icon {
+    font-size: 1.125rem;
+    color: var(--lwhite);
+  }
+  
+  .error-message {
+    color: #ff4d4f;
+    font-size: var(--smfont);
+    margin-top: 4px;
+  }
+  
